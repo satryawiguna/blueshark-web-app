@@ -1,0 +1,327 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@tailwind variants;
+@import "../../../../vendor/filament/filament/resources/css/base.css";
+
+@config 'tailwind.config.js';
+
+.fi-body {
+    @apply bg-[#0B0506];
+}
+.fi-panel-admin {
+    @apply bg-gradient-to-tr from-[#741F4C]/15 from-10% to-[#2D8ACA]/15 to-80%;
+}
+
+.fi-topbar nav,
+.fi-sidebar-header {
+    @apply bg-[#1C1C1D];
+}
+
+.fi-main-sidebar {
+    @apply bg-[#1C1C1D] lg:bg-transparent;
+}
+
+.fi-logo {
+    @apply text-white;
+}
+
+.fi-sidebar-item-label {
+    @apply text-white;
+}
+
+.fi-sidebar-item:hover {
+    a {
+        @apply bg-transparent;
+    }
+
+    .fi-sidebar-item-label,
+    .fi-sidebar-item-icon {
+        @apply text-[#1592E9];
+    }
+}
+
+.fi-sidebar-item.fi-active a {
+    @apply bg-transparent;
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active .fi-sidebar-item-icon {
+    @apply text-[#1592E9];
+}
+
+.fi-badge {
+    @apply bg-[#1592E9] text-white;
+
+    &.fi-color-success {
+        @apply bg-green-600;
+    }
+    &.fi-color-danger {
+        @apply bg-red-600;
+    }
+    &.fi-color-info {
+        @apply bg-sky-600;
+    }
+    &.fi-color-gray {
+        @apply bg-gray-600;
+    }
+    &.fi-color-gray {
+        @apply bg-gray-600;
+    }
+    &.fi-color-warning {
+        @apply bg-yellow-600;
+    }
+}
+
+.fi-header-heading,
+.fi-ta-header-heading {
+    @apply text-white;
+}
+
+.fi-header-subheading {
+    @apply text-gray-300;
+}
+
+.fi-ta-ctn,
+.fi-form,
+.fi-dropdown-panel,
+.fi-ta-filters,
+.fi-modal-window,
+.fi-section,
+.fi-fo-tabs,
+.fi-in-tabs {
+    @apply bg-[#141414] p-4 rounded-xl shadow-xl;
+
+    h2,
+    h4,
+    .fi-fo-checkbox-list-option-label span,
+    .fi-modal-heading,
+    .fi-section-header-heading {
+        @apply text-white;
+    }
+
+    .fi-tabs-item {
+        @apply bg-white;
+        &.fi-active {
+            @apply bg-[#1592E9];
+
+            span {
+                @apply text-white;
+            }
+        }
+    }
+
+    .fi-tabs-item-label {
+        @apply text-[#141414];
+    }
+}
+
+.fi-ta-header-cell,
+.fi-ta-actions-header-cell,
+.fi-ta-selection-cell,
+.fi-ta-row,
+.fi-ta-group-selection-cell {
+    @apply bg-[#08283F];
+
+    span {
+        @apply text-white;
+    }
+}
+
+.fi-ta-table tbody tr:nth-child(even) {
+    @apply bg-neutral-900;
+
+    span.fi-ta-text-item-label {
+        @apply text-white;
+    }
+}
+
+.fi-ta-table tbody tr:nth-child(odd),
+.fi-ta-table .fi-ta-group-header {
+    @apply bg-[#1C1C1C];
+
+    span.fi-ta-text-item-label {
+        @apply text-white;
+    }
+}
+
+.fi-pagination-overview {
+    @apply text-white;
+}
+
+.fi-fo-field-wrp-label span {
+    @apply text-white;
+}
+
+.fi-btn-color-gray span {
+    @apply text-neutral-900 hover:text-neutral-800;
+}
+.fi-input-wrp,
+.fi-input-wrp-input button div {
+    @apply bg-[#252627];
+    /* .fi-select-input,
+    .fi-fo-file-upload .filepond--root,
+    .fi-fo-textarea {
+        @apply overflow-hidden;
+    } */
+    span,
+    select,
+    textarea,
+    .fi-input {
+        @apply text-white;
+    }
+}
+
+.fi-fo-file-upload .filepond--root {
+    @apply bg-[#252627] overflow-hidden;
+}
+
+.fi-ta-search-field .fi-input-wrp {
+    @apply bg-[#252627];
+
+    span,
+    select,
+    input {
+        @apply text-white;
+    }
+}
+
+.fi-ta-filter-indicators {
+    @apply bg-[#252627];
+
+    span {
+        @apply text-white;
+    }
+}
+
+.fi-dropdown-list-item-label {
+    @apply text-white;
+}
+
+.fi-ta-selection-indicator {
+    @apply bg-neutral-900;
+}
+
+.fi-in-repeatable-item {
+    @apply bg-[#252627];
+
+    span {
+        @apply text-white;
+    }
+}
+
+.fi-fo-repeater .fi-fo-repeater-item {
+    @apply bg-[#141414] p-4 rounded-xl shadow-xl;
+}
+
+.fi-in-entry-wrp-label {
+    span {
+        @apply text-white;
+    }
+}
+
+.fi-in-text-item div {
+    @apply text-white;
+}
+
+.broadcast-message-group {
+    @apply grid grid-cols-12 gap-3;
+
+    .format-textarea {
+        @apply col-span-8;
+
+        textarea {
+            @apply text-white;
+        }
+    }
+    .format-list {
+        @apply col-span-4;
+    }
+}
+
+.fi-ac-action {
+    @apply text-white;
+
+    &.fi-ac-link-action.fi-color-success span {
+        @apply text-green-600;
+    }
+    &.fi-ac-link-action.fi-color-danger span {
+        @apply text-red-600;
+    }
+    &.fi-ac-link-action.fi-color-info span {
+        @apply text-sky-600;
+    }
+    &.fi-ac-link-action.fi-color-gray span {
+        @apply text-gray-600;
+    }
+
+    &.fi-ac-grouped-action.fi-color-success {
+        @apply hover:bg-green-600;
+    }
+    &.fi-ac-grouped-action.fi-color-danger {
+        @apply hover:bg-red-600;
+    }
+    &.fi-ac-grouped-action.fi-color-info {
+        @apply hover:bg-sky-600;
+    }
+    &.fi-ac-grouped-action.fi-color-gray {
+        @apply hover:bg-gray-600;
+    }
+    &.fi-ac-grouped-action.fi-color-warning {
+        @apply hover:bg-yellow-600;
+    }
+
+    &.fi-ac-link-action.fi-color-success {
+        @apply hover:text-green-600;
+    }
+    &.fi-ac-link-action.fi-color-danger {
+        @apply hover:text-red-600;
+    }
+    &.fi-ac-link-action.fi-color-info {
+        @apply hover:text-sky-600;
+    }
+}
+
+.fi-in-text-item {
+    &.fi-color-success div {
+        @apply text-green-600;
+    }
+    &.fi-color-danger div {
+        @apply text-red-600;
+    }
+    &.fi-color-info div {
+        @apply text-sky-600;
+    }
+    &.fi-color-gray div {
+        @apply text-gray-600;
+    }
+}
+
+.choices__list.choices__list--dropdown {
+    @apply bg-[#141414];
+
+    /* &.choices__list {
+        &choices__item--selectable {
+            @apply text-white;
+
+            &.is-highlighted {
+                @apply bg-[#1592E9];
+            }
+        }
+    }
+    &.choices__item--selectable.is-highlighted {
+        @apply bg-[#1592E9];
+    } */
+
+    .choices__item--selectable {
+        @apply text-white;
+
+        &.is-highlighted {
+            @apply bg-[#1592E9]/30 cursor-pointer;
+        }
+    }
+}
+
+.copyable-code {
+    @apply font-semibold text-white transition-all cursor-pointer hover:underline hover:text-blue-800;
+}

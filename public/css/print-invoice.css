@@ -1,0 +1,55 @@
+body {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    overflow-x: hidden;
+    font-size: 16px;
+}
+
+@media print {
+    .no-print,
+    .no-print * {
+        display: none !important;
+    }
+    .print-col-6 {
+        width: 50%;
+    }
+    .row {
+        max-width: 1200px !important;
+    }
+
+    .table thead th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+.a4 {
+    max-width: 210mm;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* .table thead th {
+    background-color: #2abfc2;
+    line-height: 35px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact !important;
+} */
+
+.table tbody tr:nth-child(odd) {
+    background-color: #f2f2ef;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+.trapezoid-left {
+    clip-path: polygon(0 1%, 100% 0, 77% 100%, 0% 100%);
+}
+.trapezoid-right {
+    clip-path: polygon(23% 0, 100% 0%, 100% 100%, 0% 100%);
+}
+.trapezoid-bottom-left {
+    clip-path: polygon(0 0, 77% 0, 100% 100%, 0% 100%);
+}
