@@ -39,6 +39,26 @@ OpenCode is the primary runtime. The native commands are:
 
 Cursor remains compatible through `.cursor/`. See `docs/09-ai-workspace/cursor-setup.md`.
 
+## Project context baseline (as-is)
+
+These documents are the reconstructed baseline of the project, not empty templates. Each one states its evidence and open questions.
+
+| Document | What it covers |
+|---|---|
+| [DISC-001](00-discovery/DISC-001-blueshark-berp-context.md) | Users, problem, current state, constraints, risks |
+| [PRD-001](01-prd/PRD-001-berp-product-baseline.md) | Capability map, user stories, requirements, NFRs |
+| [ARCH-001](02-architecture/ARCH-001-berp-system-context.md) | Components, data flows, boundaries, failure modes |
+| [ADR-001](02-architecture/adr/ADR-001-modular-monolith-dual-panels.md) | Modular monolith + dual Filament panels |
+| [ADR-002](02-architecture/adr/ADR-002-reporting-views-mariadb.md) | MariaDB reporting views |
+| [ADR-003](02-architecture/adr/ADR-003-partner-api-envelope.md) | Partner API envelope and client-token auth |
+| [API-001](03-api/API-001-partner-api-baseline.md) | Current partner API contract and gaps |
+| [UX-001](04-uiux/UX-001-current-experience-map.md) | Surfaces, flows, states, accessibility |
+| [DB-001](05-database/DB-001-schema-baseline.md) | Tables, views, FKs, indexes, data quality |
+| [TEST-001](06-testing/TEST-001-current-coverage-and-strategy.md) | Coverage baseline and P0/P1 test plan |
+| [SEC-001](07-security/SEC-001-threat-model.md) | Threat model and security findings |
+| [PLAN-001](08-delivery/PLAN-001-stabilization-roadmap.md) | Prioritized remediation roadmap |
+| [OPS-001](08-delivery/KNOWN-ISSUES.md) | Known issues and technical debt |
+
 ## Lifecycle
 
 ```text

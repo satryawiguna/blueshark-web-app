@@ -84,6 +84,10 @@ opencode mcp list
 
 Notion root: **BlueShark Web App — Project OS** (`42b0105c-d06a-80c3-a5e6-c1c0b571d23b`).
 
+## Project context
+
+The repository now contains a reconstructed, evidence-based baseline of the product: Discovery, PRD, Architecture and ADRs, API, UI/UX, Database, Testing, Security, and a stabilization roadmap. Start at `docs/README.md#project-context-baseline-as-is`.
+
 ## Project layout
 
 ```text

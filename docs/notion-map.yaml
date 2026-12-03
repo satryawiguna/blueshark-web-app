@@ -111,3 +111,63 @@ docs:
     repo: docs/08-delivery/KNOWN-ISSUES.md
     notion_page_id: ""
     notion_url: ""
+  disc-001:
+    id: DISC-001
+    repo: docs/00-discovery/DISC-001-blueshark-berp-context.md
+    notion_page_id: ""
+    notion_url: ""
+  prd-001:
+    id: PRD-001
+    repo: docs/01-prd/PRD-001-berp-product-baseline.md
+    notion_page_id: ""
+    notion_url: ""
+  arch-001:
+    id: ARCH-001
+    repo: docs/02-architecture/ARCH-001-berp-system-context.md
+    notion_page_id: ""
+    notion_url: ""
+  adr-001:
+    id: ADR-001
+    repo: docs/02-architecture/adr/ADR-001-modular-monolith-dual-panels.md
+    notion_page_id: ""
+    notion_url: ""
+  adr-002:
+    id: ADR-002
+    repo: docs/02-architecture/adr/ADR-002-reporting-views-mariadb.md
+    notion_page_id: ""
+    notion_url: ""
+  adr-003:
+    id: ADR-003
+    repo: docs/02-architecture/adr/ADR-003-partner-api-envelope.md
+    notion_page_id: ""
+    notion_url: ""
+  api-001:
+    id: API-001
+    repo: docs/03-api/API-001-partner-api-baseline.md
+    notion_page_id: ""
+    notion_url: ""
+  ux-001:
+    id: UX-001
+    repo: docs/04-uiux/UX-001-current-experience-map.md
+    notion_page_id: ""
+    notion_url: ""
+  db-001:
+    id: DB-001
+    repo: docs/05-database/DB-001-schema-baseline.md
+    notion_page_id: ""
+    notion_url: ""
+  test-001:
+    id: TEST-001
+    repo: docs/06-testing/TEST-001-current-coverage-and-strategy.md
+    notion_page_id: ""
+    notion_url: ""
+  sec-001:
+    id: SEC-001
+    repo: docs/07-security/SEC-001-threat-model.md
+    notion_page_id: ""
+    notion_url: ""
+  plan-001:
+    id: PLAN-001
+    repo: docs/08-delivery/PLAN-001-stabilization-roadmap.md
+    notion_page_id: ""
+    notion_url: ""
