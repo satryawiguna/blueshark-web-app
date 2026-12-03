@@ -266,3 +266,23 @@ docs:
     repo: docs/08-delivery/plans/PLAN-002-change-request-delivery-plan.md
     notion_page_id: 42b0105c-d06a-8104-9f86-f8618f82aa2c
     notion_url: https://app.notion.com/p/42b0105cd06a81049f86f8618f82aa2c
+  plan-003:
+    id: PLAN-003
+    repo: docs/08-delivery/plans/PLAN-003-audit-trail-implementation.md
+    notion_page_id: 42b0105c-d06a-8159-95c1-eadcd165db34
+    notion_url: https://app.notion.com/p/42b0105cd06a815995c1eadcd165db34
+  plan-004:
+    id: PLAN-004
+    repo: docs/08-delivery/plans/PLAN-004-magic-token-implementation.md
+    notion_page_id: 42b0105c-d06a-8104-9607-e3b0791df4ed
+    notion_url: https://app.notion.com/p/42b0105cd06a81049607e3b0791df4ed
+  plan-005:
+    id: PLAN-005
+    repo: docs/08-delivery/plans/PLAN-005-partner-entitlement-implementation.md
+    notion_page_id: 42b0105c-d06a-81d8-b637-d4e3992ac74b
+    notion_url: https://app.notion.com/p/42b0105cd06a81d8b637d4e3992ac74b
+  plan-006:
+    id: PLAN-006
+    repo: docs/08-delivery/plans/PLAN-006-kyc-retention-implementation.md
+    notion_page_id: 42b0105c-d06a-817f-b7a2-ca9ac548e8e0
+    notion_url: https://app.notion.com/p/42b0105cd06a817fb7a2ca9ac548e8e0

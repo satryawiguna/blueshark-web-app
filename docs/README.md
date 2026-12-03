@@ -59,6 +59,10 @@ These documents are the reconstructed baseline of the project, not empty templat
 | [SEC-001](07-security/SEC-001-threat-model.md) | Threat model and security findings |
 | [PLAN-001](08-delivery/PLAN-001-stabilization-roadmap.md) | Prioritized remediation roadmap |
 | [PLAN-002](08-delivery/plans/PLAN-002-change-request-delivery-plan.md) | Phased delivery plan for PRD-002 |
+| [PLAN-003](08-delivery/plans/PLAN-003-audit-trail-implementation.md) | P0 audit trail implementation |
+| [PLAN-004](08-delivery/plans/PLAN-004-magic-token-implementation.md) | P0 magic token hardening |
+| [PLAN-005](08-delivery/plans/PLAN-005-partner-entitlement-implementation.md) | P0 partner entitlement |
+| [PLAN-006](08-delivery/plans/PLAN-006-kyc-retention-implementation.md) | P0 KYC retention |
 | [OPS-001](08-delivery/KNOWN-ISSUES.md) | Known issues and technical debt |
 
 ## Business flows
