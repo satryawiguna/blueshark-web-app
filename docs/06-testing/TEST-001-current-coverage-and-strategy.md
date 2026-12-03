@@ -16,7 +16,7 @@ notion_url: https://app.notion.com/p/42b0105cd06a81c6bc63c5ef7ae49609
 
 ## Summary
 
-The repository has **two tests**: a unit assertion that `true` is true, and a feature test that `/` redirects to `/lp/solo1`. CI runs Pint, PHPStan/Larastan, and Pest against MariaDB, and it is green. That proves the pipeline works, not that the business works. There is **no domain coverage** for orders, payments, promotions, subscriptions, auth, API, reports, or notifications, and only `UserFactory` exists.
+The repository now has **18 tests**. The original two examples remain, and the 2026-12-03 security slice added P0 coverage for POS authorization, panel access, signed receipts, OTP expiry/attempts, and payment callback idempotency/amount checks. CI runs Pint, PHPStan/Larastan, and Pest against MariaDB, and it is green. Coverage is still thin for orders, promotions, reports, notifications, and the broader API, but the highest-risk paths now have regression tests. Factories exist for `User`, `Order`, `PaymentRequest`, and `Subscription`.
 
 ## What exists
 
@@ -27,31 +27,32 @@ The repository has **two tests**: a unit assertion that `true` is true, and a fe
 | Test database | Working | MariaDB `berp_test` via `.env.testing` |
 | CI | Working | Pint (changed files), PHPStan, Pest, asset build |
 | Factories | Minimal | `database/factories/UserFactory.php` only |
-| Domain tests | Missing | None |
+| Domain tests | Partial | P0 security slice added |
 | Coverage reporting | Not configured | No coverage driver/threshold |
 | Browser/visual tests | Missing | None |
-| Security tests | Missing | None |
+| Security tests | Partial | POS, panel, receipt, OTP, callback tests added |
+| Factories | Partial | User, Order, PaymentRequest, Subscription |
 
 ## Baseline results
 
 ```text
-Tests: 2 passed (3 assertions)
-Duration: ~20s (includes migrations)
+Tests: 18 passed (44 assertions)
+Duration: ~24s (includes migrations)
 ```
 
-The duration is dominated by migrations, not by test logic.
+The duration is dominated by migrations, not by test logic. The new tests cover the P0 security slice; the gaps below remain for the wider domain.
 
 ## Coverage gaps
 
 | Domain | Critical behavior not tested |
 |---|---|
 | Orders | Create order, order number generation, totals/tax, cancellation, soft delete, payment status |
-| POS | Auth on `/admin/pos/create`, wizard state, customer/item/payment steps |
+| POS | Wizard state, customer/item/payment steps (auth now covered) |
 | SOLO1 promo | Registration, duplicate NRIC, channel source, terms/counter-offer, KYC upload |
 | MariiCAS | QR parsing, expiry rejection, non-MariiCAS URL rejection, SSRF allowlist |
-| Payments | Payment request creation, callback success/failure, replay, reference mismatch, amount tampering |
+| Payments | Payment request creation, callback success/failure, replay, reference/amount checks (covered); full provider signature path still missing |
 | Refunds | Wallet refund success/failure, status transitions, idempotency |
-| Subscriptions | Enrollment reuse, e-mandate failure, OTP send/verify, OTP attempts, prorate, activation |
+| Subscriptions | Enrollment reuse, e-mandate failure, OTP expiry/attempts (covered), prorate, activation |
 | Recurring billing | First/recurring command behavior, duplicate prevention, provider failure |
 | API | Dashboard/orders auth, validation, unknown phone, cross-customer access, envelope, no pagination |
 | Auth/panels | Panel access, Shield permissions, customer self-scoping, IDOR |

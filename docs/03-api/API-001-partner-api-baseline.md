@@ -182,25 +182,24 @@ The callback expects a BPG/QBayar-shaped payload:
 
 ### Behavior
 
-1. Find `PaymentRequest` by `{request_id}`.
-2. If not found, log and return an empty `200`.
-3. If the request status is already `1`, log and return an empty `200`.
-4. If `payment_reference` does not match, log and return an empty `200`.
+1. Validate the nested `data` payload (`status`, `payment_reference`, `payment_amount`; optional mode/external reference).
+2. Start a database transaction and lock the `PaymentRequest` row (`lockForUpdate`).
+3. If not found, already paid, or the reference does not match, return `200` and do nothing.
+4. If the amount differs from the payment request by more than 0.01, return `422` and do nothing.
 5. If `data.status == 1`:
    - Resolve `PaymentMode` by `code`; fall back to ID `1`.
-   - Create a `Payment`.
-   - Update the `PaymentRequest` status, external reference, mode.
+   - Create a `Payment` with status `1`.
+   - Update the `PaymentRequest` status, external reference, and mode.
    - Create a customer login access token.
-   - Dispatch `PromoSoloBroadcastMessageJob`.
-6. If the status is not `1`, log an error. No failure state is set on the request in this branch.
+   - Dispatch `PromoSoloBroadcastMessageJob` after commit.
+6. If the status is not `1`, mark the request failed (`-1`).
+7. Log only IDs/references, never the full payload.
 
 ### Gaps
 
-- No signature verification.
-- No database transaction around payment creation and request update.
-- No unique constraint on the payment reference.
-- Full payload is logged at debug level.
-- Empty `200` responses make failures indistinguishable from success to the caller.
+- No provider signature/shared-secret verification.
+- No unique constraint on `(payment_request_id, payment_reference)`; the dev database already contains three duplicate groups, so a unique index needs cleanup first.
+- Empty `200` responses for not-found/reference-mismatch make failures indistinguishable from success to the caller.
 - The route is under the `api` group but has no auth.
 
 ## Errors
@@ -210,7 +209,8 @@ The callback expects a BPG/QBayar-shaped payload:
 | 403 | 403 | Validation failure (base controller default) |
 | 401 | 401 | Missing/invalid Sanctum token on `/api/user` |
 | 401 | 401 | Missing/invalid Passport client token on dashboard/orders |
-| 200 | 200 | Callback accepted, including not-found/duplicate/mismatch cases |
+| 422 | 422 | Invalid callback payload or amount mismatch |
+| 200 | 200 | Callback accepted, including not-found/duplicate/reference-mismatch cases |
 
 ## Pagination, filtering, sorting
 

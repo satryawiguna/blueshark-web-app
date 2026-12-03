@@ -7,6 +7,7 @@ use App\Livewire\POS\MainPosPage;
 use App\Livewire\Subscribe\Battery\MainPage;
 use App\Livewire\Subscribe\Complete;
 use App\Models\User;
+use Illuminate\Routing\Middleware\ValidateSignature;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -43,6 +44,7 @@ Route::get('/', function (\Illuminate\Http\Request $request) {
 });
 
 Route::get('order-receipt/{id}', OrderReceipt::class)
+    ->middleware(ValidateSignature::class)
     ->name('order-receipt');
 
 Route::middleware(['auth'])->group(function () {
@@ -53,7 +55,10 @@ Route::get('/admin/login', function () {
     return redirect('/login');
 });
 
-Route::group(['prefix' => 'admin'], function () {
+Route::group([
+    'prefix' => 'admin',
+    'middleware' => ['auth', 'can:create,'.\App\Models\Order::class],
+], function () {
     Route::get('pos/create', MainPosPage::class);
 });
 

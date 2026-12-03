@@ -81,29 +81,44 @@ The repository is pushed to `https://github.com/satryawiguna/blueshark-web-app` 
 
 **Required:** rotate all affected credentials at IDS/QBill; purge history or recreate the repository; audit provider logs. See `SEC-001`, finding SEC-001.
 
-## KI-008 — Public POS and receipt routes
+## KI-008 — Public POS and receipt routes — resolved 2026-12-03
 
-- `/admin/pos/create` has only `web` middleware and renders the order wizard.
-- `/order-receipt/{id}` has only `web` middleware and renders order/PII details by sequential ID.
+- `/admin/pos/create` now requires `auth` and `can:create,App\Models\Order`.
+- `/order-receipt/{id}` now requires a signed URL; unsigned requests return 403.
+- Regression tests: `PosAccessTest`, `OrderReceiptAccessTest`.
 
-**Next step:** require authentication and ownership, or use signed URLs. Add regression tests.
+Remaining: signed receipt links can still be shared intentionally; set an appropriate lifetime and avoid logging them.
 
 ## KI-009 — PII storage, OTP logging, and unsafe uploads
 
-- NRIC front/back, selfie, and MariiCAS PDFs are stored on the public disk.
-- KYC image validation allows `svg`, creating a stored-XSS risk.
-- OTPs are logged in plaintext and there is no attempt limit.
-- Several controllers/services log full request or payment payloads.
+**Partially resolved 2026-12-03:**
 
-**Next step:** private disk, remove `svg`, stop logging PII/OTP, add OTP expiry/lockout. See `SEC-001`, findings SEC-004/005/010/012.
+- OTP plaintext logging removed.
+- OTP now expires after 5 minutes and locks after 5 failed attempts (`SubscriptionOtpTest`).
+- `svg` removed from KYC image validation.
+- Payment callback and subscription result payload logging removed.
+
+**Still open:**
+
+- NRIC front/back, selfie, and MariiCAS PDFs are still stored on the public disk.
+- Several controllers/services still log full request or PII payloads (`NotifyController`, `ApiRequest`, `Payment::refund`).
+- No resend cooldown for OTP.
+
+**Next step:** private disk + signed access, remaining log redaction. See `SEC-001`, findings SEC-004/005/010/012.
 
 ## KI-010 — Authorization and API trust gaps
 
-- `User::canAccessPanel()` returns `true` for every authenticated user.
+**Partially resolved 2026-12-03:**
+
+- Admin panel access now requires `super_admin` or `sysadmin`; the customer panel remains available to authenticated users (`PanelAccessTest`).
+- Duplicate customer `OrderResource` with `$shouldSkipAuthorization` removed.
+
+**Still open:**
+
 - The partner API accepts an arbitrary `phone_no` with a shared client token.
 - `POSPolicy` is empty; `PromoSoloPolicy` uses legacy `promo::solo::old` permission names.
 
-**Next step:** define panel access by role, bind partner tokens to a partner/customer entitlement, verify policies, and add authz/IDOR tests. See `SEC-001`, findings SEC-008/009.
+**Next step:** bind partner tokens to a partner/customer entitlement, verify policies, and add IDOR tests. See `SEC-001`, findings SEC-008/009.
 
 ## KI-011 — Schema integrity and performance
 
@@ -111,8 +126,8 @@ The repository is pushed to `https://github.com/satryawiguna/blueshark-web-app` 
 
 **Next step:** additive FK/index migrations after orphan cleanup; fix money/timestamp types. See `DB-001`.
 
-## KI-012 — Domain test coverage is effectively zero
+## KI-012 — Domain test coverage is still thin
 
-Only two example tests exist, and only `UserFactory` is available. CI is green because it tests almost nothing.
+The 2026-12-03 security slice added 16 tests (18 total), covering POS auth, panel access, signed receipts, OTP expiry/attempts, and payment callback idempotency/amount checks. Factories now exist for `User`, `Order`, `PaymentRequest`, and `Subscription`.
 
-**Next step:** follow the P0/P1 plan in `TEST-001`; add factories and security/flow tests before the next risky change.
+**Still missing:** order totals, promo registration, e-mandate flows, recurring billing, reports, notifications, and most API contract tests. Follow the P0/P1 plan in `TEST-001`.

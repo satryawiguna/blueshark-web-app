@@ -64,12 +64,12 @@ BERP supports four commercial motions: retail/POS, the SOLO1 promotion, battery 
 
 | Capability | Status | Evidence |
 |---|---|---|
-| Admin authentication | Partial | Filament panel auth; `User::canAccessPanel()` returns `true` for every user |
+| Admin authentication | Partial | Filament panel auth; admin panel now restricted to `super_admin`/`sysadmin`; customer panel open to authenticated users |
 | Customer authentication | Partial | Filament customer panel; magic token login via `/` and `access_tokens` |
 | IDS integration | Implemented | `ids/login`, `PassportCredential`, `SyncIdsId`, `config/ids.php` |
 | Roles and permissions | Partial | Spatie Permission; one `super_admin` role with 118 permissions; `Gate::before` sysadmin bypass |
 | Product catalog | Implemented | `products`, `product_images`, `accessories`, `accessory_images`, `accessory_product`, `master_options` |
-| POS order capture | Partial | `OrderWizard` steps Customer/Item/Payment; public `/admin/pos/create`; steps are thin |
+| POS order capture | Partial | `OrderWizard` steps Customer/Item/Payment; `/admin/pos/create` now requires auth + `create_order`; steps are still thin |
 | Admin order management | Implemented | `OrderResource` over `v_order_with_payment`; view/print; no edit |
 | Order cancellation | Implemented | `orders.status = -1`, `cancelled_*` fields |
 | Promo SOLO1 registration | Implemented | `PromoSolo`, `Solo1` Livewire, `promo_solo` table |
@@ -79,13 +79,13 @@ BERP supports four commercial motions: retail/POS, the SOLO1 promotion, battery 
 | Promo notifications | Implemented | WhatsApp templates via `PromoSoloBroadcastMessageJob` |
 | Subscription catalog | Implemented | `bills` with code/name/amount/frequency/interval |
 | Subscription enrollment | Implemented | `SubscribeService`, `enrollments`, e-mandate URL |
-| Subscription OTP | Partial | SMS/WhatsApp OTP; logged in plaintext; no attempt limit |
+| Subscription OTP | Partial | SMS/WhatsApp OTP; 5-minute expiry and 5-attempt lock added; resend cooldown missing |
 | Recurring billing | Implemented | Scheduled `app:request-first-payment`, `app:request-payment`; daily |
 | Subscription receipts | Implemented | `subscription_receipts`; receipt number `BS-{id}` |
 | Retail payments | Implemented | `payment_requests`, `payments`, `payment_modes`, deposits, withdrawals |
 | Refunds | Partial | `Payment::refund` calls wallet; logs PII; no transaction |
 | Customer order history | Implemented | `CustomerOrderResource` scoped to `auth()->id()` |
-| Public receipt | Implemented | `/order-receipt/{id}` with no auth/ownership check |
+| Public receipt | Implemented | `/order-receipt/{id}` requires a signed URL |
 | Reports | Implemented | Four MariaDB views + Filament report pages + Excel exports |
 | Partner API | Implemented | `/api/dashboard`, `/api/orders`, `/api/user`, payment callback |
 | API documentation | Partial | Scramble at `/docs/api`; `viewApiDocs` gate undefined outside local |
@@ -183,24 +183,24 @@ BERP supports four commercial motions: retail/POS, the SOLO1 promotion, battery 
 | FR-002 | Generate unique order numbers | Implemented | `generateOrderNumber()` in `app/helpers.php`; uses a query + max suffix |
 | FR-003 | Support order cancellation with actor, reason, timestamp | Implemented | `orders.cancelled_*` |
 | FR-004 | Support soft deletion | Implemented | `Order`, `PromoSolo`, `Bill`, `Enrollment` |
-| FR-005 | Protect POS with authentication and authorization | Broken | `/admin/pos/create` has only `web` middleware |
+| FR-005 | Protect POS with authentication and authorization | Implemented | `auth` + `can:create,App\Models\Order`; test added |
 | FR-006 | Register promo customers and capture channel source | Implemented | `Solo1::saveAndLoginUser`, `promo_solo.channel_source` |
 | FR-007 | Validate NRIC with a custom rule | Implemented | `App\Rules\Nric` |
 | FR-008 | Store NRIC, selfie, and MariiCAS documents privately | Broken | Files stored on `public` disk |
 | FR-009 | Verify MariiCAS QR and expiry | Partial | QR read + spider; prefix check only |
 | FR-010 | Capture promo agreement or counter-offer | Implemented | `customer_agreement`, `accept_counter_offer` |
 | FR-011 | Create BPG payment request and redirect | Implemented | `Solo1::createPaymentRequest`, `Bpg` |
-| FR-012 | Process promo payment callback | Partial | `PaymentCallback`; no signature, no transaction |
+| FR-012 | Process promo payment callback | Partial | `PaymentCallback`; transaction + amount/reference checks; provider signature missing |
 | FR-013 | Create a customer magic login token after payment | Implemented | `AccessToken::createUserLoginAccessToken` |
 | FR-014 | Enroll subscriber and create e-mandate | Implemented | `SubscribeService` |
-| FR-015 | Send and verify OTP | Partial | Hash check; OTP logged; no attempt limit |
+| FR-015 | Send and verify OTP | Partial | Hash check + 5-minute expiry + 5-attempt lock; resend cooldown missing |
 | FR-016 | Prorate the first subscription payment | Partial | `RequestFirstPayment`; subtracts RM 1.00 for OTP even though the comment says add |
 | FR-017 | Request recurring debits | Implemented | `app:request-payment` scheduled daily |
 | FR-018 | Record subscription receipts | Implemented | `subscription_receipts` |
 | FR-019 | Refund a payment to the customer wallet | Partial | `Payment::refund`; no transaction, PII logs |
 | FR-020 | Show customers only their own orders | Implemented | `CustomerOrderResource` query scope |
 | FR-021 | Print receipts | Implemented | `/order-receipt/{id}`, `/print-order/{id}`, Gotenberg |
-| FR-022 | Protect order receipts | Broken | `/order-receipt/{id}` public |
+| FR-022 | Protect order receipts | Implemented | Signed URL; unsigned requests return 403 |
 | FR-023 | Provide daily sales, bike sales, promotion, completed order, subscription reports | Implemented | Four views + Filament pages |
 | FR-024 | Export reports to Excel | Implemented | `app/Exports` |
 | FR-025 | Provide partner dashboard/order endpoints | Implemented | `DashboardController`, `OrderController` |

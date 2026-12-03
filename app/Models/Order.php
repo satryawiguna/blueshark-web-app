@@ -3,16 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Order extends Model
 {
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
     protected $guarded = [];
-
 
     public function customer()
     {
@@ -64,6 +64,7 @@ class Order extends Model
     public function getColourNamesAttribute()
     {
         $colourIds = $this->bikes()->pluck('colour');
+
         return MasterOption::whereIn('id', $colourIds)->pluck('option_value')->toArray();
     }
 
@@ -71,10 +72,15 @@ class Order extends Model
     {
         return Attribute::make(
             get: function () {
-                if ($this->status == -1) return 'Cancelled';
-                elseif ($this->status == 0) return 'Pending';
-                elseif ($this->status == 1) return 'Completed';
-                else return 'Unknown';
+                if ($this->status == -1) {
+                    return 'Cancelled';
+                } elseif ($this->status == 0) {
+                    return 'Pending';
+                } elseif ($this->status == 1) {
+                    return 'Completed';
+                } else {
+                    return 'Unknown';
+                }
             },
         );
     }
@@ -94,7 +100,7 @@ class Order extends Model
 
             if ($balance == 0) {
                 return 'Fully Paid';
-            } else if ($balance > 0) {
+            } elseif ($balance > 0) {
                 return 'Overpaid';
             } else {
                 return 'Partially Paid';
