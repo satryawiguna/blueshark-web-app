@@ -246,3 +246,13 @@ docs:
     repo: docs/10-business/BIZ-014-operational-exception-and-runbook-matrix.md
     notion_page_id: 42b0105c-d06a-81a1-b0d3-f5105685a9b8
     notion_url: https://app.notion.com/p/42b0105cd06a81a1b0d3f5105685a9b8
+  biz-015:
+    id: BIZ-015
+    repo: docs/10-business/BIZ-015-executive-business-context-summary.md
+    notion_page_id: 42b0105c-d06a-81c4-a136-c6d5538b3c1a
+    notion_url: https://app.notion.com/p/42b0105cd06a81c4a136c6d5538b3c1a
+  biz-016:
+    id: BIZ-016
+    repo: docs/10-business/BIZ-016-business-rules-validation-pack.md
+    notion_page_id: 42b0105c-d06a-81b6-8be6-cf96da10fa3b
+    notion_url: https://app.notion.com/p/42b0105cd06a81b68be6cf96da10fa3b

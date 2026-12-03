@@ -80,6 +80,8 @@ The business-flow series explains how the company operates, independent of code 
 | [BIZ-012](10-business/BIZ-012-customer-journey-map.md) | Customer journey map |
 | [BIZ-013](10-business/BIZ-013-business-rules-validation-workbook.md) | Business rules validation workbook |
 | [BIZ-014](10-business/BIZ-014-operational-exception-and-runbook-matrix.md) | Operational exception and runbook matrix |
+| [BIZ-015](10-business/BIZ-015-executive-business-context-summary.md) | Executive business context summary |
+| [BIZ-016](10-business/BIZ-016-business-rules-validation-pack.md) | Business rules validation pack |
 
 ## Lifecycle
 
