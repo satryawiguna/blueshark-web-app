@@ -18,6 +18,8 @@ This folder documents how BlueShark BERP works as a business, not how the code i
 | `BIZ-009` | End-to-end business process map | All |
 | `BIZ-010` | RACI and decision rights | All |
 | `BIZ-011` | Business rules and KPI catalog | All |
+| `BIZ-012` | Customer journey map | Customer-facing teams |
+| `BIZ-013` | Business rules validation workbook | Business owners, finance, ops |
 
 ## How to use these documents
 

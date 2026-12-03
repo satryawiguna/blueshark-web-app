@@ -231,3 +231,13 @@ docs:
     repo: docs/10-business/BIZ-011-business-rules-and-kpi-catalog.md
     notion_page_id: 42b0105c-d06a-81c3-9bd8-c1dbb379339a
     notion_url: https://app.notion.com/p/42b0105cd06a81c39bd8c1dbb379339a
+  biz-012:
+    id: BIZ-012
+    repo: docs/10-business/BIZ-012-customer-journey-map.md
+    notion_page_id: 42b0105c-d06a-8156-aa3a-cd21c8362104
+    notion_url: https://app.notion.com/p/42b0105cd06a8156aa3acd21c8362104
+  biz-013:
+    id: BIZ-013
+    repo: docs/10-business/BIZ-013-business-rules-validation-workbook.md
+    notion_page_id: 42b0105c-d06a-81c6-9671-d8585a3f2785
+    notion_url: https://app.notion.com/p/42b0105cd06a81c69671d8585a3f2785
