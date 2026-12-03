@@ -47,6 +47,7 @@ These documents are the reconstructed baseline of the project, not empty templat
 |---|---|
 | [DISC-001](00-discovery/DISC-001-blueshark-berp-context.md) | Users, problem, current state, constraints, risks |
 | [PRD-001](01-prd/PRD-001-berp-product-baseline.md) | Capability map, user stories, requirements, NFRs |
+| [PRD-002](01-prd/PRD-002-business-change-requests.md) | 15 change requests from the validation session |
 | [ARCH-001](02-architecture/ARCH-001-berp-system-context.md) | Components, data flows, boundaries, failure modes |
 | [ADR-001](02-architecture/adr/ADR-001-modular-monolith-dual-panels.md) | Modular monolith + dual Filament panels |
 | [ADR-002](02-architecture/adr/ADR-002-reporting-views-mariadb.md) | MariaDB reporting views |
@@ -57,6 +58,7 @@ These documents are the reconstructed baseline of the project, not empty templat
 | [TEST-001](06-testing/TEST-001-current-coverage-and-strategy.md) | Coverage baseline and P0/P1 test plan |
 | [SEC-001](07-security/SEC-001-threat-model.md) | Threat model and security findings |
 | [PLAN-001](08-delivery/PLAN-001-stabilization-roadmap.md) | Prioritized remediation roadmap |
+| [PLAN-002](08-delivery/plans/PLAN-002-change-request-delivery-plan.md) | Phased delivery plan for PRD-002 |
 | [OPS-001](08-delivery/KNOWN-ISSUES.md) | Known issues and technical debt |
 
 ## Business flows
