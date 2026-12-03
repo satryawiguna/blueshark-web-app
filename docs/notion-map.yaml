@@ -311,3 +311,28 @@ docs:
     repo: docs/08-delivery/plans/PLAN-011-qbill-source-of-truth-implementation.md
     notion_page_id: 42b0105c-d06a-814c-a366-fc09beb09c9c
     notion_url: https://app.notion.com/p/42b0105cd06a814ca366fc09beb09c9c
+  plan-012:
+    id: PLAN-012
+    repo: docs/08-delivery/plans/PLAN-012-pos-discount-implementation.md
+    notion_page_id: 42b0105c-d06a-8187-af0d-e7d594c15fb3
+    notion_url: https://app.notion.com/p/42b0105cd06a8187af0de7d594c15fb3
+  plan-013:
+    id: PLAN-013
+    repo: docs/08-delivery/plans/PLAN-013-notification-consent-implementation.md
+    notion_page_id: 42b0105c-d06a-8196-baa8-d50bf3c77633
+    notion_url: https://app.notion.com/p/42b0105cd06a8196baa8d50bf3c77633
+  plan-014:
+    id: PLAN-014
+    repo: docs/08-delivery/plans/PLAN-014-kpi-instrumentation-implementation.md
+    notion_page_id: 42b0105c-d06a-8113-9d1f-c38251516759
+    notion_url: https://app.notion.com/p/42b0105cd06a81139d1fc38251516759
+  plan-015:
+    id: PLAN-015
+    repo: docs/08-delivery/plans/PLAN-015-deposit-withdrawal-implementation.md
+    notion_page_id: 42b0105c-d06a-8140-9ac6-f9b0916af16f
+    notion_url: https://app.notion.com/p/42b0105cd06a81409ac6f9b0916af16f
+  plan-016:
+    id: PLAN-016
+    repo: docs/08-delivery/plans/PLAN-016-on-call-escalation-implementation.md
+    notion_page_id: 42b0105c-d06a-8112-a734-d997e967547d
+    notion_url: https://app.notion.com/p/42b0105cd06a8112a734d997e967547d

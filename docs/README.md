@@ -68,6 +68,11 @@ These documents are the reconstructed baseline of the project, not empty templat
 | [PLAN-009](08-delivery/plans/PLAN-009-subscription-dunning-implementation.md) | P1 subscription dunning |
 | [PLAN-010](08-delivery/plans/PLAN-010-pos-stock-and-payments-implementation.md) | P1 POS stock and payment modes |
 | [PLAN-011](08-delivery/plans/PLAN-011-qbill-source-of-truth-implementation.md) | P1 QBill source of truth |
+| [PLAN-012](08-delivery/plans/PLAN-012-pos-discount-implementation.md) | P1 POS discount limit |
+| [PLAN-013](08-delivery/plans/PLAN-013-notification-consent-implementation.md) | P1 notification consent |
+| [PLAN-014](08-delivery/plans/PLAN-014-kpi-instrumentation-implementation.md) | P1 KPI instrumentation |
+| [PLAN-015](08-delivery/plans/PLAN-015-deposit-withdrawal-implementation.md) | P2 deposit/withdrawal |
+| [PLAN-016](08-delivery/plans/PLAN-016-on-call-escalation-implementation.md) | P2 on-call/escalation |
 | [OPS-001](08-delivery/KNOWN-ISSUES.md) | Known issues and technical debt |
 
 ## Business flows
