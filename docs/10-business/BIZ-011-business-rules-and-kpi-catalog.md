@@ -21,6 +21,38 @@ notion_url: https://app.notion.com/p/42b0105cd06a81c39bd8c1dbb379339a
 
 This is a single index of the rules the system enforces or implies, plus the metrics the business should track. Each rule is marked **Observed** (code/schema), **Inferred** (implied), or **Unknown** (not enough evidence). Owners and thresholds need business validation.
 
+## Validation decisions (2026-12-03)
+
+These decisions were confirmed in the business validation session. Where a decision differs from the baseline tables below, the decision wins.
+
+| Area | Decision | Status |
+|---|---|---|
+| SOLO1 standard price | RM278 | CONFIRMED |
+| Counter-offer price | RM2,999 | CONFIRMED |
+| MariiCAS rebate | Standard amount on approval; 0 on rejection | CONFIRMED |
+| MariiCAS approval | Admin ops, 1 business day | CHANGE |
+| Tax rate | 0% | CONFIRMED |
+| POS discount | Salesperson up to 10%; above that admin | CHANGE |
+| Refund destination | Wallet only | CONFIRMED |
+| Refund approval | Finance lead, no limit; super admin exceptions | CHANGE |
+| Deposit/withdrawal | Active; UI + runbook required | CHANGE |
+| Subscription prorate | Current formula confirmed | CONFIRMED |
+| OTP RM1 adjustment | Subtract RM1 when OTP not set | CONFIRMED |
+| Stock decrement | At successful payment | CHANGE |
+| Partial payment/cash | Both allowed | CHANGE |
+| Subscription dunning | Retry 3x in 7 days, then pause + notify | CHANGE |
+| Notification consent | Opt-in per channel + opt-out | CHANGE |
+| Magic token | 24 hours, one-time | CHANGE |
+| Receipt link | 7 days | CONFIRMED |
+| Partner entitlement | Token per partner + customer verification | CHANGE |
+| KYC retention | 7 years | CHANGE |
+| Audit trail | Refund, price, status, access | CHANGE |
+| Incident on-call | Business hours + escalation | CHANGE |
+| Bill source of truth | QBill | CHANGE |
+| Priority KPIs | 8 selected (see KPI catalog) | CONFIRMED |
+
+**Still open:** provider signature scheme, duplicate payment-reference cleanup, delivery ETA/status, counter-offer eligibility, KYC verification SLA, pause/cancel policy, billing calendar/timezone, KPI targets, QBill implementation, payment mode minimums.
+
 ## Business rules
 
 ### Identity and registration

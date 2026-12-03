@@ -60,6 +60,33 @@ A 60–90 minute workshop pack for the highest-impact decisions. Use `BIZ-013` f
 | D-01 |  | CONFIRMED / CHANGE / DEFER / REJECT |  |  |  |
 | D-02 |  |  |  |  |  |
 
+## Session results (2026-12-03)
+
+| ID | Decision | Status |
+|---|---|---|
+| D-01 | SOLO1 standard price: RM278 | CONFIRMED |
+| D-02 | Counter offer: RM2,999 | CONFIRMED |
+| D-03 | MariiCAS approval: Admin ops, 1 business day | CHANGE |
+| D-04 | Refund: wallet only; finance lead approves, no limit | CHANGE |
+| D-05 | Prorate: current formula; subtract RM1 if OTP not set | CONFIRMED |
+| D-06 | Dunning: retry 3x in 7 days, then pause + notify | CHANGE |
+| D-07 | Stock decrement at successful payment | CHANGE |
+| D-08 | Partial payment + cash allowed | CHANGE |
+| D-09 | Deposit/withdrawal active; UI + runbook required | CHANGE |
+| D-10 | Partner: token per partner + customer verification | CHANGE |
+| D-11 | KYC retention: 7 years | CHANGE |
+| D-12 | Notification consent: opt-in per channel + opt-out | CHANGE |
+| D-13 | Audit trail: refund, price, status, access | CHANGE |
+| D-14 | On-call: business hours + escalation | CHANGE |
+| D-15 | Tax rate: 0% | CONFIRMED |
+| D-16 | Magic token: 24 hours, one-time | CHANGE |
+| D-17 | Receipt link: 7 days | CONFIRMED |
+| D-18 | Bill source of truth: QBill | CHANGE |
+| D-19 | Discount: salesperson up to 10%; above that admin | CHANGE |
+| D-20 | Priority KPIs: all 8 selected | CONFIRMED |
+
+Formal signatures are still pending. The full detail is in `BIZ-013`.
+
 ## Workshop rules
 
 - One decision per row; no mixing policy and implementation.

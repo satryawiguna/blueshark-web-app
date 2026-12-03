@@ -78,12 +78,23 @@ Customer/staff → payment request → BPG/QBayar → callback → payment recor
 
 **Needs business validation:** prices/rebates, approval SLAs, refund limits, prorate/OTP adjustment, stock/partial payment policy, dunning, deposit/withdrawal, partner entitlement, KYC retention, notification consent, KPI targets.
 
-## Decisions needed from leadership
+## Confirmed decisions (2026-12-03)
 
-1. **Commercial:** approved SOLO1/counter-offer prices, rebate rules, refund policy/limits.
-2. **Operational:** MariiCAS approval owner/SLA, KYC verification SLA, dunning/retry, stock/partial payment.
-3. **Governance:** partner entitlement, KYC retention, audit requirements, incident on-call.
-4. **Metrics:** top 5 KPIs and targets.
+- SOLO1 price **RM278**; counter offer **RM2,999**; tax **0%**.
+- MariiCAS approval: **Admin ops, 1 business day**.
+- Refund: **wallet only**; **finance lead** approves without a limit; super admin for exceptions.
+- Subscription prorate: current formula; **subtract RM1** when OTP has not been set.
+- Dunning: **retry 3x in 7 days**, then pause + notify.
+- Stock decrements at **successful payment**; partial payment and cash are allowed.
+- Deposit/withdrawal: **active**, requiring UI and a runbook.
+- Partner API: **token per partner + customer verification**.
+- KYC retention: **7 years**; notification consent: **opt-in per channel + opt-out**.
+- Audit: **refund, price, status, access**; on-call: **business hours + escalation**.
+- Magic token: **24 hours, one-time**; receipt link: **7 days**.
+- Bill source of truth: **QBill**; POS discount: **salesperson up to 10%**, above that admin.
+- Priority KPIs: **8 selected** (see `BIZ-011`).
+
+Still open: provider signature scheme, duplicate payment-reference cleanup, delivery ETA/status, counter-offer eligibility, KYC verification SLA, pause/cancel policy, billing calendar/timezone, KPI targets, QBill implementation, payment mode minimums.
 
 ## Recommended next 90 days
 

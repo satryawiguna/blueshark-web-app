@@ -17,87 +17,99 @@ notion_url: https://app.notion.com/p/42b0105cd06a81c69671d8585a3f2785
 
 # Business rules validation workbook
 
-## Purpose
+## Session summary
 
-Use this workbook in a workshop with the business owner. Each row is a decision the repository cannot answer on its own. Fill **Owner**, **Decision**, **Status**, and **Target date** during the session.
-
-## Status legend
-
-| Status | Meaning |
+| Field | Value |
 |---|---|
-| `CONFIRMED` | Business confirms the current behavior is correct |
-| `CHANGE` | Business wants different behavior; create a change request |
-| `DEFER` | Not decided yet; assign owner/date |
-| `REJECT` | Current behavior is wrong and must stop |
+| Session date | 2026-12-03 |
+| Facilitator | AI-assisted documentation session |
+| Participants | Business owner (answers in session) |
+| Decisions confirmed | 20 |
+| Decisions deferred | Open items marked below |
+| Formal sign-off | Pending signatures |
 
-## A. Commercial rules
+**Status legend:** `CONFIRMED` = current behavior accepted; `CHANGE` = approved but requires implementation; `DEFER` = no decision yet; `OPEN` = technical/evidence gap.
 
-| ID | Decision needed | Current observed behavior | Owner | Status | Target |
-|---|---|---|---|---|---|
-| C-01 | Standard SOLO1 price | Default `278.00` via env; product price also used | TBD | TBD | TBD |
-| C-02 | Counter-offer price | Default `2999.00` via env | TBD | TBD | TBD |
-| C-03 | MariiCAS rebate amount | Set to standard amount on approval; 0 on rejection | TBD | TBD | TBD |
-| C-04 | Who can approve/reject MariiCAS, and SLA | Any admin with action access; no SLA | TBD | TBD | TBD |
-| C-05 | Counter-offer eligibility | Admin sends; customer accepts | TBD | TBD | TBD |
-| C-06 | Tax rate and formula | `amount * TAX_RATE / 100`; default 0 | TBD | TBD | TBD |
-| C-07 | Discount/surcharge limits | Fields exist; no limit/approval | TBD | TBD | TBD |
-| C-08 | Payment modes and minimums | fpx, duitnow, revenue_monster; seeded minimums | TBD | TBD | TBD |
-| C-09 | Refund policy (wallet vs original rail) | Refund to customer wallet; requires IDS wallet user | TBD | TBD | TBD |
-| C-10 | Refund approval threshold | No threshold/approval observed | TBD | TBD | TBD |
-| C-11 | Deposit/withdrawal lifecycle | Tables exist; no UI/flow observed | TBD | TBD | TBD |
-| C-12 | Subscription price and prorate | Bill amount; first payment prorated | TBD | TBD | TBD |
-| C-13 | RM 1.00 OTP adjustment | Code subtracts; comment says add | TBD | TBD | TBD |
+## A. Commercial decisions
 
-## B. Operational rules
+| ID | Decision | Approved decision | Current behavior | Status |
+|---|---|---|---|---|
+| C-01 | SOLO1 standard price | **RM278** | Default `278.00` via env | CONFIRMED |
+| C-02 | Counter-offer price | **RM2,999** | Default `2999.00` via env | CONFIRMED |
+| C-03 | MariiCAS rebate | Standard amount on approval; 0 on rejection | Implemented | CONFIRMED |
+| C-04 | MariiCAS approval owner/SLA | **Admin ops, 1 business day** | Any admin; no SLA | CHANGE |
+| C-05 | Counter-offer eligibility | **Deferred** | Admin sends; customer accepts | DEFER |
+| C-06 | Tax rate | **0%** | Default `TAX_RATE=0` | CONFIRMED |
+| C-07 | POS discount limit | **Salesperson up to 10%; above that admin** | No limit/approval | CHANGE |
+| C-08 | Payment modes/minimums | **Deferred** | fpx, duitnow, revenue_monster | DEFER |
+| C-09 | Refund destination | **Wallet only** | Wallet refund | CONFIRMED |
+| C-10 | Refund approval | **Finance lead, no limit; super admin for exceptions** | No threshold/approval | CHANGE |
+| C-11 | Deposit/withdrawal | **Still active; UI + runbook required** | Tables exist; no UI/flow | CHANGE |
+| C-12 | Subscription prorate | **Current formula confirmed** | `bill / days * remaining days` | CONFIRMED |
+| C-13 | RM 1.00 OTP adjustment | **Subtract RM1 when OTP has not been set** | Code subtracts | CONFIRMED |
 
-| ID | Decision needed | Current observed behavior | Owner | Status | Target |
-|---|---|---|---|---|---|
-| O-01 | KYC documents required | NRIC front/back + selfie for promo | TBD | TBD | TBD |
-| O-02 | KYC verification owner/SLA | Admin uploads/edits; no verification queue/SLA | TBD | TBD | TBD |
-| O-03 | Delivery ETA and status | No ETA/status self-service observed | TBD | TBD | TBD |
-| O-04 | Stock decrement timing | Not visible in order flow | TBD | TBD | TBD |
-| O-05 | Partial payment / cash at POS | Multiple payments possible; cash not in seeded modes | TBD | TBD | TBD |
-| O-06 | Order cancellation/refund coupling | Status `-1` + fields; refund is separate | TBD | TBD | TBD |
-| O-07 | Subscription dunning/retry | No retry policy observed | TBD | TBD | TBD |
-| O-08 | Pause/cancel subscription | Service methods exist; no customer UI | TBD | TBD | TBD |
-| O-09 | Billing calendar/timezone | Jobs at 14:10/14:20 daily | TBD | TBD | TBD |
-| O-10 | Notification consent/opt-out | No consent model observed | TBD | TBD | TBD |
-| O-11 | Magic-token lifetime/one-time use | 7 days; reusable | TBD | TBD | TBD |
-| O-12 | Receipt link lifetime | 7-day signed URL | TBD | TBD | TBD |
+## B. Operational decisions
 
-## C. Access and governance
+| ID | Decision | Approved decision | Current behavior | Status |
+|---|---|---|---|---|
+| O-01 | Required KYC documents | **Deferred** | NRIC front/back + selfie | DEFER |
+| O-02 | KYC verification owner/SLA | **Deferred** | Admin uploads/edits; no SLA | DEFER |
+| O-03 | Delivery ETA/status | **Deferred** | No self-service ETA | DEFER |
+| O-04 | Stock decrement | **At successful payment** | Not enforced in order flow | CHANGE |
+| O-05 | Partial payment/cash | **Both allowed** | Partial possible; cash not seeded | CHANGE |
+| O-06 | Cancellation/refund coupling | **Deferred** | Status `-1`; refund separate | DEFER |
+| O-07 | Subscription dunning | **Retry 3x in 7 days, then pause + notify** | No retry policy | CHANGE |
+| O-08 | Pause/cancel subscription | **Deferred** | Service methods; no customer UI | DEFER |
+| O-09 | Billing calendar/timezone | **Deferred** | Jobs at 14:10/14:20 daily | DEFER |
+| O-10 | Notification consent | **Opt-in per channel + opt-out** | No consent model | CHANGE |
+| O-11 | Magic token | **24 hours, one-time** | 7 days, reusable | CHANGE |
+| O-12 | Receipt link | **7 days** | 7-day signed URL | CONFIRMED |
 
-| ID | Decision needed | Current observed behavior | Owner | Status | Target |
-|---|---|---|---|---|---|
-| G-01 | Admin panel roles | `super_admin`/`sysadmin` only | TBD | TBD | TBD |
-| G-02 | Resource-level permissions | Spatie + Shield; some policies legacy/empty | TBD | TBD | TBD |
-| G-03 | Partner token model | Client token + `phone_no`; no entitlement binding | TBD | TBD | TBD |
-| G-04 | Partner rate limits | 60/min API, 120/min callbacks | TBD | TBD | TBD |
-| G-05 | KYC retention/deletion | Private storage; no retention policy | TBD | TBD | TBD |
-| G-06 | Audit trail | No audit table observed | TBD | TBD | TBD |
-| G-07 | Incident ownership/on-call | Not documented | TBD | TBD | TBD |
-| G-08 | Provider signature verification | Not implemented for promo callback | TBD | TBD | TBD |
-| G-09 | Payment reference uniqueness | Duplicate groups exist; no unique index | TBD | TBD | TBD |
-| G-10 | Bill source of truth | Local bills; QBill edit broken | TBD | TBD | TBD |
+## C. Access and governance decisions
 
-## D. Metrics and targets
+| ID | Decision | Approved decision | Current behavior | Status |
+|---|---|---|---|---|
+| G-01 | Admin panel roles | **super_admin/sysadmin** | Implemented | CONFIRMED |
+| G-02 | Resource permissions | **Deferred** | Spatie + Shield; some gaps | DEFER |
+| G-03 | Partner entitlement | **Token per partner + customer verification** | Client token + phone | CHANGE |
+| G-04 | Rate limits | **API 60/min; callbacks 120/min** | Implemented | CONFIRMED |
+| G-05 | KYC retention | **7 years** | No policy | CHANGE |
+| G-06 | Audit trail | **Refund, price, status, access** | No audit table | CHANGE |
+| G-07 | Incident on-call | **Business hours + escalation** | Not documented | CHANGE |
+| G-08 | Provider signature | **Engineering to define** | Not implemented | OPEN |
+| G-09 | Payment reference uniqueness | **Clean duplicates, then enforce unique index** | Duplicate groups exist | OPEN |
+| G-10 | Bill source of truth | **QBill** | Local bills; QBill edit broken | CHANGE |
 
-| ID | Decision needed | Current source | Owner | Status | Target |
-|---|---|---|---|---|---|
-| M-01 | Top 5 business KPIs | `BIZ-011` catalog | TBD | TBD | TBD |
-| M-02 | Landing conversion target | No analytics | TBD | TBD | TBD |
-| M-03 | Payment success target | Partial (payments) | TBD | TBD | TBD |
-| M-04 | Subscription activation target | Partial | TBD | TBD | TBD |
-| M-05 | Recurring debit success target | Partial | TBD | TBD | TBD |
-| M-06 | KYC completion target | Partial | TBD | TBD | TBD |
-| M-07 | Refund turnaround target | Partial | TBD | TBD | TBD |
-| M-08 | Unreconciled amount tolerance | No reconciliation job | TBD | TBD | TBD |
+## D. Metrics
+
+| ID | Decision | Approved decision | Status |
+|---|---|---|---|
+| M-01 | Priority KPIs | **Landing conversion, MariiCAS upload/approval, payment success, subscription activation, recurring debit success, KYC completion, refund turnaround, unreconciled amount** | CONFIRMED |
+| M-02 | Targets | **TBD per KPI** | DEFER |
+| M-03 | Review cadence | **Deferred** | DEFER |
+
+> Eight KPIs were selected. The catalog recommends starting with five; the business chose all eight. Assign targets in the next finance/ops review.
+
+## Open items
+
+| ID | Item | Owner | Next step |
+|---|---|---|---|
+| OPEN-01 | Provider callback signature scheme | Engineering + BPG | Confirm provider contract |
+| OPEN-02 | Duplicate payment reference cleanup | Engineering + Finance | Identify duplicates, then migration |
+| OPEN-03 | Delivery ETA/status | Ops | Define customer-facing status |
+| OPEN-04 | Counter-offer eligibility | Admin/Sales | Define criteria |
+| OPEN-05 | KYC verification SLA | Admin ops | Set SLA and queue |
+| OPEN-06 | Pause/cancel policy | Business owner | Define customer policy |
+| OPEN-07 | Billing calendar/timezone | Finance | Confirm 14:10/14:20 schedule |
+| OPEN-08 | KPI targets | Finance/owner | Set per KPI |
+| OPEN-09 | QBill implementation | Engineering | Restore/implement service |
+| OPEN-10 | Payment modes/minimums | Finance | Confirm active modes |
 
 ## Validation log
 
 | Date | Attendees | Decisions confirmed | Changes requested | Follow-ups |
 |---|---|---|---|---|
-|  |  |  |  |  |
+| 2026-12-03 | Business owner (session) | 20 | 10 CHANGE items | 10 OPEN items |
 
 ## Sign-off
 
@@ -110,16 +122,10 @@ Use this workbook in a workshop with the business owner. Each row is a decision 
 
 ## How to use the output
 
-1. `CONFIRMED` rows update `BIZ-011` status from inferred to observed policy.
-2. `CHANGE` rows become PRD/candidate changes (not code changes yet).
-3. `DEFER` rows get an owner and a date; do not assume behavior.
-4. `REJECT` rows become risk/incident items with an owner.
-
-## Open questions
-
-- [ ] Who facilitates the workshop?
-- [ ] Which decisions block the next release?
-- [ ] Which decisions can be deferred?
+1. `CONFIRMED` rows are policy; update `BIZ-011` validation status.
+2. `CHANGE` rows become PRD/candidate changes; do not implement without a separate task.
+3. `DEFER` rows stay open with an owner/date.
+4. `OPEN` rows need engineering/provider evidence before a decision.
 
 ## Evidence
 
@@ -130,5 +136,5 @@ Use this workbook in a workshop with the business owner. Each row is a decision 
 ## Handoff
 
 - **Inputs used:** all business flows, RACI, rules/KPI catalog.
-- **Decisions:** none yet; workbook is blank by design.
-- **Next:** business workshop; then update `BIZ-011` and create change requests.
+- **Decisions:** 20 confirmed/change decisions; 10 open items.
+- **Next:** update `BIZ-011`, create change requests for `CHANGE` rows, set KPI targets.

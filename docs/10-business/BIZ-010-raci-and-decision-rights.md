@@ -66,6 +66,23 @@ The repository does not contain a formal RACI. This document infers responsibili
 | KYC retention/deletion | Super admin | Legal/compliance | No policy in code |
 | Production incident | Super admin / engineering | Finance, Ops | No on-call/runbook observed |
 
+## Confirmed decision rights (2026-12-03)
+
+These decisions were confirmed in the validation session and supersede the proposed defaults where they differ.
+
+| Decision | Confirmed owner | Notes |
+|---|---|---|
+| MariiCAS approval | Admin ops | 1 business day SLA |
+| Refund approval | Finance lead | No limit; super admin for exceptions |
+| POS discount | Salesperson up to 10%; admin above | Enforce limit in process |
+| Deposit/withdrawal | Finance/ops | Active; UI + runbook required |
+| Partner access | Super admin + engineering | Token per partner + customer verification |
+| KYC retention | Super admin + compliance | 7 years |
+| Audit trail | Super admin + engineering | Refund, price, status, access |
+| On-call | Operations lead | Business hours + escalation |
+| Bill source of truth | Finance + engineering | QBill |
+| KPI ownership | Product owner + finance | 8 priority KPIs; targets TBD |
+
 ## Current enforcement in the system
 
 | Control | Enforced? | Notes |

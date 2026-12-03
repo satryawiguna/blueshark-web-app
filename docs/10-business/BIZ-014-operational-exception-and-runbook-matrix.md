@@ -92,6 +92,19 @@ This is a working runbook for the exceptions that cross customer, operations, fi
 | REP-01 | Report mismatch | Finance check | Finance | Engineering | Identify view/source; reconcile manually | Internal |
 | REP-02 | Export failure | Filament error | Finance | Engineering | Retry; use query export | Internal |
 
+## Confirmed operating decisions (2026-12-03)
+
+- **Refund:** wallet only; Finance lead approves without a limit; super admin for exceptions.
+- **Dunning:** retry 3x within 7 days, then pause + notify.
+- **Stock:** decrement at successful payment.
+- **POS:** partial payment and cash are allowed.
+- **Deposits/withdrawals:** active; UI and runbook still required.
+- **On-call:** business hours + escalation.
+- **Audit:** refund, price, status, and access changes.
+- **KYC retention:** 7 years.
+
+These are policy decisions; implementation items remain in `BIZ-013` and `BIZ-011`.
+
 ## Runbook template
 
 Use this for every S1/S2:
