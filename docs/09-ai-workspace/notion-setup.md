@@ -78,6 +78,22 @@ It also creates the **Docs Index** database with:
 
 The database IDs and URLs are written to `docs/notion-map.yaml`.
 
+## First publish order
+
+Run these in Cursor after the bootstrap:
+
+```text
+/notion-sync publish docs/README.md
+/notion-sync publish docs/09-ai-workspace/cursor-setup.md
+/notion-sync publish docs/09-ai-workspace/workflow.md
+/notion-sync publish docs/09-ai-workspace/prompt-library.md
+/notion-sync publish docs/09-ai-workspace/portfolio.md
+/notion-sync publish docs/09-ai-workspace/notion-setup.md
+/notion-sync publish docs/08-delivery/KNOWN-ISSUES.md
+```
+
+Then verify the Docs Index has a row for each page and that `docs/notion-map.yaml` contains the page IDs.
+
 ## Publish a document
 
 ```text
