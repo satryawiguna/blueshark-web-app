@@ -22,7 +22,8 @@ The repository is configured to publish `docs/` to Notion through the official N
 - `opencode.json` contains the `notion` MCP server. `.cursor/mcp.json` keeps Cursor compatibility.
 - The root page is **BlueShark Web App — Project OS** (`42b0105c-d06a-80c3-a5e6-c1c0b571d23b`).
 - Bootstrap on 2026-12-03 created the phase pages, the Docs Index, and the ADR Log. Page and database IDs are in `docs/notion-map.yaml`.
-- The initial bootstrap used the Cursor MCP connection. **OpenCode needs its own sign-in** before `/notion-sync` can publish from this CLI.
+- The initial bootstrap used the Cursor MCP connection. OpenCode is now connected to Notion as well, and the context baseline has been published.
+- If OpenCode loses the connection, run `/mcps`, select **notion**, and sign in again.
 - `docs/` remains the source of truth. Notion is the published mirror.
 
 ## One-time setup (OpenCode)

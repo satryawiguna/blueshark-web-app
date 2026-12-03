@@ -103,13 +103,7 @@ This replaces Cursor's glob-scoped `.mdc` rules with native OpenCode instruction
 
 The Notion MCP server is configured in `opencode.json`. The workspace was bootstrapped on 2026-12-03, so the phase pages, Docs Index, and ADR Log already exist. Page IDs are in `docs/notion-map.yaml`.
 
-One-time OpenCode sign-in:
-
-```text
-/mcps
-```
-
-Select **notion** and sign in. Then:
+OpenCode is connected to Notion. If the connection drops, run `/mcps`, select **notion**, and sign in again. Then:
 
 ```text
 /notion-sync pull docs/README.md

@@ -9,8 +9,8 @@ related:
   - ARCH-001
   - ADR-002
   - SEC-001
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-81f1-ad51-da8f290ea679
+notion_url: https://app.notion.com/p/42b0105cd06a81f1ad51da8f290ea679
 ---
 
 # Database schema baseline

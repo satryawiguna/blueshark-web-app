@@ -109,65 +109,65 @@ docs:
   known-issues:
     id: OPS-001
     repo: docs/08-delivery/KNOWN-ISSUES.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-81ac-96b1-e42e8bad1276
+    notion_url: https://app.notion.com/p/42b0105cd06a81ac96b1e42e8bad1276
   disc-001:
     id: DISC-001
     repo: docs/00-discovery/DISC-001-blueshark-berp-context.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-8108-a7bc-fc6e08f4e1c6
+    notion_url: https://app.notion.com/p/42b0105cd06a8108a7bcfc6e08f4e1c6
   prd-001:
     id: PRD-001
     repo: docs/01-prd/PRD-001-berp-product-baseline.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-815c-b38a-d620eb0d362c
+    notion_url: https://app.notion.com/p/42b0105cd06a815cb38ad620eb0d362c
   arch-001:
     id: ARCH-001
     repo: docs/02-architecture/ARCH-001-berp-system-context.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-8117-a8e0-f484d649629b
+    notion_url: https://app.notion.com/p/42b0105cd06a8117a8e0f484d649629b
   adr-001:
     id: ADR-001
     repo: docs/02-architecture/adr/ADR-001-modular-monolith-dual-panels.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-81f4-aa14-fea0b0abbd7a
+    notion_url: https://app.notion.com/p/42b0105cd06a81f4aa14fea0b0abbd7a
   adr-002:
     id: ADR-002
     repo: docs/02-architecture/adr/ADR-002-reporting-views-mariadb.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-8198-becb-d0c5c91b8265
+    notion_url: https://app.notion.com/p/42b0105cd06a8198becbd0c5c91b8265
   adr-003:
     id: ADR-003
     repo: docs/02-architecture/adr/ADR-003-partner-api-envelope.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-817d-a803-d84362c9fd8d
+    notion_url: https://app.notion.com/p/42b0105cd06a817da803d84362c9fd8d
   api-001:
     id: API-001
     repo: docs/03-api/API-001-partner-api-baseline.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-8131-8fb4-e8786a00c9a2
+    notion_url: https://app.notion.com/p/42b0105cd06a81318fb4e8786a00c9a2
   ux-001:
     id: UX-001
     repo: docs/04-uiux/UX-001-current-experience-map.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-817d-af76-dab330e791bd
+    notion_url: https://app.notion.com/p/42b0105cd06a817daf76dab330e791bd
   db-001:
     id: DB-001
     repo: docs/05-database/DB-001-schema-baseline.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-81f1-ad51-da8f290ea679
+    notion_url: https://app.notion.com/p/42b0105cd06a81f1ad51da8f290ea679
   test-001:
     id: TEST-001
     repo: docs/06-testing/TEST-001-current-coverage-and-strategy.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-81c6-bc63-c5ef7ae49609
+    notion_url: https://app.notion.com/p/42b0105cd06a81c6bc63c5ef7ae49609
   sec-001:
     id: SEC-001
     repo: docs/07-security/SEC-001-threat-model.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-8100-9094-f0e7836276d0
+    notion_url: https://app.notion.com/p/42b0105cd06a81009094f0e7836276d0
   plan-001:
     id: PLAN-001
     repo: docs/08-delivery/PLAN-001-stabilization-roadmap.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-8111-8b31-f76556284b87
+    notion_url: https://app.notion.com/p/42b0105cd06a81118b31f76556284b87

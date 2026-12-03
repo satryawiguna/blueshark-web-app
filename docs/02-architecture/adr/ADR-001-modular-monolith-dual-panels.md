@@ -10,8 +10,8 @@ deciders:
   - BlueShark engineering
 supersedes: ""
 superseded_by: ""
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-81f4-aa14-fea0b0abbd7a
+notion_url: https://app.notion.com/p/42b0105cd06a81f4aa14fea0b0abbd7a
 ---
 
 # ADR-001 — Keep a modular monolith with dual Filament panels

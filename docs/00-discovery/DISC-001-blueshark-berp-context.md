@@ -9,8 +9,8 @@ related:
   - PRD-001
   - ARCH-001
   - SEC-001
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-8108-a7bc-fc6e08f4e1c6
+notion_url: https://app.notion.com/p/42b0105cd06a8108a7bcfc6e08f4e1c6
 ---
 
 # BlueShark BERP — as-is discovery

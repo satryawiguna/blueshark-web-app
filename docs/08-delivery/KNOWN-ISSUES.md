@@ -7,8 +7,8 @@ created: 2026-12-03
 updated: 2026-12-03
 related:
   - AI-001
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-81ac-96b1-e42e8bad1276
+notion_url: https://app.notion.com/p/42b0105cd06a81ac96b1e42e8bad1276
 ---
 
 # Known issues and technical debt
@@ -41,9 +41,9 @@ This file records issues discovered during the as-is analysis of the project. Do
 
 Pint reports style issues across many legacy files. The workspace gates formatting only on changed files. Do not mass-reformat unrelated code. A dedicated formatting commit can be scheduled separately.
 
-## KI-003 — Notion bootstrap completed, OpenCode auth required
+## KI-003 — Notion bootstrap and context publishing completed
 
-The project tree, Docs Index, and ADR Log were created on 2026-12-03. Page and database IDs are in `docs/notion-map.yaml`. OpenCode needs its own Notion sign-in via `/mcps` before `/notion-sync` can publish from this CLI. `.cursor/mcp.json` remains for Cursor compatibility.
+The project tree, Docs Index, and ADR Log were created on 2026-12-03. OpenCode is connected to Notion and the context baseline (DISC-001, PRD-001, ARCH-001, ADR-001–003, API-001, UX-001, DB-001, TEST-001, SEC-001, PLAN-001, OPS-001) has been published. Page and database IDs are in `docs/notion-map.yaml`. If OpenCode loses the connection, run `/mcps`. `.cursor/mcp.json` remains for Cursor compatibility.
 
 ## KI-004 — GitHub remote configured
 

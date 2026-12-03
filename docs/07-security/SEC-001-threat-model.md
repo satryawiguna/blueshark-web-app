@@ -9,8 +9,8 @@ related:
   - ARCH-001
   - API-001
   - DB-001
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-8100-9094-f0e7836276d0
+notion_url: https://app.notion.com/p/42b0105cd06a81009094f0e7836276d0
 ---
 
 # Threat model and security findings

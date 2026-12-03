@@ -8,8 +8,8 @@ updated: 2026-12-03
 related:
   - PRD-001
   - SEC-001
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-81c6-bc63-c5ef7ae49609
+notion_url: https://app.notion.com/p/42b0105cd06a81c6bc63c5ef7ae49609
 ---
 
 # Current test coverage and test strategy

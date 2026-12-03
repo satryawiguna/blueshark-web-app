@@ -10,8 +10,8 @@ related:
   - API-001
   - DB-001
   - SEC-001
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-8117-a8e0-f484d649629b
+notion_url: https://app.notion.com/p/42b0105cd06a8117a8e0f484d649629b
 ---
 
 # BlueShark BERP — system architecture baseline

@@ -9,8 +9,8 @@ related:
   - PRD-001
   - ARCH-001
   - SEC-001
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-817d-af76-dab330e791bd
+notion_url: https://app.notion.com/p/42b0105cd06a817daf76dab330e791bd
 ---
 
 # Current experience map and UI/UX baseline

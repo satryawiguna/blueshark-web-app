@@ -10,8 +10,8 @@ related:
   - ARCH-001
   - API-001
   - UX-001
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-815c-b38a-d620eb0d362c
+notion_url: https://app.notion.com/p/42b0105cd06a815cb38ad620eb0d362c
 ---
 
 # BlueShark BERP — product requirements baseline

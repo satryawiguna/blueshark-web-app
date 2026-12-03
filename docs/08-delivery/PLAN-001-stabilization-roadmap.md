@@ -10,8 +10,8 @@ related:
   - PRD-001
   - SEC-001
   - TEST-001
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-8111-8b31-f76556284b87
+notion_url: https://app.notion.com/p/42b0105cd06a81118b31f76556284b87
 ---
 
 # Stabilization and remediation roadmap

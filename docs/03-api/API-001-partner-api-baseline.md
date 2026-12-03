@@ -9,8 +9,8 @@ related:
   - ARCH-001
   - ADR-003
   - SEC-001
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-8131-8fb4-e8786a00c9a2
+notion_url: https://app.notion.com/p/42b0105cd06a81318fb4e8786a00c9a2
 ---
 
 # Partner API contract baseline

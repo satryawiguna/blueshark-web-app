@@ -10,8 +10,8 @@ deciders:
   - BlueShark engineering
 supersedes: ""
 superseded_by: ""
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-817d-a803-d84362c9fd8d
+notion_url: https://app.notion.com/p/42b0105cd06a817da803d84362c9fd8d
 ---
 
 # ADR-003 — Partner API envelope and Passport client-token auth

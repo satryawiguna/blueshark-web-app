@@ -225,7 +225,7 @@ A change is done only when:
 - The test suite uses MySQL `berp_test` via `.env.testing`.
 - Pint is **not** clean across all legacy files. Gate only changed files; do not mass-reformat.
 - PHPStan runs with a committed baseline. Improve the baseline opportunistically, never weaken it silently.
-- Notion MCP is configured in `opencode.json`; authenticate it with `/mcps` before `/notion-sync`.
+- Notion MCP is configured in `opencode.json` and connected; re-authenticate with `/mcps` if it disconnects before `/notion-sync`.
 - Known issues are tracked in `docs/08-delivery/KNOWN-ISSUES.md`.
 
 ## 12. When in doubt

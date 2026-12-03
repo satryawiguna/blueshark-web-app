@@ -10,8 +10,8 @@ deciders:
   - BlueShark engineering
 supersedes: ""
 superseded_by: ""
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-8198-becb-d0c5c91b8265
+notion_url: https://app.notion.com/p/42b0105cd06a8198becbd0c5c91b8265
 ---
 
 # ADR-002 — Use MariaDB reporting views for finance reports
