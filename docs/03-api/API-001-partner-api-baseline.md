@@ -218,7 +218,7 @@ None implemented. `OrderController` contains commented-out `order_numbers` filte
 
 ## Rate limits
 
-No `throttle` middleware is applied. Add limits before exposing the API beyond a trusted partner.
+Applied on 2026-12-03: partner API 60 requests/minute, payment callback 120/minute, `notify/*` 120/minute. The middleware is asserted by `RateLimitTest`.
 
 ## Documentation
 

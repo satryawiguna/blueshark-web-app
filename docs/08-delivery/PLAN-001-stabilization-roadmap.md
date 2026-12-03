@@ -31,9 +31,10 @@ The system can keep operating while the highest-risk gaps are closed. This plan 
 | Callback transaction and amount check | **Done** — transaction, row lock, amount/reference checks; provider signature still open |
 | Duplicate customer resource | **Done** — dead `Customer\OrderResource` removed |
 | Rotate leaked secrets | **Open** — owner/provider action; history purge pending |
-| Private PII storage | **Open** — files still on the public disk |
+| Private PII storage | **Done for new uploads** — private `local` disk + authorized `/kyc/{userExtension}/{document}`; run `app:migrate-kyc-to-private` for legacy files |
+| Rate limits | **Done** — API 60/min, callbacks 120/min |
 | Audit trail | **Open** |
-| API IDOR / rate limits | **Open** |
+| API IDOR | **Open** — needs partner/customer entitlement model |
 
 ## Phase 0 — Stop the line (this week)
 

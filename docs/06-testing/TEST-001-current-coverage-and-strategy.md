@@ -16,7 +16,7 @@ notion_url: https://app.notion.com/p/42b0105cd06a81c6bc63c5ef7ae49609
 
 ## Summary
 
-The repository now has **18 tests**. The original two examples remain, and the 2026-12-03 security slice added P0 coverage for POS authorization, panel access, signed receipts, OTP expiry/attempts, and payment callback idempotency/amount checks. CI runs Pint, PHPStan/Larastan, and Pest against MariaDB, and it is green. Coverage is still thin for orders, promotions, reports, notifications, and the broader API, but the highest-risk paths now have regression tests. Factories exist for `User`, `Order`, `PaymentRequest`, and `Subscription`.
+The repository now has **20 tests**. The original two examples remain, and the 2026-12-03 security slices added P0 coverage for POS authorization, panel access, signed receipts, OTP expiry/attempts, payment callback idempotency/amount checks, KYC migration, and rate limits. CI runs Pint, PHPStan/Larastan, and Pest against MariaDB, and it is green. Coverage is still thin for orders, promotions, reports, notifications, and the broader API, but the highest-risk paths now have regression tests. Factories exist for `User`, `Order`, `PaymentRequest`, and `Subscription`.
 
 ## What exists
 
@@ -36,8 +36,8 @@ The repository now has **18 tests**. The original two examples remain, and the 2
 ## Baseline results
 
 ```text
-Tests: 18 passed (44 assertions)
-Duration: ~24s (includes migrations)
+Tests: 20 passed (54 assertions)
+Duration: ~25s (includes migrations)
 ```
 
 The duration is dominated by migrations, not by test logic. The new tests cover the P0 security slice; the gaps below remain for the wider domain.
@@ -58,7 +58,7 @@ The duration is dominated by migrations, not by test logic. The new tests cover 
 | Auth/panels | Panel access, Shield permissions, customer self-scoping, IDOR |
 | Reports | View calculations, date filters, cancelled/deleted exclusions, exports |
 | Notifications | Template selection, WhatsApp/SMS payload, failure handling |
-| Files | PII storage location, MIME/size validation, public/private disk |
+| Files | PII storage location, MIME/size validation, public/private disk (KYC migration test added) |
 | Admin bills | `QBillService` behavior, local/QBill consistency, delete |
 | Observability | No PII in logs, Sentry scrubbing |
 

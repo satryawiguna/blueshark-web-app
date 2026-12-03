@@ -227,7 +227,7 @@ Architectural controls that were missing and are now partially addressed:
 - Provider signature verification is still missing on public payment callbacks.
 - Public receipts now require a signed URL; unsigned requests are rejected.
 - `/admin/pos/create` now requires `auth` and `can:create,App\Models\Order`.
-- PII is still stored on the public disk and written to some logs.
+- New KYC uploads use the private `local` disk; legacy files require `app:migrate-kyc-to-private`; some logs still contain PII.
 - Admin panel access is now restricted to `super_admin`/`sysadmin`; the customer panel remains open to authenticated users.
 - Hardcoded secrets were removed from the current config; history exposure and credential rotation remain open.
 

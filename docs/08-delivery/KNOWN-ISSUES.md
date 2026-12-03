@@ -98,13 +98,19 @@ Remaining: signed receipt links can still be shared intentionally; set an approp
 - `svg` removed from KYC image validation.
 - Payment callback and subscription result payload logging removed.
 
+**Private KYC storage (2026-12-03):**
+
+- New NRIC/selfie/MariiCAS uploads use the private `local` disk under `kyc/`.
+- `GET /kyc/{userExtension}/{document}` serves files to the owner, `super_admin`, or `sysadmin`.
+- Legacy files: run `php artisan app:migrate-kyc-to-private --force`; use the dry run first.
+
 **Still open:**
 
-- NRIC front/back, selfie, and MariiCAS PDFs are still stored on the public disk.
+- Legacy files must be migrated with the command above and old public copies verified/deleted.
 - Several controllers/services still log full request or PII payloads (`NotifyController`, `ApiRequest`, `Payment::refund`).
 - No resend cooldown for OTP.
 
-**Next step:** private disk + signed access, remaining log redaction. See `SEC-001`, findings SEC-004/005/010/012.
+**Next step:** run the KYC migration in each environment, remaining log redaction. See `SEC-001`, findings SEC-004/005/010/012.
 
 ## KI-010 — Authorization and API trust gaps
 
@@ -118,6 +124,8 @@ Remaining: signed receipt links can still be shared intentionally; set an approp
 - The partner API accepts an arbitrary `phone_no` with a shared client token.
 - `POSPolicy` is empty; `PromoSoloPolicy` uses legacy `promo::solo::old` permission names.
 
+**Rate limits added 2026-12-03:** partner API 60/min, payment callback 120/min, `notify/*` 120/min (`RateLimitTest`).
+
 **Next step:** bind partner tokens to a partner/customer entitlement, verify policies, and add IDOR tests. See `SEC-001`, findings SEC-008/009.
 
 ## KI-011 — Schema integrity and performance
@@ -128,6 +136,6 @@ Remaining: signed receipt links can still be shared intentionally; set an approp
 
 ## KI-012 — Domain test coverage is still thin
 
-The 2026-12-03 security slice added 16 tests (18 total), covering POS auth, panel access, signed receipts, OTP expiry/attempts, and payment callback idempotency/amount checks. Factories now exist for `User`, `Order`, `PaymentRequest`, and `Subscription`.
+The 2026-12-03 security slice added 18 tests (20 total), covering POS auth, panel access, signed receipts, OTP expiry/attempts, payment callback idempotency/amount checks, KYC migration, and rate limits. Factories now exist for `User`, `Order`, `PaymentRequest`, and `Subscription`.
 
 **Still missing:** order totals, promo registration, e-mandate flows, recurring billing, reports, notifications, and most API contract tests. Follow the P0/P1 plan in `TEST-001`.

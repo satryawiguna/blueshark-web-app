@@ -22,6 +22,7 @@ use chillerlan\QRCode\QRCode as QRCodeQRCode;
 use IDS\Login\AccessToken;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
@@ -30,7 +31,6 @@ use Livewire\Attributes\Url as AttributesUrl;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
-use Org_Heigl\Ghostscript\Ghostscript;
 use RoachPHP\Roach;
 use RoachPHP\Spider\Configuration\Overrides;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
@@ -332,16 +332,17 @@ class Solo1 extends Component
             return;
         }
 
-        $marii_cas_qr = $this->marii_cas_qr->store('marii-cas-qr', 'public');
+        $marii_cas_qr = $this->marii_cas_qr->store('kyc/marii-cas-qr', 'local');
 
-        // Convert PDF to Image
-        // Ghostscript::setGsPath('/opt/homebrew/bin/gs');
-        $pdf = new \Spatie\PdfToImage\Pdf(storage_path('app/public/'.$marii_cas_qr));
-        $image = $pdf->selectPage(1)->save(public_path('storage/marii-cas-qr/'.$this->marii_cas_qr->hashName()))[0];
+        // Convert the PDF to a temporary image on the private disk.
+        $tempImage = storage_path('app/private/kyc/marii-cas-qr/'.uniqid('qr-', true).'.png');
+        $pdf = new \Spatie\PdfToImage\Pdf(Storage::disk('local')->path($marii_cas_qr));
+        $image = $pdf->selectPage(1)->save($tempImage)[0];
 
-        // Read QR from image
+        // Read QR from the image, then remove the temporary image.
         try {
             $url = (string) (new QRCodeQRCode)->readFromFile($image);
+            @unlink($tempImage);
 
             if (str_contains($url, 'https://insentif.marii.my')) {
                 $this->dispatch('show-loading');
@@ -387,6 +388,7 @@ class Solo1 extends Component
                     'mariicas_qr_expiry_date' => Carbon::parse($mariicas_expiry_date)->format('Y-m-d'),
                     'mariicas_qr_status' => $mariicas_status,
                     'mariicas_qr_code' => $mariicas_code,
+                    'marii_cas_qr_file' => $marii_cas_qr,
                 ]);
 
                 if ($user_extension) {
@@ -587,9 +589,9 @@ class Solo1 extends Component
             'selfie_capture.max:5120' => 'Selfie Capture size should be less than 5MB',
         ]);
 
-        $front_nric = $this->front_nric->store('front-nric-images', 'public');
-        $back_nric = $this->back_nric->store('back-nric-images', 'public');
-        $selfie_capture = $this->selfie_capture->store('selfie-capture-images', 'public');
+        $front_nric = $this->front_nric->store('kyc/front-nric-images', 'local');
+        $back_nric = $this->back_nric->store('kyc/back-nric-images', 'local');
+        $selfie_capture = $this->selfie_capture->store('kyc/selfie-capture-images', 'local');
 
         $user_extension = UserExtension::updateOrCreate([
             'user_id' => Auth::user()->id,

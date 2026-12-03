@@ -3,10 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\CustomerResource\Pages;
-use App\Filament\Resources\CustomerResource\RelationManagers;
-use App\Models\Customer;
 use App\Models\User;
-use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\TextInput;
@@ -14,8 +11,6 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class CustomerResource extends Resource
 {
@@ -26,7 +21,6 @@ class CustomerResource extends Resource
     protected static ?string $navigationLabel = 'Customers';
 
     protected static ?string $label = 'Customer';
-
 
     public static function form(Form $form): Form
     {
@@ -55,28 +49,32 @@ class CustomerResource extends Resource
                     FileUpload::make('extension.front_nric_image')
                         ->label('Front NRIC Image')
                         ->image()
-                        ->directory('front-nric-images')
+                        ->disk('local')
+                        ->directory('kyc/front-nric-images')
                         ->helperText('Image size must be less than 5MB')
                         ->maxSize(5120)
                         ->required(),
                     FileUpload::make('extension.back_nric_image')
                         ->label('Back NRIC Image')
                         ->image()
-                        ->directory('back-nric-images')
+                        ->disk('local')
+                        ->directory('kyc/back-nric-images')
                         ->helperText('Image size must be less than 5MB')
                         ->maxSize(5120)
                         ->required(),
                     FileUpload::make('extension.driving_license_image')
                         ->label('Driving License Image')
                         ->image()
-                        ->directory('driving-license-images')
+                        ->disk('local')
+                        ->directory('kyc/driving-license-images')
                         ->helperText('Image size must be less than 5MB')
                         ->maxSize(5120),
-                    FileUpload::make('extension.marii_cas_qr')
-                        ->label('Mari-Cass QR')
-                        ->image()
-                        ->directory('marii-cas-qr')
-                        ->helperText('Image size must be less than 5MB')
+                    FileUpload::make('extension.marii_cas_qr_file')
+                        ->label('Mari-Cass QR File')
+                        ->disk('local')
+                        ->directory('kyc/marii-cas-qr')
+                        ->acceptedFileTypes(['application/pdf', 'image/jpeg', 'image/png'])
+                        ->helperText('PDF or image, less than 5MB')
                         ->maxSize(5120),
 
                 ])->columns(4),

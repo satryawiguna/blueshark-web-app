@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\KycDocumentController;
 use App\Livewire\LandingPage\Solo1;
 use App\Livewire\Order\OrderInvoicePrint;
 use App\Livewire\Order\OrderReceipt;
@@ -47,6 +48,10 @@ Route::get('order-receipt/{id}', OrderReceipt::class)
     ->middleware(ValidateSignature::class)
     ->name('order-receipt');
 
+Route::get('kyc/{userExtension}/{document}', KycDocumentController::class)
+    ->middleware('auth')
+    ->name('kyc.document');
+
 Route::middleware(['auth'])->group(function () {
     Route::get('print-order/{id}', OrderInvoicePrint::class)->name('print-order');
 });
@@ -74,7 +79,7 @@ Route::group(['prefix' => 'subscribe', 'as' => 'subscribe.'], function () {
     Route::get('/{subscription_code}', Complete::class)->name('complete');
 });
 
-Route::prefix('notify')->group(function () {
+Route::prefix('notify')->middleware('throttle:120,1')->group(function () {
     Route::post('{enrollment_id}/enrollment', 'App\Http\Controllers\NotifyController@enrollment')->name('notify.enrollment');
     Route::post('{payment_request_id}/debit', 'App\Http\Controllers\NotifyController@debit')->name('notify.debit');
     Route::post('{payment_request_id}/upg', 'App\Http\Controllers\NotifyController@upg')->name('notify.upg');

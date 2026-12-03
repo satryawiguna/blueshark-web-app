@@ -75,7 +75,7 @@ BERP supports four commercial motions: retail/POS, the SOLO1 promotion, battery 
 | Promo SOLO1 registration | Implemented | `PromoSolo`, `Solo1` Livewire, `promo_solo` table |
 | MariiCAS verification | Partial | QR PDF upload/scan, Roach spider, expiry check; no allowlist beyond URL prefix |
 | Promo payment | Partial | BPG payment request; callback creates payment; no signature/idempotency guarantee |
-| Promo KYC upload | Partial | NRIC front/back + selfie on `public` disk |
+| Promo KYC upload | Partial | New uploads use the private `local` disk; legacy migration command provided |
 | Promo notifications | Implemented | WhatsApp templates via `PromoSoloBroadcastMessageJob` |
 | Subscription catalog | Implemented | `bills` with code/name/amount/frequency/interval |
 | Subscription enrollment | Implemented | `SubscribeService`, `enrollments`, e-mandate URL |
@@ -186,7 +186,7 @@ BERP supports four commercial motions: retail/POS, the SOLO1 promotion, battery 
 | FR-005 | Protect POS with authentication and authorization | Implemented | `auth` + `can:create,App\Models\Order`; test added |
 | FR-006 | Register promo customers and capture channel source | Implemented | `Solo1::saveAndLoginUser`, `promo_solo.channel_source` |
 | FR-007 | Validate NRIC with a custom rule | Implemented | `App\Rules\Nric` |
-| FR-008 | Store NRIC, selfie, and MariiCAS documents privately | Broken | Files stored on `public` disk |
+| FR-008 | Store NRIC, selfie, and MariiCAS documents privately | Partial | New uploads use the private `local` disk; legacy files require `app:migrate-kyc-to-private` |
 | FR-009 | Verify MariiCAS QR and expiry | Partial | QR read + spider; prefix check only |
 | FR-010 | Capture promo agreement or counter-offer | Implemented | `customer_agreement`, `accept_counter_offer` |
 | FR-011 | Create BPG payment request and redirect | Implemented | `Solo1::createPaymentRequest`, `Bpg` |
@@ -214,9 +214,9 @@ BERP supports four commercial motions: retail/POS, the SOLO1 promotion, battery 
 
 | Area | Requirement | Current state |
 |---|---|---|
-| Security | Every state-changing route authenticated/authorized | Not met (public POS, public receipt, public callbacks) |
+| Security | Every state-changing route authenticated/authorized | Partial (POS/receipt protected; callbacks public by design) |
 | Security | No secrets in source control | Not met historically; current config fixed, history still exposed |
-| Privacy | PII encrypted at rest and private by default | Not met (public disk, logs) |
+| Privacy | PII encrypted at rest and private by default | Partial (new KYC uploads private; encryption at rest and some logs remain open) |
 | Reliability | Payment callbacks are idempotent and transactional | Partial |
 | Reliability | External calls have timeouts/retries | Partial; most Guzzle/Http calls have no explicit timeout |
 | Performance | Reports stay under an acceptable latency | Small dataset; no production benchmark |

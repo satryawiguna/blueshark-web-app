@@ -96,7 +96,7 @@ Trust boundaries:
 | SEC-001 | Critical | Hardcoded IDS/QBill secrets committed to a public repository | `config/ids.php`, `config/qbill.php` before remediation; `git log` baseline | Current code fixed; **rotation and history purge pending** |
 | SEC-002 | Critical | `/admin/pos/create` is public and renders the order wizard | Route has only `web` middleware; `MainPosPage` renders `OrderWizard` | Fixed (auth + order policy, tested) |
 | SEC-003 | Critical | `/order-receipt/{id}` is public and enumerable | Route has only `web`; `OrderReceipt` loads by ID; displays customer/order | Fixed (signed URL, tested) |
-| SEC-004 | Critical | NRIC/selfie/MariiCAS files stored on the public disk | `Solo1::uploadDetails`, `uploadMariiCas`: `store(..., 'public')`; public URL | Open |
+| SEC-004 | Critical | NRIC/selfie/MariiCAS files stored on the public disk | `Solo1::uploadDetails`, `uploadMariiCas`: `store(..., 'public')`; public URL | Mitigated (new uploads private; legacy migration command) |
 | SEC-005 | High | OTP logged in plaintext and no attempt limit | `SubsDetailPage::sendOtp` logs OTP; `verifyEnrollment` has no counter | Mitigated (logs removed, 5-min expiry, 5-attempt lock, tested) |
 | SEC-006 | High | Payment callbacks have no signature verification | `PaymentCallback`, `NotifyController` trust request data | Open |
 | SEC-007 | High | Callback state changes are not transactional/idempotent | `PaymentCallback` creates payment and updates request without `DB::transaction`/unique constraint | Mitigated (transaction + row lock + amount check; unique index pending) |
@@ -112,7 +112,7 @@ Trust boundaries:
 | SEC-017 | Medium | `Gate::before` grants all abilities to `sysadmin` | `AuthServiceProvider`; current role is `super_admin` | Verify |
 | SEC-018 | Medium | No audit trail for refunds/status changes | No audit table/package | Open |
 | SEC-019 | Medium | Broadcast configuration may store secrets in plaintext | `broadcast_settings.configuration` longtext | Open |
-| SEC-020 | Medium | No rate limiting on API/callbacks | No `throttle` middleware | Open |
+| SEC-020 | Medium | No rate limiting on API/callbacks | No `throttle` middleware | Fixed (API 60/min, callbacks 120/min) |
 | SEC-021 | Medium | MariiCAS fetch relies on URL prefix only | `Solo1::scanQrCode`, `uploadMariiCas` | Partial |
 | SEC-022 | Medium | Duplicate customer order resource with `$shouldSkipAuthorization` | `app/Filament/Customer/Resources/OrderResource.php`; namespace/path mismatch | Fixed (duplicate resource removed) |
 | SEC-023 | Low | Public `dev-login` is local-only | Guarded by `APP_ENV=local` | Mitigated |
@@ -130,7 +130,10 @@ Implemented in the first security slice:
 - **Uploads:** SVG removed from KYC image validation.
 - **Dead code:** duplicate customer `OrderResource` deleted.
 
-Still open from the table: secret rotation/history purge (SEC-001), private PII storage (SEC-004), provider signature verification (SEC-006), API IDOR (SEC-009), mass assignment (SEC-011), dependency advisories (SEC-013), missing classes (SEC-014), rate limits (SEC-020), audit trail (SEC-018), and remaining PII logs (SEC-010/024).
+- **Private KYC storage:** new NRIC/selfie/MariiCAS uploads use the private `local` disk; `/kyc/{userExtension}/{document}` serves them with auth + ownership/admin checks; `app:migrate-kyc-to-private` moves legacy files.
+- **Rate limiting:** partner API 60/min, payment callback 120/min, `notify/*` 120/min.
+
+Still open from the table: secret rotation/history purge (SEC-001), legacy PII migration (SEC-004), provider signature verification (SEC-006), API IDOR (SEC-009), mass assignment (SEC-011), dependency advisories (SEC-013), missing classes (SEC-014), audit trail (SEC-018), and remaining PII logs (SEC-010/024).
 
 
 ## Critical findings in detail
@@ -162,9 +165,9 @@ Still open from the table: secret rotation/history purge (SEC-001), private PII 
 
 ### SEC-004 / SEC-012 — PII on public disk + SVG
 
-NRIC front/back, selfie, and MariiCAS PDFs are stored on the `public` disk. The NRIC/selfie validation allows `svg`, which can carry script and be served from the app origin. This is a stored-XSS and privacy risk.
+NRIC front/back, selfie, and MariiCAS PDFs were stored on the `public` disk. The NRIC/selfie validation allowed `svg`, which can carry script and be served from the app origin. This is a stored-XSS and privacy risk.
 
-**Fix:** store on a private disk; remove `svg`; serve through an authorized controller or signed URL; add retention/deletion.
+**Implemented 2026-12-03:** new KYC uploads use the private `local` disk; `/kyc/{userExtension}/{document}` requires auth and owner/admin access; SVG was removed from validation; `app:migrate-kyc-to-private` moves legacy files. Legacy files still need to be migrated in each environment.
 
 ### SEC-005 — OTP logging and brute force
 
