@@ -59,6 +59,22 @@ These documents are the reconstructed baseline of the project, not empty templat
 | [PLAN-001](08-delivery/PLAN-001-stabilization-roadmap.md) | Prioritized remediation roadmap |
 | [OPS-001](08-delivery/KNOWN-ISSUES.md) | Known issues and technical debt |
 
+## Business flows
+
+The business-flow series explains how the company operates, independent of code structure:
+
+| Document | Flow |
+|---|---|
+| [BIZ-000](10-business/BIZ-000-business-context-and-glossary.md) | Actors, systems, glossary, status model |
+| [BIZ-001](10-business/BIZ-001-solo1-promotion-flow.md) | SOLO1 promotion: register → MariiCAS → pay → KYC → receipt |
+| [BIZ-002](10-business/BIZ-002-retail-pos-order-flow.md) | Retail/POS: customer → items → payment → receipt |
+| [BIZ-003](10-business/BIZ-003-battery-subscription-flow.md) | Subscription: e-mandate → OTP → first/recurring payment |
+| [BIZ-004](10-business/BIZ-004-payments-refunds-reconciliation-flow.md) | Payments, refunds, deposits, reconciliation |
+| [BIZ-005](10-business/BIZ-005-customer-self-service-and-partner-api-flow.md) | Customer portal and partner API |
+| [BIZ-006](10-business/BIZ-006-admin-operations-and-reporting-flow.md) | Admin operations and reports |
+| [BIZ-007](10-business/BIZ-007-notifications-and-customer-communication-flow.md) | WhatsApp/SMS/FCM notifications |
+| [BIZ-008](10-business/BIZ-008-identity-and-access-flow.md) | Identity and access boundaries |
+
 ## Lifecycle
 
 ```text

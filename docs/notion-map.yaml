@@ -171,3 +171,48 @@ docs:
     repo: docs/08-delivery/PLAN-001-stabilization-roadmap.md
     notion_page_id: 42b0105c-d06a-8111-8b31-f76556284b87
     notion_url: https://app.notion.com/p/42b0105cd06a81118b31f76556284b87
+  biz-000:
+    id: BIZ-000
+    repo: docs/10-business/BIZ-000-business-context-and-glossary.md
+    notion_page_id: 42b0105c-d06a-8121-a20a-c0fa0acf8f3c
+    notion_url: https://app.notion.com/p/42b0105cd06a8121a20ac0fa0acf8f3c
+  biz-001:
+    id: BIZ-001
+    repo: docs/10-business/BIZ-001-solo1-promotion-flow.md
+    notion_page_id: 42b0105c-d06a-81c7-a510-c42364a35db2
+    notion_url: https://app.notion.com/p/42b0105cd06a81c7a510c42364a35db2
+  biz-002:
+    id: BIZ-002
+    repo: docs/10-business/BIZ-002-retail-pos-order-flow.md
+    notion_page_id: 42b0105c-d06a-81fa-9d6d-c90568f46b90
+    notion_url: https://app.notion.com/p/42b0105cd06a81fa9d6dc90568f46b90
+  biz-003:
+    id: BIZ-003
+    repo: docs/10-business/BIZ-003-battery-subscription-flow.md
+    notion_page_id: 42b0105c-d06a-814c-9bfb-f31b1ab1ae9c
+    notion_url: https://app.notion.com/p/42b0105cd06a814c9bfbf31b1ab1ae9c
+  biz-004:
+    id: BIZ-004
+    repo: docs/10-business/BIZ-004-payments-refunds-reconciliation-flow.md
+    notion_page_id: 42b0105c-d06a-81c3-87ec-eb9d9b1959bc
+    notion_url: https://app.notion.com/p/42b0105cd06a81c387eceb9d9b1959bc
+  biz-005:
+    id: BIZ-005
+    repo: docs/10-business/BIZ-005-customer-self-service-and-partner-api-flow.md
+    notion_page_id: 42b0105c-d06a-8173-ba87-cccd49a347a0
+    notion_url: https://app.notion.com/p/42b0105cd06a8173ba87cccd49a347a0
+  biz-006:
+    id: BIZ-006
+    repo: docs/10-business/BIZ-006-admin-operations-and-reporting-flow.md
+    notion_page_id: 42b0105c-d06a-8190-9441-fbc6e1dfe9d9
+    notion_url: https://app.notion.com/p/42b0105cd06a81909441fbc6e1dfe9d9
+  biz-007:
+    id: BIZ-007
+    repo: docs/10-business/BIZ-007-notifications-and-customer-communication-flow.md
+    notion_page_id: 42b0105c-d06a-810d-8a87-c35c9964094a
+    notion_url: https://app.notion.com/p/42b0105cd06a810d8a87c35c9964094a
+  biz-008:
+    id: BIZ-008
+    repo: docs/10-business/BIZ-008-identity-and-access-flow.md
+    notion_page_id: 42b0105c-d06a-81a5-8c6a-eceb9fa566b7
+    notion_url: https://app.notion.com/p/42b0105cd06a81a58c6aeceb9fa566b7
