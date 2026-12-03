@@ -20,6 +20,7 @@ This folder documents how BlueShark BERP works as a business, not how the code i
 | `BIZ-011` | Business rules and KPI catalog | All |
 | `BIZ-012` | Customer journey map | Customer-facing teams |
 | `BIZ-013` | Business rules validation workbook | Business owners, finance, ops |
+| `BIZ-014` | Operational exception and runbook matrix | Support, ops, finance, engineering |
 
 ## How to use these documents
 
