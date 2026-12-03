@@ -336,3 +336,13 @@ docs:
     repo: docs/08-delivery/plans/PLAN-016-on-call-escalation-implementation.md
     notion_page_id: 42b0105c-d06a-8112-a734-d997e967547d
     notion_url: https://app.notion.com/p/42b0105cd06a8112a734d997e967547d
+  change-request-tracker:
+    id: DEL-001
+    repo: docs/08-delivery/CHANGE-REQUEST-TRACKER.md
+    notion_page_id: 42b0105c-d06a-814f-809b-e198947a6be5
+    notion_url: https://app.notion.com/p/42b0105cd06a814f809be198947a6be5
+  release-readiness:
+    id: OPS-002
+    repo: docs/08-delivery/RELEASE-READINESS-CHECKLIST.md
+    notion_page_id: 42b0105c-d06a-81d6-9e99-ea592297d558
+    notion_url: https://app.notion.com/p/42b0105cd06a81d69e99ea592297d558

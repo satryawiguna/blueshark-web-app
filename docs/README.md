@@ -73,6 +73,8 @@ These documents are the reconstructed baseline of the project, not empty templat
 | [PLAN-014](08-delivery/plans/PLAN-014-kpi-instrumentation-implementation.md) | P1 KPI instrumentation |
 | [PLAN-015](08-delivery/plans/PLAN-015-deposit-withdrawal-implementation.md) | P2 deposit/withdrawal |
 | [PLAN-016](08-delivery/plans/PLAN-016-on-call-escalation-implementation.md) | P2 on-call/escalation |
+| [DEL-001](08-delivery/CHANGE-REQUEST-TRACKER.md) | Consolidated change request tracker |
+| [OPS-002](08-delivery/RELEASE-READINESS-CHECKLIST.md) | Release readiness checklist |
 | [OPS-001](08-delivery/KNOWN-ISSUES.md) | Known issues and technical debt |
 
 ## Business flows
