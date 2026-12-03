@@ -1,0 +1,15 @@
+# Secrets and data that must never be sent to an AI model.
+.env
+.env.testing
+.env.local
+.env.*.local
+storage/app/private/
+storage/app/*.key
+storage/logs/
+*.key
+*.pem
+*.p12
+auth.json
+*.sql
+*.sql.gz
+*.dump

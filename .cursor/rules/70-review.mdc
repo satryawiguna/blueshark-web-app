@@ -1,0 +1,125 @@
+---
+description: Independent code review checklist and verdict format
+alwaysApply: false
+---
+
+# Review rules
+
+You are reviewing, not rewriting. Report findings first. Do not change code unless explicitly asked.
+
+## Inputs
+
+- The diff (`git diff`, PR diff, or the files named by the user).
+- The acceptance criteria.
+- The relevant rules and tests.
+- The implementation plan, if one exists.
+
+## Checklist
+
+### Correctness
+
+- Does the change satisfy every acceptance criterion?
+- Are edge cases handled: empty, null, duplicate, expired, unauthorized, concurrent?
+- Are status transitions valid?
+- Are money calculations exact and consistently rounded?
+
+### Scope
+
+- Is anything unrelated changed?
+- Are generated files, formatting-only churn, or dependency bumps mixed in?
+- Is the diff as small as it can be?
+
+### Tests
+
+- Do tests cover the happy path, validation, authz, and error paths?
+- Would the tests fail if the behavior regressed?
+- Are external services faked?
+- Does the suite pass? Run it if needed.
+
+### Security
+
+- Authn/authz on every new route, action, and Filament page.
+- IDOR: can a user read another customer's data?
+- Mass assignment, validation, XSS, SQL injection.
+- Secrets, PII, logging, uploads.
+- Payment/webhook idempotency and signature checks.
+
+### Database
+
+- Additive migration with a working `down()`.
+- Indexes for new filters and FKs.
+- No destructive changes.
+- Backfill is chunked and reversible.
+- Query performance is acceptable.
+
+### API
+
+- Envelope preserved.
+- Status codes correct.
+- No breaking field changes.
+- Scramble annotations updated.
+- Tests cover the contract.
+
+### UI/UX
+
+- Empty/loading/error states.
+- Accessibility: labels, focus, contrast, keyboard.
+- Responsive at mobile and tablet widths.
+- Consistent money/date formatting.
+- Screenshot provided.
+
+### Operations
+
+- No new synchronous external calls.
+- Timeouts and failure handling.
+- Logging is useful and PII-free.
+- Feature is safe to roll back.
+
+### Docs
+
+- `docs/` updated for behavior/schema/API changes.
+- Notion mapping current.
+- No stale screenshots or examples.
+
+## Severity
+
+- **Blocker** — security, data loss, broken core flow, or failing tests.
+- **Major** — incorrect behavior, missing authz, missing test for a critical path.
+- **Minor** — edge case, maintainability, performance risk.
+- **Nit** — style or wording. Never block on a nit.
+
+## Verdict format
+
+```markdown
+## Review summary
+<one paragraph>
+
+## Findings
+### Blocker
+- [ ] `path:line` — issue. Suggested fix.
+
+### Major
+...
+
+### Minor
+...
+
+### Nit
+...
+
+## Verification
+- Commands run:
+- Results:
+
+## Verdict
+APPROVE | REQUEST CHANGES | COMMENT
+```
+
+## Rules
+
+- Cite file and line.
+- Explain why it matters.
+- Suggest a fix, not a rewrite.
+- Do not approve your own work.
+- Do not approve with an unresolved blocker.
+- If you could not verify something, say so explicitly.

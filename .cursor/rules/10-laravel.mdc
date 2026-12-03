@@ -1,0 +1,63 @@
+---
+description: Laravel application conventions for this codebase
+globs: app/**/*.php,routes/**/*.php,config/**/*.php
+alwaysApply: false
+---
+
+# Laravel conventions
+
+## Structure
+
+- Controllers are thin. Put business logic in `app/Services` or a focused action class.
+- Reuse the existing service pattern. See `app/Services/SubscribeService.php` and `app/Services/BroadcastService.php`.
+- Use constructor injection. Avoid `app()` and facades inside domain logic unless the codebase already does.
+- Eloquent models hold relationships, scopes, casts, and small accessors. Not multi-step business workflows.
+- Use FormRequests for new endpoints and new Filament actions. Existing inline `Validator::make` code is legacy; do not copy it into new code.
+- Keep helpers in `app/helpers.php` small and pure. Do not add business flows there.
+
+## Data and transactions
+
+- Wrap multi-table writes in `DB::transaction()`.
+- Eager load relationships to avoid N+1. Use `with()` and `withCount()`.
+- Prefer query scopes over repeating `where` chains.
+- Use `updated_at`/`created_at`; do not hand-maintain timestamps.
+- Preserve money precision. Do not cast money columns to `float`.
+- Respect soft deletes on `Order`, `PromoSolo`, and any model that uses `SoftDeletes`.
+
+## Configuration and secrets
+
+- `env()` only in `config/*.php`. Application code uses `config()`.
+- Never log tokens, passwords, NRIC, phone numbers, selfies, or full payment payloads.
+- Use `Log::warning('message', ['order_id' => $id])` style context.
+
+## HTTP and validation
+
+- Validate every request. New endpoints use FormRequests.
+- Return the existing response envelope through the base controller helpers:
+  - `dataResponseWithCode()`
+  - `errorMessageResponseWithCode()`
+  - `dataResponseWithCodeAndMessage()`
+  - `codeWithMessage()`
+- Use correct HTTP status codes. Do not return `200` for a failure.
+- Do not trust `order_by`, `limit`, or filter values from the request. Whitelist columns and cap limits.
+
+## Queues and integrations
+
+- Slow or external work goes to a queued job (`app/Jobs`).
+- External HTTP calls must set timeouts and handle failures.
+- Payment, identity, and broadcast integrations belong behind a service contract.
+- Use `Http::fake()` in tests. Never call a real third party in tests.
+
+## Style
+
+- Follow the surrounding file. Do not introduce `declare(strict_types=1)` only in new files if the folder does not use it.
+- Prefer early returns and clear names over deep nesting.
+- Run Pint on changed files. Do not reformat unrelated code.
+- Add a regression test for every bug fix.
+
+## Existing reference files
+
+- `app/Http/Controllers/Controller.php` — response envelope and shared helpers.
+- `app/Http/Controllers/Api/OrderController.php` — legacy API style.
+- `app/Services/SubscribeService.php` — service orchestration.
+- `app/Models/Order.php`, `app/Models/PromoSolo.php` — domain relationships.

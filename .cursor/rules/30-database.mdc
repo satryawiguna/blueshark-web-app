@@ -1,0 +1,57 @@
+---
+description: MySQL schema, migration, and query rules
+globs: database/**,app/Models/**
+alwaysApply: false
+---
+
+# Database rules
+
+## Engine and conventions
+
+- MySQL 8, InnoDB, `utf8mb4` / `utf8mb4_unicode_ci`.
+- Tables are plural `snake_case`. Columns are `snake_case`.
+- Foreign keys are `<singular>_id`.
+- Every table gets `id`, `created_at`, `updated_at` unless it is a view or pivot.
+- Respect existing legacy names, including the `order_accecories_details` typo. Rename only with a dedicated migration and approval.
+
+## Migrations
+
+- Additive only. Never edit an applied migration.
+- Every migration has a working `down()`.
+- One logical change per migration. Do not mix schema and large data backfills.
+- Do not change a column type in place if it can truncate or lock a large table. Add a new column, backfill, switch reads, then drop the old one in a later release.
+- Do not use `enum` for values that are likely to change. Use a lookup table or a string with validation.
+- Add indexes for foreign keys, frequent filters, and sort columns. Avoid redundant indexes.
+- Use `Schema::` for tables. Use `DB::statement()` for views and MySQL-specific DDL.
+- Views follow the existing pattern: `DROP VIEW IF EXISTS` then `CREATE VIEW` in `up()`, and `DROP VIEW IF EXISTS` in `down()`.
+- Name views `v_<purpose>`.
+
+## Queries
+
+- Use bindings for raw SQL. Never interpolate request data.
+- Prefer Eloquent/Query Builder. Use `DB::raw` only when necessary and never with user input.
+- Select only needed columns for large tables.
+- Use `chunkById()` for backfills and exports.
+- Check `EXPLAIN` for new report queries.
+- Do not add N+1 queries inside loops.
+
+## Money and PII
+
+- Preserve the existing precision and column types. Do not convert money to `float`.
+- Store currency explicitly if a new table can hold multiple currencies.
+- PII columns (NRIC, phone, address, selfie paths, document paths) must not be logged.
+- File paths for identity documents must not be public URLs.
+
+## Local and test databases
+
+- Development database: `berp` (see `.env`).
+- Test database: `berp_test` (see `.env.testing`).
+- Never run destructive commands against development or production without explicit approval.
+- Tests use `RefreshDatabase` for database-backed feature tests.
+
+## Testing schema changes
+
+- Add or update factories for new models.
+- Add a migration test only when the migration has non-trivial data movement.
+- Verify `migrate` and `migrate:rollback` on a local database.
+- Verify the app still works with the new schema, not just that the migration ran.

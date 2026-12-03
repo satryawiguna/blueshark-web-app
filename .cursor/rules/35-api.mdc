@@ -1,0 +1,65 @@
+---
+description: Partner API contract, auth, and documentation rules
+globs: routes/api.php,app/Http/Controllers/Api/**,app/Http/Controllers/Controller.php
+alwaysApply: false
+---
+
+# API rules
+
+## Contract
+
+- Preserve the existing envelope:
+  - Success: `{ "code": 200, "data": ... }`
+  - Success with message: `{ "code": 200, "message": "...", "data": ... }`
+  - Error: `{ "code": 403, "message": "..." }`
+- Use the base controller helpers. Do not hand-build JSON in controllers.
+- Use the correct HTTP status code, not always `200`.
+- Do not add or rename fields in an existing response without an explicit request and a versioning plan.
+- The current API is unversioned under `/api`. A breaking change requires `/api/v2` and a deprecation note.
+
+## Validation
+
+- New endpoints use FormRequests.
+- Validate types, lengths, formats, and existence.
+- Whitelist `order_by` columns and cap `limit`.
+- Return the first validation error in the existing envelope for consistency with current clients.
+
+## Authentication and authorization
+
+- Partner endpoints use the `client` middleware (Passport `CheckToken`) as configured in `bootstrap/app.php`.
+- User endpoints use `auth:sanctum`.
+- Public callbacks are intentionally public; verify the payload signature and do not trust the caller.
+- Never expose another customer's orders. Scope queries to the authenticated identity or the verified phone/token.
+
+## Documentation
+
+- Annotate endpoints for Scramble. Use `@tags` and examples.
+- Keep `config/scramble.php` paths intact. API docs are protected by `RestrictedApiDocsAccess`.
+- Update `docs/03-api/` and the OpenAPI/Scramble notes when the contract changes.
+
+## Payments and callbacks
+
+- Payment callbacks must be idempotent. Replaying the same callback must not double-credit or double-charge.
+- Verify amount, currency, reference, and status before mutating.
+- Use a database transaction and a unique constraint where possible.
+- Log the reference, not the full payload.
+- Never return internal exception details to the caller.
+
+## Performance and reliability
+
+- Paginate list endpoints.
+- Add indexes for filters used by the endpoint.
+- Set timeouts on outbound calls.
+- Rate-limit public endpoints where appropriate.
+- Do not perform slow work synchronously; dispatch a job.
+
+## Tests
+
+Every new or changed endpoint needs feature tests for:
+
+- Success.
+- Validation failure.
+- Authentication failure.
+- Authorization failure (cannot read another customer's data).
+- Idempotent callback replay where applicable.
+- Error envelope shape.

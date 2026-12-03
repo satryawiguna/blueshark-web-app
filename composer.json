@@ -8,13 +8,13 @@
         "framework"
     ],
     "license": "MIT",
-    "repositories": {
-        "0": {
+    "repositories": [
+        {
             "name": "shaiful/phone-input",
             "type": "vcs",
             "url": "https://repo.fnbpos.net/shaiful/phone-input"
         }
-    },
+    ],
     "require": {
         "php": "^8.2",
         "aymanalhattami/filament-slim-scrollbar": "^2.1",
@@ -44,6 +44,7 @@
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
+        "larastan/larastan": "^3.15",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.41",
@@ -91,6 +92,14 @@
         "test": [
             "@php artisan config:clear --ansi",
             "@php artisan test"
+        ],
+        "lint": "php vendor/bin/pint --dirty",
+        "lint:check": "php vendor/bin/pint --dirty --test",
+        "analyse": "php vendor/bin/phpstan analyse --memory-limit=1G --no-progress",
+        "quality": [
+            "@lint:check",
+            "@analyse",
+            "@test"
         ]
     },
     "extra": {

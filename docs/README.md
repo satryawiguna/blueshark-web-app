@@ -1,0 +1,78 @@
+---
+id: DOC-000
+title: BlueShark BERP documentation index
+status: approved
+owner: team
+created: 2026-12-03
+updated: 2026-12-03
+related: []
+notion_page_id: ""
+notion_url: ""
+---
+
+# Documentation index
+
+`docs/` is the source of truth for product, architecture, API, UI/UX, database, testing, security, and delivery decisions. Notion is the published mirror.
+
+## Start here
+
+1. Read `AGENTS.md` for the operating rules.
+2. Read `.cursor/rules/00-core.mdc` for the short version.
+3. Pick a stage below and use its skill and template.
+4. End every document with a **Handoff** section.
+5. Publish with `/notion-sync`.
+
+## Lifecycle
+
+```text
+Discover → PRD → Architecture → API / UI-UX / Database
+       → Plan → Implement → Test → Review → Deliver
+```
+
+| Stage | Folder | Skill | Template |
+|---|---|---|---|
+| Discover | `00-discovery/` | `/discover` | `templates/discovery-brief.md` |
+| PRD | `01-prd/` | `/write-prd` | `templates/prd.md` |
+| Architecture | `02-architecture/` | `/design-architecture` | `templates/architecture.md` |
+| Decision record | `02-architecture/adr/` | `/design-architecture` | `templates/adr.md` |
+| API | `03-api/` | `/design-api` | `templates/api-spec.md` |
+| UI/UX | `04-uiux/` | `/design-uiux` | `templates/uiux-spec.md` |
+| Database | `05-database/` | `/design-database` | `templates/database-design.md` |
+| Testing | `06-testing/` | `/write-tests` | `templates/test-plan.md` |
+| Security | `07-security/` | `/security-review` | `templates/threat-model.md` |
+| Plan | `08-delivery/plans/` | planner agent | `templates/implementation-plan.md` |
+| Review | `08-delivery/reviews/` | reviewer agent | `templates/review-report.md` |
+| Delivery | `08-delivery/` | `ship-feature` | `templates/delivery-record.md` |
+| AI workspace | `09-ai-workspace/` | — | — |
+
+## Conventions
+
+- File names: `<ID>-<kebab-slug>.md`, for example `PRD-001-order-cancellation.md`.
+- IDs are stable and never reused.
+- Status: `draft` → `in-review` → `approved` → `superseded`.
+- Frontmatter is required. See `.cursor/rules/60-docs.mdc`.
+- ADRs are immutable once accepted; supersede with a new ADR.
+- Link code paths, tickets, and related docs.
+- No secrets or customer PII.
+
+## Agent map
+
+| Agent | Owns |
+|---|---|
+| `architect` | Architecture, ADRs, database and API design |
+| `planner` | PRDs, task breakdown, acceptance criteria |
+| `implementer` | Code and tests |
+| `tester` | Test strategy, Pest tests, coverage |
+| `reviewer` | Independent review and verdict |
+
+## Notion
+
+- Root page: `42b0105c-d06a-80c3-a5e6-c1c0b571d23b`
+- Mapping: `docs/notion-map.yaml`
+- Publish/pull: `/notion-sync`
+- Setup: `docs/09-ai-workspace/notion-setup.md`
+- The Notion **Docs Index** tracks ID, Title, Phase, Status, Owner, Repo Path, Notion URL, and Updated.
+
+## Operational notes
+
+- Known issues and technical debt: `docs/08-delivery/KNOWN-ISSUES.md`

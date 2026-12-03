@@ -1,0 +1,1051 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property App\\Models\\Subscription\:\:\$enrollment\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/RequestFirstPayment.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Subscription\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/RequestFirstPayment.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 5
+			path: app/Console/Commands/RequestFirstPayment.php
+
+		-
+			message: '#^Property App\\Models\\SubscriptionPaymentRequest\:\:\$status \(string\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 4
+			path: app/Console/Commands/RequestFirstPayment.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Subscription\:\:\$enrollment\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/RequestPayment.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Subscription\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/RequestPayment.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 5
+			path: app/Console/Commands/RequestPayment.php
+
+		-
+			message: '#^Property App\\Models\\SubscriptionPaymentRequest\:\:\$status \(string\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 4
+			path: app/Console/Commands/RequestPayment.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$files$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Contracts/BroadcastServiceProviderContract.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CompletedOrderReport\:\:\$address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/CompleteOrderReportExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CompletedOrderReport\:\:\$colour\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/CompleteOrderReportExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CompletedOrderReport\:\:\$customer_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/CompleteOrderReportExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CompletedOrderReport\:\:\$customer_phone_no\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/CompleteOrderReportExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CompletedOrderReport\:\:\$date\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/CompleteOrderReportExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CompletedOrderReport\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/CompleteOrderReportExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CompletedOrderReport\:\:\$payment_mode\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/CompleteOrderReportExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CompletedOrderReport\:\:\$payment_reference\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/CompleteOrderReportExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CompletedOrderReport\:\:\$postcode\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/CompleteOrderReportExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CompletedOrderReport\:\:\$state\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/CompleteOrderReportExport.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\CompletedOrderReport\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Exports/CompleteOrderReportExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$extension\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/OrderExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$mariicas_qr_code\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/OrderExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$orderStatus\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/OrderExport.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Order\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Exports/OrderExport.php
+
+		-
+			message: '#^Relation ''customer'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Exports/OrderExport.php
+
+		-
+			message: '#^Relation ''extension'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Exports/OrderExport.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type mixed\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 3
+			path: app/Exports/OrderExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PromoSolo\:\:\$customer\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Exports/PromoSoloExport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PromoSolo\:\:\$order\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exports/PromoSoloExport.php
+
+		-
+			message: '#^Relation ''customer'' is not found in App\\Models\\PromoSolo model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Exports/PromoSoloExport.php
+
+		-
+			message: '#^Relation ''order'' is not found in App\\Models\\PromoSolo model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Exports/PromoSoloExport.php
+
+		-
+			message: '#^Call to an undefined method App\\Filament\\Customer\\Pages\\Dashboard\:\:getWidgets\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Customer/Pages/Dashboard.php
+
+		-
+			message: '#^Method App\\Filament\\Customer\\Pages\\Dashboard\:\:getVisibleWidgets\(\) has invalid return type App\\Filament\\Customer\\Pages\\Widget\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Filament/Customer/Pages/Dashboard.php
+
+		-
+			message: '#^Method App\\Filament\\Customer\\Pages\\Dashboard\:\:getVisibleWidgets\(\) has invalid return type App\\Filament\\Customer\\Pages\\WidgetConfiguration\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Filament/Customer/Pages/Dashboard.php
+
+		-
+			message: '#^Method App\\Filament\\Customer\\Pages\\Dashboard\:\:getVisibleWidgets\(\) should return array\<App\\Filament\\Customer\\Pages\\WidgetConfiguration\|class\-string\<App\\Filament\\Customer\\Pages\\Widget\>\> but returns array\<class\-string\<Filament\\Widgets\\Widget\>\|Filament\\Widgets\\WidgetConfiguration\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Filament/Customer/Pages/Dashboard.php
+
+		-
+			message: '#^Parameter \#1 \$num of function number_format expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Customer/Resources/CustomerOrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Payment\:\:\$paymentMode\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Customer/Resources/CustomerOrderResource/Pages/ViewCustomerOrder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Payment\:\:\$refundSuccess\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Customer/Resources/CustomerOrderResource/Pages/ViewCustomerOrder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Payment\:\:\$refundedBy\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Customer/Resources/CustomerOrderResource/Pages/ViewCustomerOrder.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 2
+			path: app/Filament/Customer/Resources/CustomerOrderResource/Pages/ViewCustomerOrder.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Filament/Customer/Resources/CustomerOrderResource/Pages/ViewCustomerOrder.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Filament/Customer/Resources/CustomerOrderResource/Pages/ViewCustomerOrder.php
+
+		-
+			message: '#^Parameter \#1 \$message of function info expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Customer/Resources/CustomerOrderResource/Pages/ViewCustomerOrder.php
+
+		-
+			message: '#^Parameter \#1 \$num of function number_format expects float, string given\.$#'
+			identifier: argument.type
+			count: 8
+			path: app/Filament/Customer/Resources/CustomerOrderResource/Pages/ViewCustomerOrder.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>option_value" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Customer/Resources/CustomerOrderResource/Pages/ViewCustomerOrder.php
+
+		-
+			message: '#^Parameter \#1 \$num of function number_format expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Customer/Resources/OrderResource.php
+
+		-
+			message: '#^Class App\\Filament\\Customer\\Resources\\OrderResource not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Filament/Customer/Resources/OrderResource/Pages/CreateOrder.php
+
+		-
+			message: '#^Class App\\Filament\\Customer\\Resources\\OrderResource not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Filament/Customer/Resources/OrderResource/Pages/EditOrder.php
+
+		-
+			message: '#^Class App\\Filament\\Customer\\Resources\\OrderResource not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Filament/Customer/Resources/OrderResource/Pages/ListOrders.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\CompleteOrderReport\:\:\$month\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Pages/CompleteOrderReport.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\DailySalesReport\:\:\$month\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Pages/DailySalesReport.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$date\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Pages/DailySalesReport.php
+
+		-
+			message: '#^Parameter \#1 \$condition of method Filament\\Tables\\Table\:\:paginated\(\) expects array\<int\|string\>\|bool\|Closure, 50 given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Pages/DailySalesReport.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\PromotionTrackingReport\:\:\$month\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Pages/PromotionTrackingReport.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$date\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Pages/PromotionTrackingReport.php
+
+		-
+			message: '#^Relation ''bill'' is not found in App\\Models\\Subscription model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Filament/Pages/SubscriptionReport.php
+
+		-
+			message: '#^Relation ''user'' is not found in App\\Models\\Subscription model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Filament/Pages/SubscriptionReport.php
+
+		-
+			message: '#^Parameter \#2 \$divideBy of method Filament\\Tables\\Columns\\TextColumn\:\:money\(\) expects int, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/BillResource.php
+
+		-
+			message: '#^Call to method deleteBill\(\) on an unknown class App\\Services\\QBillService\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Filament/Resources/BillResource/Pages/EditBill.php
+
+		-
+			message: '#^Call to method updateBill\(\) on an unknown class App\\Services\\QBillService\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Filament/Resources/BillResource/Pages/EditBill.php
+
+		-
+			message: '#^Class App\\Services\\QBillService not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: app/Filament/Resources/BillResource/Pages/EditBill.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/CustomerResource/Pages/CreateCustomer.php
+
+		-
+			message: '#^Called ''pluck'' on Laravel collection, but could have been retrieved as a query\.$#'
+			identifier: larastan.noUnnecessaryCollectionCall
+			count: 1
+			path: app/Filament/Resources/MasterOptionResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\OrderWithPayment\:\:\$order_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/OrderResource.php
+
+		-
+			message: '#^Parameter \#1 \$num of function number_format expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/OrderResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Payment\:\:\$paymentMode\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/OrderResource/Pages/ViewOrder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Payment\:\:\$refundSuccess\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/OrderResource/Pages/ViewOrder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Payment\:\:\$refundedBy\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/OrderResource/Pages/ViewOrder.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 2
+			path: app/Filament/Resources/OrderResource/Pages/ViewOrder.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Filament/Resources/OrderResource/Pages/ViewOrder.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Filament/Resources/OrderResource/Pages/ViewOrder.php
+
+		-
+			message: '#^Parameter \#1 \$message of function info expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/OrderResource/Pages/ViewOrder.php
+
+		-
+			message: '#^Parameter \#1 \$num of function number_format expects float, string given\.$#'
+			identifier: argument.type
+			count: 8
+			path: app/Filament/Resources/OrderResource/Pages/ViewOrder.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>option_value" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/OrderResource/Pages/ViewOrder.php
+
+		-
+			message: '#^Loose comparison using \!\= between ''product_colour'' and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: app/Filament/Resources/ProductResource.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\ProductResource\\Pages\\CreateProduct\:\:handleRecordCreation\(\) should return App\\Models\\Product but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Filament/Resources/ProductResource/Pages/CreateProduct.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:accessories\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/ProductResource/Pages/EditProduct.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PromoSolo\:\:\$customer\.$#'
+			identifier: property.notFound
+			count: 5
+			path: app/Filament/Resources/PromoSoloOldResource.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/Filament/Resources/PromoSoloOldResource.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 5
+			path: app/Filament/Resources/PromoSoloOldResource.php
+
+		-
+			message: '#^Parameter \#1 \$condition of method Filament\\Actions\\MountableAction\:\:requiresConfirmation\(\) expects bool\|Closure, ''Are you sure you…'' given\.$#'
+			identifier: argument.type
+			count: 5
+			path: app/Filament/Resources/PromoSoloOldResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PromoSolo\:\:\$customer\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/PromoSoloResource.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/Filament/Resources/PromoSoloResource.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 2
+			path: app/Filament/Resources/PromoSoloResource.php
+
+		-
+			message: '#^Parameter \#1 \$condition of method Filament\\Actions\\MountableAction\:\:requiresConfirmation\(\) expects bool\|Closure, ''Are you sure you…'' given\.$#'
+			identifier: argument.type
+			count: 5
+			path: app/Filament/Resources/PromoSoloResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/UserResource/Pages/EditUser.php
+
+		-
+			message: '#^Cannot access property \$extension on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/UserResource/Pages/EditUser.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/Helpers/Bpg.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: app/Helpers/Bpg.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: app/Http/Controllers/AccessTokenController.php
+
+		-
+			message: '#^Relation ''accessories'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Api/DashboardController.php
+
+		-
+			message: '#^Relation ''bikes'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Api/DashboardController.php
+
+		-
+			message: '#^Relation ''customer'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Api/DashboardController.php
+
+		-
+			message: '#^Relation ''payments'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Api/DashboardController.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type mixed\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Api/DashboardController.php
+
+		-
+			message: '#^Variable \$data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/Http/Controllers/Api/DashboardController.php
+
+		-
+			message: '#^Relation ''accessories'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Api/OrderController.php
+
+		-
+			message: '#^Relation ''bikes'' is not found in App\\Models\\Order model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Api/OrderController.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type mixed\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Http/Controllers/Api/OrderController.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Http/Controllers/Api/PaymentCallback.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PromoSolo\:\:\$order\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/LandingPage/Solo1.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$extension\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/LandingPage/Solo1.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$phone_no\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Livewire/LandingPage/Solo1.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 15
+			path: app/Livewire/LandingPage/Solo1.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Livewire/LandingPage/Solo1.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>price" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 5
+			path: app/Livewire/LandingPage/Solo1.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type mixed\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/LandingPage/Solo1.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$customer\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Order/OrderInvoicePrint.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/Livewire/Order/OrderInvoicePrint.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$customer\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Order/OrderReceipt.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/Livewire/Order/OrderReceipt.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$addresses\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/POS/CustomerPage.php
+
+		-
+			message: '#^Call to an undefined method App\\Livewire\\POS\\CustomerPage\:\:alert\(\)\.$#'
+			identifier: method.notFound
+			count: 7
+			path: app/Livewire/POS/CustomerPage.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 15
+			path: app/Livewire/POS/CustomerPage.php
+
+		-
+			message: '#^Relation ''addresses'' is not found in App\\Models\\User model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/POS/CustomerPage.php
+
+		-
+			message: '#^Relation ''extension'' is not found in App\\Models\\User model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/POS/CustomerPage.php
+
+		-
+			message: '#^Variable \$get_access_token might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/Livewire/POS/CustomerPage.php
+
+		-
+			message: '#^Relation ''images'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/POS/ItemPage.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\User\>\:\:\$extension\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Subscribe/Battery/SubsDetailPage.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 6
+			path: app/Livewire/Subscribe/Battery/SubsDetailPage.php
+
+		-
+			message: '#^Parameter \#1 \$message of function info expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/Subscribe/Battery/SubsDetailPage.php
+
+		-
+			message: '#^Parameter \#1 \$message of static method Illuminate\\Log\\Logger\:\:info\(\) expects array\|Illuminate\\Contracts\\Support\\Arrayable\|Illuminate\\Contracts\\Support\\Jsonable\|Illuminate\\Support\\Stringable\|string, int\<100000, 999999\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/Subscribe/Battery/SubsDetailPage.php
+
+		-
+			message: '#^Parameter \#1 \$timer of method Jantinnerezo\\LivewireAlert\\LivewireAlert\:\:timer\(\) expects int, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/Subscribe/Battery/SubsDetailPage.php
+
+		-
+			message: '#^Parameter \#1 \$value of static method Illuminate\\Support\\Facades\\Hash\:\:make\(\) expects string, int\<100000, 999999\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/Subscribe/Battery/SubsDetailPage.php
+
+		-
+			message: '#^Variable \$datas might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: app/Livewire/Subscribe/Battery/SubsDetailPage.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$extension\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Subscribe/CustomerPage.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$ids_hash\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Subscribe/CustomerPage.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$ids_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Subscribe/CustomerPage.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$phone_no\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Subscribe/CustomerPage.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 4
+			path: app/Livewire/Subscribe/CustomerPage.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$extension\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/TestSubscribe.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\UserExtension\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/TestSubscribe.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 4
+			path: app/Livewire/TestSubscribe.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\User\>\:\:\$phone_no\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/AccessToken.php
+
+		-
+			message: '#^Call to an undefined static method Illuminate\\Database\\Eloquent\\Model\:\:getEloquentQuery\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PassportCredential\:\:\$config\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/PassportCredential.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Payment\:\:\$order\.$#'
+			identifier: property.notFound
+			count: 10
+			path: app/Models/Payment.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 8
+			path: app/Models/Payment.php
+
+		-
+			message: '#^Parameter \#1 \$message of function info expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Payment.php
+
+		-
+			message: '#^Property App\\Models\\Payment\:\:\$refunded_by \(string\|null\) does not accept int\<0, max\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Models/Payment.php
+
+		-
+			message: '#^Property App\\Models\\RefundRequest\:\:\$pay_server_refund_status \(string\|null\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: app/Models/Payment.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: app/Models/Payment.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PromoSolo\:\:\$customer\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/PromoSolo.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 2
+			path: app/Models/PromoSolo.php
+
+		-
+			message: '#^Parameter \#1 \$message of function info expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/PromoSolo.php
+
+		-
+			message: '#^Parameter \#2 \$context of static method Illuminate\\Log\\Logger\:\:info\(\) expects array, Throwable given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/PromoSolo.php
+
+		-
+			message: '#^Trait Laravel\\Passport\\HasApiTokens requires using class to implement Laravel\\Passport\\Contracts\\OAuthenticatable, but App\\Models\\User does not\.$#'
+			identifier: class.missingImplements
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Policies\\BikeDailySalesReportPolicy\:\:__construct\(\) with return type void returns bool but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: app/Policies/BikeDailySalesReportPolicy.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Policies/BroadcastSettingPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\BroadcastSettingPolicy\:\:__construct\(\) with return type void returns bool but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: app/Policies/BroadcastSettingPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\DailySalesReportPolicy\:\:__construct\(\) with return type void returns bool but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: app/Policies/DailySalesReportPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\PromotionTrackingReportPolicy\:\:__construct\(\) with return type void returns bool but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: app/Policies/PromotionTrackingReportPolicy.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$fail$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Rules/Nric.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: app/Services/BroadcastService.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$setting$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Services/BroadcastService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$discount\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/BroadcastServiceProviders/BaseProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$orderStatus\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/BroadcastServiceProviders/BaseProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$total\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/BroadcastServiceProviders/BaseProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$phone_no\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/BroadcastServiceProviders/BaseProvider.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/Services/BroadcastServiceProviders/BaseProvider.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 3
+			path: app/Services/BroadcastServiceProviders/Chat/Native.php
+
+		-
+			message: '#^Parameter \#1 \$message of function info expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/BroadcastServiceProviders/Chat/Native.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Services/BroadcastServiceProviders/WhatsApp/Templates/YCloud.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Services/BroadcastServiceProviders/WhatsApp/Templates/YCloud.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\BroadcastSetting\:\:\$configuration\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/BroadcastServiceProviders/WhatsApp/YCloud.php
+
+		-
+			message: '#^Call to an undefined static method App\\Services\\BroadcastServiceProviders\\BaseClientProvider\:\:synchronizeTemplate\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Services/BroadcastServiceProviders/WhatsApp/YCloud.php
+
+		-
+			message: '#^Method App\\Services\\BroadcastServiceProviders\\WhatsApp\\YCloud\:\:__construct\(\) with return type void returns \$this\(App\\Services\\BroadcastServiceProviders\\WhatsApp\\YCloud\) but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: app/Services/BroadcastServiceProviders/WhatsApp/YCloud.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 4
+			path: app/Services/SubscribeService.php
+
+		-
+			message: '#^Method App\\Services\\SubscribeService\:\:calculateExpiredAt\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: app/Services/SubscribeService.php
+
+		-
+			message: '#^Parameter \#1 \$string of function md5 expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 4
+			path: app/Services/SubscribeService.php
+
+		-
+			message: '#^Property App\\Models\\Enrollment\:\:\$status \(bool\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/SubscribeService.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Supports/JavaScriptFunction.php
+
+		-
+			message: '#^Binary operation "\+" between string and 1 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: app/helpers.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/helpers.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/helpers.php

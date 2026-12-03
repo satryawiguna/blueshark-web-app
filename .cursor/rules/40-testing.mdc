@@ -1,0 +1,80 @@
+---
+description: Pest testing strategy, fixtures, and test database rules
+globs: tests/**
+alwaysApply: false
+---
+
+# Testing rules
+
+## Tooling
+
+- Pest 3 with the Laravel plugin.
+- Feature tests live in `tests/Feature`; pure logic tests in `tests/Unit`.
+- Database-backed feature tests use `RefreshDatabase`.
+- Test database: MySQL `berp_test` via `.env.testing`. Never use the development database.
+
+## Structure
+
+- One behavior per test. Test names describe the behavior, not the method name.
+- Use `describe()` for a class or flow, `it()` for the behavior.
+- Arrange / Act / Assert. Keep the arrange section small and obvious.
+- Use factories (`database/factories`) for setup. Do not hand-insert rows unless the migration/fixture is the subject.
+- Use `actingAs()` / `Sanctum::actingAs()` / `Passport::actingAs()` instead of faking auth middleware.
+
+## Isolation
+
+- Fake external systems:
+  - `Http::fake()` and `Http::preventStrayRequests()`
+  - `Queue::fake()`
+  - `Notification::fake()`
+  - `Event::fake()`
+  - `Storage::fake()`
+- Freeze time with `Carbon::setTestNow()` when behavior depends on dates.
+- Never call a real payment, identity, SMS, or crawler service in a test.
+- Never use production data or real customer PII in fixtures.
+
+## What to cover
+
+For a new endpoint or screen:
+
+- Happy path.
+- Validation failure.
+- Unauthenticated request.
+- Unauthorized request (IDOR included).
+- Empty state.
+- Error path for external failure.
+- Idempotent replay for payment callbacks.
+
+For a bug fix:
+
+- A regression test that fails before the fix and passes after.
+
+For money, subscriptions, and promotions:
+
+- Boundary amounts, expired states, duplicate submissions, and race-prone flows.
+- Transaction rollback behavior.
+
+## Livewire and Filament
+
+- Use `Livewire::test()` for component behavior.
+- Use Filament resource/page test helpers where available.
+- Assert rendered state and database state.
+- Assert authorization, not only visibility.
+
+## Quality
+
+- Avoid brittle assertions on exact HTML or timestamps.
+- Assert the response envelope for API tests.
+- Prefer `assertDatabaseHas()` over raw SQL.
+- Keep tests deterministic. No sleeps.
+- Do not test framework internals.
+
+## Commands
+
+```bash
+php artisan test --compact
+php artisan test --filter=OrderTest
+php artisan test tests/Feature/Api/OrderTest.php
+```
+
+Report the number of tests and assertions, and paste any failure output. Do not claim a pass without running the suite.

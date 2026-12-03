@@ -1,0 +1,70 @@
+---
+description: UI and UX standards for Filament, Livewire, and Blade screens
+globs: resources/**,app/Filament/**,app/Livewire/**
+alwaysApply: false
+---
+
+# UI/UX rules
+
+## Visual language
+
+- Brand primary: `#1592E9`. Use the existing theme tokens; do not hardcode new colors.
+- Dark mode is disabled for both panels. Do not add dark variants unless the panel enables it.
+- Use Tailwind 4 utilities and Filament components. Avoid custom CSS for layout that utilities can handle.
+- Edit theme source in `resources/css/filament/admin/` and rebuild. Never edit generated CSS or `public/build/`.
+- Preserve the existing typography, spacing, and table density.
+
+## Interaction design
+
+- Every screen has four states: empty, loading, error, success.
+- Disable submit buttons while a request is in flight and show progress.
+- Confirm destructive actions. Use descriptive labels, not "OK".
+- Keep primary actions visually primary. Do not put two competing primary buttons on one screen.
+- Use Filament notifications for outcomes. Do not use `alert()`.
+
+## Forms
+
+- Every field has a visible label, not only a placeholder.
+- Show validation errors next to the field and a summary at the top for long forms.
+- Use the right input type and `autocomplete` where applicable.
+- Group related fields. Keep the primary action within reach on mobile.
+- Pre-populate safely; never leak another customer's data into a form.
+
+## Tables and reports
+
+- Provide a useful empty state ("No orders match these filters").
+- Show active filters and a clear reset action.
+- Format money consistently: `RM 1,234.50`, using `number_format($state, 2)`.
+- Format dates consistently with the existing app (`d M Y | H:i` where used).
+- Paginate large datasets. Do not render unbounded lists.
+- Keep row actions discoverable; avoid hidden hover-only actions on touch devices.
+
+## Accessibility (WCAG 2.2 AA)
+
+- Keyboard access for every action.
+- Visible focus styles.
+- Sufficient color contrast; do not rely on color alone for status.
+- Associate errors with fields.
+- Respect reduced motion.
+- Use semantic headings and landmarks.
+- Alt text for meaningful images; empty alt for decorative images.
+
+## Copy
+
+- Use plain language and sentence case.
+- Be specific: "Payment received", not "Success".
+- Explain recovery: "The promo code has expired. Try another code."
+- Keep Malay/English terminology consistent with the existing screens.
+
+## Responsive
+
+- Design mobile-first for customer flows (landing, subscription, receipts).
+- Keep POS usable on tablet widths.
+- Test at 375px, 768px, and 1280px.
+- Do not hide critical actions on small screens.
+
+## Verification
+
+- Run `npm run build` after theme or JS changes.
+- Capture a screenshot for UI changes in the PR.
+- Test the empty, error, and loading states, not only the happy path.

@@ -1,0 +1,14 @@
+# Keep generated and bulky folders out of the semantic index.
+# Files remain readable when an agent explicitly needs them.
+vendor/
+node_modules/
+public/build/
+public/hot
+public/storage/
+storage/framework/
+storage/logs/
+bootstrap/cache/
+.git/
+*.log
+*.min.js
+*.min.css

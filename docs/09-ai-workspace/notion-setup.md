@@ -1,0 +1,125 @@
+---
+id: AI-005
+title: Notion setup and publishing
+status: approved
+owner: team
+created: 2026-12-03
+updated: 2026-12-03
+related:
+  - AI-001
+  - AI-002
+notion_page_id: ""
+notion_url: ""
+---
+
+# Notion setup and publishing
+
+The repository is configured to publish `docs/` to Notion through the official Notion MCP server. Repo Markdown remains canonical.
+
+## Current state
+
+- `.cursor/mcp.json` contains the `notion` server.
+- The root page is **BlueShark Web App — Project OS** (`42b0105c-d06a-80c3-a5e6-c1c0b571d23b`).
+- OAuth has not been completed yet. Until it is, `docs/` is the source of truth and `docs/notion-map.yaml` has empty page IDs.
+
+## One-time setup (each developer)
+
+1. Open Cursor.
+2. Go to **Customize → MCP**.
+3. Find **notion** and click **Connect**.
+4. Sign in to Notion and grant access to the **Project OS** page.
+5. Verify the connection:
+
+   ```text
+   Read the Notion page 42b0105c-d06a-80c3-a5e6-c1c0b571d23b and list its children.
+   ```
+
+6. If the page is not visible, share it with the integration in Notion (`••• → Connections`).
+
+## Bootstrap the workspace
+
+In Cursor:
+
+```text
+/notion-sync bootstrap
+```
+
+The skill creates:
+
+```text
+Project OS
+├── Start Here
+├── Discovery
+├── PRDs
+├── Architecture & ADRs
+├── API
+├── UI/UX
+├── Database
+├── Testing
+├── Security
+├── Delivery
+├── AI Workspace
+└── Templates
+```
+
+It also creates the **Docs Index** database with:
+
+| Property | Type |
+|---|---|
+| ID | Title |
+| Title | Rich text |
+| Phase | Select |
+| Status | Select |
+| Owner | Rich text |
+| Repo Path | Rich text |
+| Notion URL | URL |
+| Updated | Date |
+
+The database IDs and URLs are written to `docs/notion-map.yaml`.
+
+## Publish a document
+
+```text
+/notion-sync publish docs/01-prd/PRD-001-order-cancellation.md
+```
+
+The skill:
+
+1. Pulls the existing page, if any.
+2. Checks for newer Notion edits or comments.
+3. Converts Markdown to Notion blocks.
+4. Creates or updates the page under the correct phase.
+5. Updates the Docs Index row.
+6. Writes `notion_page_id` and `notion_url` back into the frontmatter.
+7. Updates `docs/notion-map.yaml`.
+8. Reads the page back to verify.
+
+## Pull from Notion
+
+```text
+/notion-sync pull docs/03-api/API-001-partner-orders.md
+```
+
+Pull before publishing when the team may have commented or edited in Notion. Repo wins for technical content; Notion wins for comments and editorial changes. If both changed, review the difference before overwriting.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| Notion not listed in MCP | Check `.cursor/mcp.json`, restart Cursor, and confirm the server is enabled |
+| OAuth loops | Sign out of Notion in Cursor, then reconnect |
+| Page not found | Share the Project OS page with the Notion integration |
+| Rate limit | Publish sequentially; the skill batches writes |
+| Partial content | Split long docs into child pages and republish |
+| Wrong page | Check `docs/notion-map.yaml` before creating a duplicate |
+
+## Manual fallback
+
+If MCP is unavailable, copy the Markdown into the matching Notion page and leave `notion_page_id` empty. Do not invent page IDs. Record the manual publish in the delivery record.
+
+## Security
+
+- Grant access only to the project page.
+- Never publish secrets, credentials, customer PII, or internal URLs.
+- Do not change page permissions from the sync skill.
+- Do not delete Notion pages from the sync skill.

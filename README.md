@@ -1,61 +1,91 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# BlueShark BERP
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel application for BlueShark's e-bike retail business: POS, orders, payments, promotions, battery subscriptions, customer portal, reporting, and a partner API.
 
-## About Laravel
+## Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.3, Laravel 12
+- Filament 3 (admin and customer panels)
+- Livewire 3, Alpine.js, Tailwind CSS 4
+- MySQL 8 with reporting views
+- Pest 3, Laravel Pint, Larastan/PHPStan
+- Sanctum, Passport, Filament Shield
+- Scramble API docs, Sentry, Pusher
+- Vite 6
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Local setup
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+composer dev
+```
 
-## Learning Laravel
+`composer dev` runs the app server, queue listener, log tail, and Vite together.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Tests
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Tests use a dedicated MySQL database named `berp_test` via `.env.testing`.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+cp .env.testing.example .env.testing
+# set DB_USERNAME / DB_PASSWORD for your local MySQL
+php artisan key:generate --env=testing
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS berp_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+php artisan test --compact
+```
 
-## Laravel Sponsors
+## Quality gates
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+composer lint          # Pint on changed files
+composer lint:check    # Pint check on changed files
+composer analyse       # PHPStan/Larastan
+composer test          # Pest
+composer quality       # all of the above
+```
 
-### Premium Partners
+The PHPStan baseline is committed. Improve it over time; do not weaken it silently. Pint is applied to changed files only because the legacy codebase is not fully formatted.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## AI-assisted workflow
+
+This repository is set up for Cursor with:
+
+- `AGENTS.md` — the operating manual.
+- `.cursor/rules/` — scoped project rules.
+- `.cursor/agents/` — Architect, Planner, Implementer, Tester, Reviewer.
+- `.cursor/skills/` — Discover, PRD, Architecture, API, UI/UX, Database, Test, Security, Notion sync, and end-to-end delivery.
+- `docs/` — versioned product and engineering documentation, published to Notion.
+
+Start with:
+
+- `docs/09-ai-workspace/cursor-setup.md` — environment setup.
+- `docs/09-ai-workspace/workflow.md` — prompt to merged code.
+- `docs/README.md` — documentation index.
+
+Notion root: **BlueShark Web App — Project OS** (`42b0105c-d06a-80c3-a5e6-c1c0b571d23b`).
+
+## Project layout
+
+```text
+app/            Application code (Filament, Livewire, services, models, jobs)
+config/         Configuration
+database/       Migrations, factories, seeders
+docs/           Product and engineering documentation
+resources/      Views, CSS, JS
+routes/         Web, API, console, channels
+tests/          Pest tests
+.cursor/        Cursor rules, agents, skills, MCP
+.github/        CI workflow and PR template
+```
+
+## Known issues
+
+See `docs/08-delivery/KNOWN-ISSUES.md`.
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Read `AGENTS.md` before changing code. Use the stage skills in `.cursor/skills/` and keep the PR template evidence complete.

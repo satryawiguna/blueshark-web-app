@@ -1,0 +1,80 @@
+---
+description: Security rules for auth, payments, PII, uploads, and public endpoints
+globs: app/**,routes/**,config/**,bootstrap/**
+alwaysApply: false
+---
+
+# Security rules
+
+Security is not a final step. Apply these rules while designing and implementing.
+
+## Triggers for a security review
+
+Run `/security-review` when a change touches:
+
+- Login, IDS, Passport, Sanctum, roles, permissions, or policies.
+- Payments, refunds, subscriptions, promo eligibility, or callbacks.
+- NRIC, phone numbers, selfies, MariiCAS documents, addresses, or exports.
+- File uploads, PDFs, QR codes, or external URLs.
+- API docs access, broadcast settings, or admin-only reports.
+
+## Authentication and authorization
+
+- Every state-changing route has auth middleware or an explicit public-callback justification.
+- Every Filament resource/page has a policy. Check `canViewAny`, `canCreate`, `canEdit`, `canDelete`.
+- Scope customer queries to the authenticated customer. Never trust a customer/order ID from the request without an ownership check.
+- Do not add `Gate::before` bypasses. Do not scatter `hasRole()` checks in views.
+- Keep `RestrictedApiDocsAccess` in place. Do not widen the `notify/*` CSRF exception.
+
+## Input and output
+
+- Validate all input. Reject unknown fields where practical.
+- Avoid `$guarded = []`. Use `$fillable` and never mass-assign roles, permissions, statuses, or amounts.
+- Escape output. Use `{!! !!}` only for trusted, sanitized content.
+- Use parameter bindings for raw SQL. Never interpolate request data.
+- Do not expose stack traces, SQL, or internal IDs in API errors.
+
+## PII
+
+- Do not log NRIC, phone numbers, selfies, document paths, or full request payloads.
+- Store identity documents outside the public disk and serve them through an authorized controller.
+- Redact PII in Sentry breadcrumbs and queue payloads.
+- Do not put PII in docs, tests, fixtures, or screenshots.
+
+## Uploads
+
+- Validate MIME type, extension, and size.
+- Generate random file names. Never trust the client filename.
+- Store private uploads on a private disk.
+- Do not allow SVG or executable types unless explicitly required.
+- Consider malware scanning for documents.
+
+## Payments and webhooks
+
+- Verify signatures and shared secrets.
+- Check amount, currency, reference, and status before mutating.
+- Make handlers idempotent with a unique constraint or processed-marker.
+- Use a transaction.
+- Log the reference and outcome, not the full payload.
+- Do not trust callback order. Handle out-of-order and replay.
+
+## External requests and SSRF
+
+- Allowlist hosts for spiders, PDF fetchers, and callback URLs.
+- Set connect/read timeouts.
+- Do not fetch arbitrary user-supplied URLs from the server.
+- Validate redirects and block private IP ranges.
+
+## Secrets and dependencies
+
+- Secrets live in environment variables, never in code or docs.
+- Do not commit `.env`, keys, tokens, or dumps.
+- Run `composer audit` when adding or updating dependencies.
+- Do not add an unmaintained package for a small utility.
+
+## Logging and monitoring
+
+- Log security-relevant events with context IDs, not PII.
+- Report unexpected authorization failures at warning level.
+- Do not log tokens or session identifiers.
+- Ensure Sentry is configured to scrub sensitive fields.
