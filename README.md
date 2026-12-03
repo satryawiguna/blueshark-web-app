@@ -1,6 +1,10 @@
 # BlueShark BERP
 
+[![CI](https://github.com/satryawiguna/blueshark-web-app/actions/workflows/ci.yml/badge.svg)](https://github.com/satryawiguna/blueshark-web-app/actions/workflows/ci.yml)
+
 Laravel application for BlueShark's e-bike retail business: POS, orders, payments, promotions, battery subscriptions, customer portal, reporting, and a partner API.
+
+Repository: https://github.com/satryawiguna/blueshark-web-app
 
 ## Stack
 

@@ -20,7 +20,8 @@ The repository is configured to publish `docs/` to Notion through the official N
 
 - `.cursor/mcp.json` contains the `notion` server.
 - The root page is **BlueShark Web App — Project OS** (`42b0105c-d06a-80c3-a5e6-c1c0b571d23b`).
-- OAuth has not been completed yet. Until it is, `docs/` is the source of truth and `docs/notion-map.yaml` has empty page IDs.
+- The Notion MCP connection has been authorized in Cursor.
+- The bootstrap and first publish are still pending. Until they run, `docs/` is the source of truth and `docs/notion-map.yaml` has empty page IDs.
 
 ## One-time setup (each developer)
 

@@ -22,7 +22,7 @@ Keep every claim accurate. Link the repository or live site. If a link is privat
 
 | Project | Stack | Link | How Cursor was used |
 |---|---|---|---|
-| BlueShark BERP | Laravel 12, Filament 3, Livewire 3, MySQL 8, Pest | Repo: `<add GitHub URL>` · Live: `<add URL>` | Cursor is the primary engineering environment: scoped rules and five subagents drive Discover → PRD → Architecture → Plan → TDD implementation → review, with Notion MCP for the project OS. |
+| BlueShark BERP | Laravel 12, Filament 3, Livewire 3, MySQL 8, Pest | [GitHub](https://github.com/satryawiguna/blueshark-web-app) · Live: `<add URL>` | Cursor is the primary engineering environment: scoped rules and five subagents drive Discover → PRD → Architecture → Plan → TDD implementation → review, with Notion MCP for the project OS. |
 | `<project>` | `<stack>` | `<link>` | `<one sentence: what Cursor did, and what you still owned>` |
 | `<project>` | `<stack>` | `<link>` | `<one sentence>` |
 
@@ -59,7 +59,7 @@ Name the concrete work, not the tool:
 
 ## Gaps to fill
 
-- [ ] Add the GitHub repository URL.
+- [x] Add the GitHub repository URL.
 - [ ] Add the live site URL.
 - [ ] Add the other Laravel projects and their one-line Cursor usage.
 - [ ] Confirm what may be shared publicly.

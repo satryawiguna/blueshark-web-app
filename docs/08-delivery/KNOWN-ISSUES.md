@@ -40,13 +40,13 @@ This file records issues discovered while setting up the AI-assisted workspace. 
 
 Pint reports style issues across many legacy files. The workspace gates formatting only on changed files. Do not mass-reformat unrelated code. A dedicated formatting commit can be scheduled separately.
 
-## KI-003 — Notion publish pending OAuth
+## KI-003 — Notion bootstrap pending
 
-`.cursor/mcp.json` is configured. A developer must complete Notion OAuth in Cursor before `/notion-sync` can publish. Until then, `docs/` is the source of truth and `docs/notion-map.yaml` has empty page IDs.
+`.cursor/mcp.json` is configured and Notion OAuth is connected in Cursor. The project tree and Docs Index still need to be created with `/notion-sync bootstrap`. Until then, `docs/` is the source of truth and `docs/notion-map.yaml` has empty page IDs.
 
-## KI-004 — GitHub remote not configured
+## KI-004 — GitHub remote configured
 
-The repository is initialized on `main` and the CI workflow is present, but no remote is configured yet. Add the remote and push to activate CI.
+The repository is pushed to `https://github.com/satryawiguna/blueshark-web-app` on `main`, and CI is green. No action needed.
 
 ## KI-005 — Dependency security advisories
 
