@@ -9,10 +9,11 @@ Keep `docs/` and Notion in sync. Repo Markdown is canonical; Notion is the publi
 
 ## Preconditions
 
-- `.cursor/mcp.json` contains the `notion` server (`https://mcp.notion.com/mcp`).
-- The developer completed OAuth in Cursor: **Customize → MCP → Notion → Connect**.
+- `opencode.json` contains the `notion` server (`https://mcp.notion.com/mcp`). `.cursor/mcp.json` keeps Cursor compatibility.
+- OpenCode: run `/mcps`, select **notion**, and sign in. Cursor: **Customize → MCP → Notion → Connect**.
 - The integration can access the project root page.
-- If the Notion tools are not available, **stop**. Do not invent page IDs or URLs. Report that OAuth is required.
+- This workspace was bootstrapped on 2026-12-03. The phase pages and Docs Index IDs are in `docs/notion-map.yaml`. Do **not** re-run bootstrap; update the existing pages.
+- If the Notion tools are not available, **stop**. Do not invent page IDs or URLs. Report that `/mcps` authentication is required.
 
 Root page:
 
@@ -27,7 +28,9 @@ BlueShark Web App — Project OS
 - `docs/notion-map.yaml`.
 - The doc frontmatter.
 
-## Bootstrap (first run)
+## Bootstrap (first run only)
+
+If `docs/notion-map.yaml` already contains `phases` and `database` IDs, skip creation. Read the root page, verify the mapped pages still exist, and publish the requested docs into the existing pages.
 
 1. Read the root page and list its children.
 2. Create the phase pages if missing:

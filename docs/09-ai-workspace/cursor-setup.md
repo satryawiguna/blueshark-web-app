@@ -7,11 +7,13 @@ created: 2026-12-03
 updated: 2026-12-03
 related:
   - AI-002
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-81ce-a678-d041c4e439f1
+notion_url: https://app.notion.com/p/42b0105cd06a81cea678d041c4e439f1
 ---
 
 # How the Cursor environment is set up
+
+> OpenCode is now the primary runtime. See `opencode.md` for native agents, slash commands, and Notion MCP setup. This page remains for Cursor-compatible setups and the Cursor-specific email answer.
 
 This document describes the AI-assisted workspace for BlueShark BERP. It is both an operating guide and a ready-to-send answer to the question: *“How is your Cursor environment set up? Include rules files, models, MCP servers, and anything else you rely on.”*
 

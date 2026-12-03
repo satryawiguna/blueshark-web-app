@@ -7,11 +7,13 @@ created: 2026-12-03
 updated: 2026-12-03
 related:
   - AI-001
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-810b-8ff0-c80a8d179842
+notion_url: https://app.notion.com/p/42b0105cd06a810b8ff0c80a8d179842
 ---
 
 # How we build and test a feature with Cursor
+
+> OpenCode is now the primary runtime. See `opencode.md` for the native commands (`/discover`, `/prd`, `/architecture`, `/ship`, and so on). This page remains the Cursor-specific answer and the shared stage playbook.
 
 This is the end-to-end workflow from the first prompt to merged code. It is also a ready-to-send answer to: *“Walk us through how you build and test a feature with Cursor, from the first prompt to merged code, including tests, static analysis, and review.”*
 

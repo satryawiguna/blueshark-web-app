@@ -9,11 +9,64 @@ root:
 # Created by the notion-sync skill during bootstrap.
 database:
   docs_index:
-    id: ""
-    url: ""
+    id: 42b0105c-d06a-813d-b99a-eaf5a2c62887
+    data_source_id: 42b0105c-d06a-816c-926a-000bdb750a7f
+    url: https://app.notion.com/p/42b0105cd06a813db99aeaf5a2c62887
   adr_log:
-    id: ""
-    url: ""
+    id: 42b0105c-d06a-8184-96af-cefdc34c96d7
+    data_source_id: 42b0105c-d06a-81b5-8f9b-000bd6fe134d
+    url: https://app.notion.com/p/42b0105cd06a818496afcefdc34c96d7
+
+# Phase pages created during bootstrap. Publish new docs under the matching phase.
+phases:
+  start-here:
+    title: Start Here
+    page_id: 42b0105c-d06a-81fb-a748-d67790262ffe
+    url: https://app.notion.com/p/42b0105cd06a81fba748d67790262ffe
+  discovery:
+    title: Discovery
+    page_id: 42b0105c-d06a-81e7-88b2-e1b326b7b98a
+    url: https://app.notion.com/p/42b0105cd06a81e788b2e1b326b7b98a
+  prds:
+    title: PRDs
+    page_id: 42b0105c-d06a-8139-857f-d19fdb0e5447
+    url: https://app.notion.com/p/42b0105cd06a8139857fd19fdb0e5447
+  architecture:
+    title: Architecture & ADRs
+    page_id: 42b0105c-d06a-81bc-9278-ee989b9e21d7
+    url: https://app.notion.com/p/42b0105cd06a81bc9278ee989b9e21d7
+  api:
+    title: API
+    page_id: 42b0105c-d06a-8173-92c2-d7e6ba08897a
+    url: https://app.notion.com/p/42b0105cd06a817392c2d7e6ba08897a
+  uiux:
+    title: UI/UX
+    page_id: 42b0105c-d06a-81ca-a3ae-d32197b8fbbc
+    url: https://app.notion.com/p/42b0105cd06a81caa3aed32197b8fbbc
+  database:
+    title: Database
+    page_id: 42b0105c-d06a-8156-a256-f04cd720268b
+    url: https://app.notion.com/p/42b0105cd06a8156a256f04cd720268b
+  testing:
+    title: Testing
+    page_id: 42b0105c-d06a-81a6-ab82-f70ed9b32f03
+    url: https://app.notion.com/p/42b0105cd06a81a6ab82f70ed9b32f03
+  security:
+    title: Security
+    page_id: 42b0105c-d06a-81f0-adcc-e507f61e7655
+    url: https://app.notion.com/p/42b0105cd06a81f0adcce507f61e7655
+  delivery:
+    title: Delivery
+    page_id: 42b0105c-d06a-81a8-812f-eeadb3973a91
+    url: https://app.notion.com/p/42b0105cd06a81a8812feeadb3973a91
+  ai-workspace:
+    title: AI Workspace
+    page_id: 42b0105c-d06a-818d-858d-de2c77671080
+    url: https://app.notion.com/p/42b0105cd06a818d858dde2c77671080
+  templates:
+    title: Templates
+    page_id: 42b0105c-d06a-817e-87e0-eba286306e6d
+    url: https://app.notion.com/p/42b0105cd06a817e87e0eba286306e6d
 
 # Map of repo documents to Notion pages.
 # The notion-sync skill updates this file after publishing.
@@ -21,33 +74,38 @@ docs:
   ai-cursor-setup:
     id: AI-001
     repo: docs/09-ai-workspace/cursor-setup.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-81ce-a678-d041c4e439f1
+    notion_url: https://app.notion.com/p/42b0105cd06a81cea678d041c4e439f1
   ai-workflow:
     id: AI-002
     repo: docs/09-ai-workspace/workflow.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-810b-8ff0-c80a8d179842
+    notion_url: https://app.notion.com/p/42b0105cd06a810b8ff0c80a8d179842
   ai-prompt-library:
     id: AI-003
     repo: docs/09-ai-workspace/prompt-library.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-81f1-b150-eb4d78747485
+    notion_url: https://app.notion.com/p/42b0105cd06a81f1b150eb4d78747485
   ai-portfolio:
     id: AI-004
     repo: docs/09-ai-workspace/portfolio.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-8156-9669-ee36979c6505
+    notion_url: https://app.notion.com/p/42b0105cd06a81569669ee36979c6505
   ai-notion-setup:
     id: AI-005
     repo: docs/09-ai-workspace/notion-setup.md
+    notion_page_id: 42b0105c-d06a-81af-94f6-fc6bc5482aa2
+    notion_url: https://app.notion.com/p/42b0105cd06a81af94f6fc6bc5482aa2
+  ai-opencode:
+    id: AI-006
+    repo: docs/09-ai-workspace/opencode.md
     notion_page_id: ""
     notion_url: ""
   docs-index:
     id: DOC-000
     repo: docs/README.md
-    notion_page_id: ""
-    notion_url: ""
+    notion_page_id: 42b0105c-d06a-81fb-a748-d67790262ffe
+    notion_url: https://app.notion.com/p/42b0105cd06a81fba748d67790262ffe
   known-issues:
     id: OPS-001
     repo: docs/08-delivery/KNOWN-ISSUES.md

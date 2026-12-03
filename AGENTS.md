@@ -33,6 +33,7 @@ The business is money- and PII-sensitive. Treat every change to payments, subscr
 | Static analysis | Larastan / PHPStan (baseline committed) |
 | Queue/cache/session | Database drivers (Pusher for broadcasting) |
 | Build | Vite 6, npm |
+| Agent runtime | OpenCode V2 (primary); Cursor-compatible rules and skills in `.cursor/` |
 
 ## 3. Repository map
 
@@ -67,7 +68,9 @@ resources/
   views/                   Blade layouts and Livewire views
 routes/                    web.php, api.php, console.php, channels.php
 tests/                     Pest tests (Feature/, Unit/)
-.cursor/                   Cursor rules, agents, skills, MCP config
+.opencode/                 OpenCode agents and slash commands
+opencode.json              OpenCode skills + Notion MCP configuration
+.cursor/                   Cursor-compatible rules, agents, skills, MCP config
 ```
 
 ## 4. Commands
@@ -106,6 +109,26 @@ npm run build
 
 Tests use a dedicated MySQL database named `berp_test`, configured through `.env.testing` (not committed). Never point the test suite at the development database.
 
+### OpenCode runtime
+
+- Config: `opencode.json`
+- Agents: `.opencode/agents/*.md`
+- Slash commands: `.opencode/commands/*.md`
+- Skills: `.cursor/skills/*/SKILL.md` (loaded through the `skills` config)
+- Scoped instructions: nested `AGENTS.md` files
+- MCP: `opencode mcp list`; authenticate with `/mcps`
+- Reload after config changes: `/reload`
+
+Workflow commands:
+
+```text
+/discover   /prd          /architecture   /api
+/uiux       /database     /test           /security
+/implement  /review       /ship           /notion-sync
+```
+
+Skills can also be loaded directly with `@skill-id`, for example `@write-prd`.
+
 ## 5. Non-negotiables
 
 1. **Read before you write.** Inspect the relevant models, services, migrations, policies, and tests before proposing a change. Cite file paths in your summary.
@@ -125,39 +148,40 @@ Tests use a dedicated MySQL database named `berp_test`, configured through `.env
 
 ## 6. The workflow
 
-Use `ship-feature` for end-to-end work, or run the stages individually.
+Use `/ship` in OpenCode (or the `ship-feature` skill in Cursor) for end-to-end work, or run the stages individually.
 
 ```text
 Discover → PRD → Architecture → API / UI-UX / Database → Plan
        → Implement (TDD) → Test → Review → Documentation → Merge
 ```
 
-| Stage | Skill | Primary output | Owner |
-|---|---|---|---|
-| Discover | `/discover` | Discovery brief | Planner |
-| PRD | `/write-prd` | PRD with acceptance criteria | Planner |
-| Architecture | `/design-architecture` | Architecture doc + ADRs | Architect |
-| API | `/design-api` | API contract + Scramble notes | Architect |
-| UI/UX | `/design-uiux` | Flows, states, accessibility spec | Planner |
-| Database | `/design-database` | ERD, migrations, backfill plan | Architect |
-| Plan | `planner` agent | Implementation plan | Planner |
-| Build | `implementer` agent | Code + tests | Implementer |
-| Test | `/write-tests` + `tester` agent | Test report + coverage notes | Tester |
-| Security | `/security-review` | Threat model + findings | Reviewer |
-| Review | `reviewer` agent | Findings + verdict | Reviewer |
-| Publish | `/notion-sync` | Notion pages + mapping | Any |
+| Stage | OpenCode command | Skill | Primary output | Owner |
+|---|---|---|---|---|
+| Discover | `/discover` | `discover` | Discovery brief | Planner |
+| PRD | `/prd` | `write-prd` | PRD with acceptance criteria | Planner |
+| Architecture | `/architecture` | `design-architecture` | Architecture doc + ADRs | Architect |
+| API | `/api` | `design-api` | API contract + Scramble notes | Architect |
+| UI/UX | `/uiux` | `design-uiux` | Flows, states, accessibility spec | Planner |
+| Database | `/database` | `design-database` | ERD, migrations, backfill plan | Architect |
+| Plan | `/ship` or planner subagent | — | Implementation plan | Planner |
+| Build | `/implement` | — | Code + tests | Implementer |
+| Test | `/test` | `write-tests` | Test report + coverage notes | Tester |
+| Security | `/security` | `security-review` | Threat model + findings | Reviewer |
+| Review | `/review` | — | Findings + verdict | Reviewer |
+| Publish | `/notion-sync` | `notion-sync` | Notion pages + mapping | Any |
+| End-to-end | `/ship` | `ship-feature` | Orchestrated delivery | Main agent |
 
 Every artifact ends with a **Handoff** section: inputs used, decisions made, open questions, and the next agent.
 
 ## 7. Agent roster
 
-| Agent | Use for | Can edit? |
-|---|---|---|
-| `architect` | Boundaries, ADRs, data model, API/UI contracts | Docs only |
-| `planner` | PRD → ordered tasks, acceptance criteria, test plan | Docs only |
-| `implementer` | Code and tests that follow an approved plan | Yes |
-| `tester` | Test strategy, Pest tests, regression, coverage | Tests/fixtures |
-| `reviewer` | Independent review, security, performance, DoD | No |
+| Agent | Use for | Can edit? | Definition |
+|---|---|---|---|
+| `architect` | Boundaries, ADRs, data model, API/UI contracts | Docs only | `.opencode/agents/architect.md` |
+| `planner` | PRD → ordered tasks, acceptance criteria, test plan | Docs only | `.opencode/agents/planner.md` |
+| `implementer` | Code and tests that follow an approved plan | Yes | `.opencode/agents/implementer.md` |
+| `tester` | Test strategy, Pest tests, regression, coverage | Tests/fixtures | `.opencode/agents/tester.md` |
+| `reviewer` | Independent review, security, performance, DoD | No | `.opencode/agents/reviewer.md` |
 
 Architect and Planner may write only under `docs/`. The Reviewer is fully read-only and returns its report in the response. No agent may approve its own work, and the Reviewer must run in a fresh context with the diff and acceptance criteria.
 
@@ -179,25 +203,30 @@ A change is done only when:
 - `docs/` is the source of truth. Markdown is versioned with the code.
 - Use the templates in `docs/templates/` and the frontmatter schema in `docs/README.md`.
 - `docs/notion-map.yaml` maps repo docs to Notion pages. Keep it current.
-- Publish or pull with the `notion-sync` skill. Pull before publishing to avoid overwriting comments.
+- The workspace was bootstrapped on 2026-12-03. Do not re-run `/notion-sync bootstrap`; update the existing pages.
+- Notion MCP is configured in `opencode.json`. Authenticate with `/mcps`, then publish or pull with `/notion-sync`. Pull before publishing to avoid overwriting comments.
 - Do not put secrets, credentials, or customer PII in documentation.
 
 ## 10. Context hygiene
 
-- `.cursor/rules/00-core.mdc` is always applied. Other rules are scoped by glob.
-- Skills load on demand; invoke them with `/skill-name`.
-- Agents have isolated context. Pass the files, decisions, and constraints they need explicitly.
-- `.cursorignore` blocks secrets. `.cursorindexingignore` keeps vendor, build, and storage noise out of the index.
-- Keep this file and the core rule focused. If guidance grows, move detail into a scoped rule or a skill.
+- OpenCode loads this `AGENTS.md` plus nested `AGENTS.md` files as it explores. The root file is the source of truth; nested files add area-specific rules.
+- Skills are discovered from `.cursor/skills` through `opencode.json` and load on demand. Invoke them with `/command` or `@skill-id`.
+- The five subagents live in `.opencode/agents/`. They run in isolated context; pass the files, decisions, and constraints they need explicitly.
+- Slash commands live in `.opencode/commands/`.
+- MCP servers are configured in `opencode.json`. Authenticate with `/mcps`. Do not paste credentials into chat.
+- `.cursor/` remains for Cursor compatibility. Keep `.cursor/rules`, `.cursor/skills`, and `.cursor/agents` in sync when you change the workflow.
+- Keep the root and nested `AGENTS.md` files focused. If guidance grows, move detail into a skill or a scoped `AGENTS.md`.
 
 ## 11. Current baseline
 
-- The repository is Git-initialized on `main`.
+- The repository is Git-initialized on `main` and pushed to `https://github.com/satryawiguna/blueshark-web-app`.
+- CI is green: Pint (changed files), PHPStan, Pest against MySQL, and the asset build.
 - `tests/Feature/ExampleTest.php` asserts the `/` redirect to `lp.solo1`.
 - The test suite uses MySQL `berp_test` via `.env.testing`.
 - Pint is **not** clean across all legacy files. Gate only changed files; do not mass-reformat.
 - PHPStan runs with a committed baseline. Improve the baseline opportunistically, never weaken it silently.
-- Notion MCP is configured in `.cursor/mcp.json`; OAuth is completed per developer in Cursor.
+- Notion MCP is configured in `opencode.json`; authenticate it with `/mcps` before `/notion-sync`.
+- Known issues are tracked in `docs/08-delivery/KNOWN-ISSUES.md`.
 
 ## 12. When in doubt
 

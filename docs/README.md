@@ -6,8 +6,8 @@ owner: team
 created: 2026-12-03
 updated: 2026-12-03
 related: []
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-81fb-a748-d67790262ffe
+notion_url: https://app.notion.com/p/42b0105cd06a81fba748d67790262ffe
 ---
 
 # Documentation index
@@ -17,10 +17,27 @@ notion_url: ""
 ## Start here
 
 1. Read `AGENTS.md` for the operating rules.
-2. Read `.cursor/rules/00-core.mdc` for the short version.
-3. Pick a stage below and use its skill and template.
+2. Read `docs/09-ai-workspace/opencode.md` for the primary runtime.
+3. Pick a stage below and use its slash command, skill, and template.
 4. End every document with a **Handoff** section.
 5. Publish with `/notion-sync`.
+
+## Runtime
+
+OpenCode is the primary runtime. The native commands are:
+
+```text
+/discover  /prd  /architecture  /api  /uiux  /database
+/implement /test /security      /review /ship  /notion-sync
+```
+
+- Config: `opencode.json`
+- Agents: `.opencode/agents/`
+- Commands: `.opencode/commands/`
+- Skills: `.cursor/skills/` (shared with Cursor)
+- Scoped instructions: root and nested `AGENTS.md`
+
+Cursor remains compatible through `.cursor/`. See `docs/09-ai-workspace/cursor-setup.md`.
 
 ## Lifecycle
 

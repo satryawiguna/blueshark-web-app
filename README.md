@@ -56,19 +56,31 @@ The PHPStan baseline is committed. Improve it over time; do not weaken it silent
 
 ## AI-assisted workflow
 
-This repository is set up for Cursor with:
+This repository is set up for **OpenCode** as the primary runtime, with Cursor compatibility:
 
-- `AGENTS.md` — the operating manual.
-- `.cursor/rules/` — scoped project rules.
-- `.cursor/agents/` — Architect, Planner, Implementer, Tester, Reviewer.
-- `.cursor/skills/` — Discover, PRD, Architecture, API, UI/UX, Database, Test, Security, Notion sync, and end-to-end delivery.
+- `AGENTS.md` — the operating manual, plus scoped `AGENTS.md` files.
+- `opencode.json` — skills and Notion MCP configuration.
+- `.opencode/agents/` — Architect, Planner, Implementer, Tester, Reviewer.
+- `.opencode/commands/` — `/discover`, `/prd`, `/architecture`, `/api`, `/uiux`, `/database`, `/implement`, `/test`, `/security`, `/review`, `/ship`, `/notion-sync`.
+- `.cursor/rules/` and `.cursor/skills/` — shared with Cursor.
 - `docs/` — versioned product and engineering documentation, published to Notion.
 
 Start with:
 
-- `docs/09-ai-workspace/cursor-setup.md` — environment setup.
+- `docs/09-ai-workspace/opencode.md` — primary runtime and commands.
+- `docs/09-ai-workspace/cursor-setup.md` — Cursor-compatible setup.
 - `docs/09-ai-workspace/workflow.md` — prompt to merged code.
 - `docs/README.md` — documentation index.
+
+OpenCode quick start:
+
+```bash
+opencode mcp list
+# then in the TUI
+/reload
+/mcps
+/notion-sync pull docs/README.md
+```
 
 Notion root: **BlueShark Web App — Project OS** (`42b0105c-d06a-80c3-a5e6-c1c0b571d23b`).
 

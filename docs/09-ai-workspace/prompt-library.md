@@ -8,8 +8,8 @@ updated: 2026-12-03
 related:
   - AI-001
   - AI-002
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-81f1-b150-eb4d78747485
+notion_url: https://app.notion.com/p/42b0105cd06a81f1b150eb4d78747485
 ---
 
 # Prompt library

@@ -8,8 +8,9 @@ updated: 2026-12-03
 related:
   - AI-001
   - AI-002
-notion_page_id: ""
-notion_url: ""
+  - AI-006
+notion_page_id: 42b0105c-d06a-81af-94f6-fc6bc5482aa2
+notion_url: https://app.notion.com/p/42b0105cd06a81af94f6fc6bc5482aa2
 ---
 
 # Notion setup and publishing
@@ -18,34 +19,34 @@ The repository is configured to publish `docs/` to Notion through the official N
 
 ## Current state
 
-- `.cursor/mcp.json` contains the `notion` server.
+- `opencode.json` contains the `notion` MCP server. `.cursor/mcp.json` keeps Cursor compatibility.
 - The root page is **BlueShark Web App — Project OS** (`42b0105c-d06a-80c3-a5e6-c1c0b571d23b`).
-- The Notion MCP connection has been authorized in Cursor.
-- The bootstrap and first publish are still pending. Until they run, `docs/` is the source of truth and `docs/notion-map.yaml` has empty page IDs.
+- Bootstrap on 2026-12-03 created the phase pages, the Docs Index, and the ADR Log. Page and database IDs are in `docs/notion-map.yaml`.
+- The initial bootstrap used the Cursor MCP connection. **OpenCode needs its own sign-in** before `/notion-sync` can publish from this CLI.
+- `docs/` remains the source of truth. Notion is the published mirror.
 
-## One-time setup (each developer)
+## One-time setup (OpenCode)
 
-1. Open Cursor.
-2. Go to **Customize → MCP**.
-3. Find **notion** and click **Connect**.
-4. Sign in to Notion and grant access to the **Project OS** page.
-5. Verify the connection:
-
+1. Start OpenCode in the project root.
+2. Run `/mcps`.
+3. Select **notion** and sign in.
+4. Grant access to the **Project OS** page.
+5. Verify:
    ```text
-   Read the Notion page 42b0105c-d06a-80c3-a5e6-c1c0b571d23b and list its children.
+   opencode mcp list
    ```
-
+   or ask the agent to read the root page and list its children.
 6. If the page is not visible, share it with the integration in Notion (`••• → Connections`).
 
-## Bootstrap the workspace
+## Cursor fallback
 
-In Cursor:
+If you still use Cursor, open **Customize → MCP**, select **notion**, and connect. The bootstrap is already complete, so do not run it again.
 
-```text
-/notion-sync bootstrap
-```
+## Bootstrap status
 
-The skill creates:
+The workspace was bootstrapped on 2026-12-03. **Do not run `/notion-sync bootstrap` again** — it would create duplicate pages. Use the existing phase pages and Docs Index from `docs/notion-map.yaml`.
+
+The skill created:
 
 ```text
 Project OS
@@ -78,21 +79,35 @@ It also creates the **Docs Index** database with:
 
 The database IDs and URLs are written to `docs/notion-map.yaml`.
 
-## First publish order
+## Published during bootstrap
 
-Run these in Cursor after the bootstrap:
+Bootstrap published these pages and added a Docs Index row for each:
+
+- `docs/README.md` as **Start Here**
+- `docs/09-ai-workspace/cursor-setup.md`
+- `docs/09-ai-workspace/workflow.md`
+- `docs/09-ai-workspace/prompt-library.md`
+- `docs/09-ai-workspace/portfolio.md`
+- `docs/09-ai-workspace/notion-setup.md`
+
+Publish known issues separately:
 
 ```text
-/notion-sync publish docs/README.md
-/notion-sync publish docs/09-ai-workspace/cursor-setup.md
-/notion-sync publish docs/09-ai-workspace/workflow.md
-/notion-sync publish docs/09-ai-workspace/prompt-library.md
-/notion-sync publish docs/09-ai-workspace/portfolio.md
-/notion-sync publish docs/09-ai-workspace/notion-setup.md
 /notion-sync publish docs/08-delivery/KNOWN-ISSUES.md
 ```
 
-Then verify the Docs Index has a row for each page and that `docs/notion-map.yaml` contains the page IDs.
+## Continue in OpenCode
+
+After the one-time `/mcps` sign-in:
+
+```text
+/reload
+/notion-sync pull docs/README.md
+/notion-sync publish docs/09-ai-workspace/opencode.md
+/notion-sync publish docs/01-prd/PRD-001-order-cancellation.md
+```
+
+The existing page IDs in `docs/notion-map.yaml` mean the skill updates pages instead of creating duplicates.
 
 ## Publish a document
 
@@ -123,12 +138,14 @@ Pull before publishing when the team may have commented or edited in Notion. Rep
 
 | Symptom | Fix |
 |---|---|
-| Notion not listed in MCP | Check `.cursor/mcp.json`, restart Cursor, and confirm the server is enabled |
-| OAuth loops | Sign out of Notion in Cursor, then reconnect |
+| Notion not listed in MCP | Check `opencode.json`, run `opencode mcp list`, and `/reload` |
+| MCP shows needs authentication | Run `/mcps`, select **notion**, and sign in |
+| OAuth loops | `opencode mcp logout notion`, then `/mcps` again |
 | Page not found | Share the Project OS page with the Notion integration |
 | Rate limit | Publish sequentially; the skill batches writes |
 | Partial content | Split long docs into child pages and republish |
 | Wrong page | Check `docs/notion-map.yaml` before creating a duplicate |
+| Duplicate phase pages | Stop; do not re-run bootstrap. Use the IDs in `docs/notion-map.yaml` |
 
 ## Manual fallback
 

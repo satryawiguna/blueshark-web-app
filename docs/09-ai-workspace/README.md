@@ -2,7 +2,8 @@
 
 Purpose: document how this repository is operated with Cursor and AI agents.
 
-- `cursor-setup.md` — environment: rules, agents, skills, MCP, models, context hygiene.
+- `opencode.md` — the primary OpenCode runtime: config, agents, commands, MCP, models.
+- `cursor-setup.md` — Cursor-compatible environment: rules, agents, skills, MCP, models.
 - `workflow.md` — how a feature moves from prompt to merged code.
 - `prompt-library.md` — reusable prompts for each stage.
 - `portfolio.md` — project log and “how Cursor was used” notes.

@@ -8,8 +8,8 @@ updated: 2026-12-03
 related:
   - AI-001
   - AI-002
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-8156-9669-ee36979c6505
+notion_url: https://app.notion.com/p/42b0105cd06a81569669ee36979c6505
 ---
 
 # Project portfolio and Cursor usage log
@@ -22,7 +22,7 @@ Keep every claim accurate. Link the repository or live site. If a link is privat
 
 | Project | Stack | Link | How Cursor was used |
 |---|---|---|---|
-| BlueShark BERP | Laravel 12, Filament 3, Livewire 3, MySQL 8, Pest | [GitHub](https://github.com/satryawiguna/blueshark-web-app) · Live: `<add URL>` | Cursor is the primary engineering environment: scoped rules and five subagents drive Discover → PRD → Architecture → Plan → TDD implementation → review, with Notion MCP for the project OS. |
+| BlueShark BERP | Laravel 12, Filament 3, Livewire 3, MySQL 8, Pest | [GitHub](https://github.com/satryawiguna/blueshark-web-app) · Live: `<add URL>` | OpenCode is the primary runtime, with Cursor-compatible rules and skills: scoped instructions and five subagents drive Discover → PRD → Architecture → Plan → TDD implementation → review, with Notion MCP for the project OS. |
 | `<project>` | `<stack>` | `<link>` | `<one sentence: what Cursor did, and what you still owned>` |
 | `<project>` | `<stack>` | `<link>` | `<one sentence>` |
 
