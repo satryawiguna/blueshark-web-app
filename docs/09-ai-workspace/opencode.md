@@ -9,8 +9,8 @@ related:
   - AI-001
   - AI-002
   - AI-005
-notion_page_id: ""
-notion_url: ""
+notion_page_id: 42b0105c-d06a-81ec-a6fe-c8c3c638abee
+notion_url: https://app.notion.com/p/42b0105cd06a81eca6fec8c3c638abee
 ---
 
 # Running the workflow in OpenCode
