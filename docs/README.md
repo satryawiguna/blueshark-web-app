@@ -63,6 +63,11 @@ These documents are the reconstructed baseline of the project, not empty templat
 | [PLAN-004](08-delivery/plans/PLAN-004-magic-token-implementation.md) | P0 magic token hardening |
 | [PLAN-005](08-delivery/plans/PLAN-005-partner-entitlement-implementation.md) | P0 partner entitlement |
 | [PLAN-006](08-delivery/plans/PLAN-006-kyc-retention-implementation.md) | P0 KYC retention |
+| [PLAN-007](08-delivery/plans/PLAN-007-refund-approval-implementation.md) | P1 refund approval |
+| [PLAN-008](08-delivery/plans/PLAN-008-mariicas-sla-implementation.md) | P1 MariiCAS approval SLA |
+| [PLAN-009](08-delivery/plans/PLAN-009-subscription-dunning-implementation.md) | P1 subscription dunning |
+| [PLAN-010](08-delivery/plans/PLAN-010-pos-stock-and-payments-implementation.md) | P1 POS stock and payment modes |
+| [PLAN-011](08-delivery/plans/PLAN-011-qbill-source-of-truth-implementation.md) | P1 QBill source of truth |
 | [OPS-001](08-delivery/KNOWN-ISSUES.md) | Known issues and technical debt |
 
 ## Business flows
