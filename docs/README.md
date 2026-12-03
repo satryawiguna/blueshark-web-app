@@ -74,6 +74,9 @@ The business-flow series explains how the company operates, independent of code 
 | [BIZ-006](10-business/BIZ-006-admin-operations-and-reporting-flow.md) | Admin operations and reports |
 | [BIZ-007](10-business/BIZ-007-notifications-and-customer-communication-flow.md) | WhatsApp/SMS/FCM notifications |
 | [BIZ-008](10-business/BIZ-008-identity-and-access-flow.md) | Identity and access boundaries |
+| [BIZ-009](10-business/BIZ-009-end-to-end-business-process-map.md) | End-to-end process map and handoffs |
+| [BIZ-010](10-business/BIZ-010-raci-and-decision-rights.md) | RACI and decision rights |
+| [BIZ-011](10-business/BIZ-011-business-rules-and-kpi-catalog.md) | Business rules and KPI catalog |
 
 ## Lifecycle
 

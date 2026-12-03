@@ -15,6 +15,9 @@ This folder documents how BlueShark BERP works as a business, not how the code i
 | `BIZ-006` | Admin operations and reporting | Admin, finance, ops |
 | `BIZ-007` | Notifications and customer communication | Customer, admin, YCloud/SMS/FCM |
 | `BIZ-008` | Identity and access | Customer, staff, admin, partner |
+| `BIZ-009` | End-to-end business process map | All |
+| `BIZ-010` | RACI and decision rights | All |
+| `BIZ-011` | Business rules and KPI catalog | All |
 
 ## How to use these documents
 

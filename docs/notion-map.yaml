@@ -216,3 +216,18 @@ docs:
     repo: docs/10-business/BIZ-008-identity-and-access-flow.md
     notion_page_id: 42b0105c-d06a-81a5-8c6a-eceb9fa566b7
     notion_url: https://app.notion.com/p/42b0105cd06a81a58c6aeceb9fa566b7
+  biz-009:
+    id: BIZ-009
+    repo: docs/10-business/BIZ-009-end-to-end-business-process-map.md
+    notion_page_id: 42b0105c-d06a-8106-8ac9-c660eeece2fd
+    notion_url: https://app.notion.com/p/42b0105cd06a81068ac9c660eeece2fd
+  biz-010:
+    id: BIZ-010
+    repo: docs/10-business/BIZ-010-raci-and-decision-rights.md
+    notion_page_id: 42b0105c-d06a-8184-9083-de1a9b71dfac
+    notion_url: https://app.notion.com/p/42b0105cd06a81849083de1a9b71dfac
+  biz-011:
+    id: BIZ-011
+    repo: docs/10-business/BIZ-011-business-rules-and-kpi-catalog.md
+    notion_page_id: 42b0105c-d06a-81c3-9bd8-c1dbb379339a
+    notion_url: https://app.notion.com/p/42b0105cd06a81c39bd8c1dbb379339a
