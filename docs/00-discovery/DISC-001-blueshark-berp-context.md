@@ -112,10 +112,10 @@ These metrics are proposals, not approved KPIs. The current system does not emit
 | Risk / assumption | Evidence | Impact |
 |---|---|---|
 | Hardcoded secrets in config | `config/ids.php`, `config/qbill.php` before remediation; public repository | Critical; rotate and purge history |
-| Public POS route | `/admin/pos/create` uses only `web` middleware | **Mitigated 2026-12-03:** auth + `create_order` |
-| Public receipt | `/order-receipt/{id}` uses only `web` middleware | **Mitigated 2026-12-03:** signed 7-day URL |
-| Public PII uploads | NRIC/selfie/MariiCAS stored on `public` disk | **Mitigated 2026-12-03:** new uploads private; legacy migration command |
-| OTP logging and no lockout | `SubsDetailPage::sendOtp` logs OTP; no attempt counter | **Mitigated 2026-12-03:** logs removed, 5-min expiry, 5-attempt lock |
+| Public POS route | `/admin/pos/create` uses only `web` middleware | Unauthorized order creation / data exposure |
+| Public receipt | `/order-receipt/{id}` uses only `web` middleware | PII exposure by ID enumeration |
+| Public PII uploads | NRIC/selfie/MariiCAS stored on `public` disk | Privacy breach |
+| OTP logging and no lockout | `SubsDetailPage::sendOtp` logs OTP; no attempt counter | Account/subscription takeover |
 | Missing classes on active paths | `QBillService`, `PaymentRequestNotifyLog`, `Receipt`, `SendDebitNotify` | Runtime errors in admin/callback flows |
 | Almost no foreign keys | 11 FKs for 54 tables | Orphaned data, inconsistent reports |
 | No domain tests | Only two example tests | Regressions ship silently |

@@ -3,9 +3,15 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\PromoSoloResource\Pages;
+use App\Filament\Resources\PromoSoloResource\RelationManagers;
 use App\Jobs\PromoSoloBroadcastMessageJob;
+use App\Jobs\PushOrderNotificationJob;
 use App\Models\Order;
+use App\Models\OrderBikeDetails;
 use App\Models\PromoSolo;
+use Filament\Actions\DeleteAction;
+use Filament\Forms;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
@@ -18,7 +24,9 @@ use Filament\Tables\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\HtmlString;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
@@ -50,66 +58,66 @@ class PromoSoloOldResource extends Resource
                 TextColumn::make('customer.extension.nric')->label('NRIC')->searchable()->sortable(),
 
                 TextColumn::make('customer.extension.mariicas_qr_code')->label('Mariicas')->searchable()->sortable()
-                    ->formatStateUsing(fn (string $state): HtmlString => new HtmlString("<span class='copyable-code'>{$state}</span>"))
-                    ->copyableState(fn (string $state): string => explode('-', $state)[1])
+                    ->formatStateUsing(fn(string $state): HtmlString => new HtmlString("<span class='copyable-code'>{$state}</span>"))
+                    ->copyableState(fn(string $state): string => explode("-", $state)[1])
                     ->copyable()
                     ->copyMessage('Mariicas QR Code copied')
                     ->copyMessageDuration(1500),
                 TextColumn::make('channel_source')->label('Channel Source')->searchable()->sortable(),
                 TextColumn::make('has_marii_cas_rebate')->label('Has Marii Cas Rebate')->sortable()
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        '1' => 'success',
-                        '-1' => 'danger',
+                    ->color(fn(string $state): string => match ($state) {
+                        "1" => 'success',
+                        "-1" => 'danger',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
-                        '1' => 'Yes',
-                        '-1' => 'No',
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
+                        "1" => 'Yes',
+                        "-1" => 'No',
                         default => '',
                     }),
                 TextColumn::make('marii_cas_approved')->label('Marii Cas Approved')->sortable()
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        '1' => 'success',
-                        '-1' => 'danger',
+                    ->color(fn(string $state): string => match ($state) {
+                        "1" => 'success',
+                        "-1" => 'danger',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
-                        '1' => 'Approved',
-                        '-1' => 'Rejected',
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
+                        "1" => 'Approved',
+                        "-1" => 'Rejected',
                         default => '',
                     }),
                 TextColumn::make('customer_agreement')->label('Customer Agreement')->sortable()
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        '1' => 'success',
-                        '-1' => 'danger',
+                    ->color(fn(string $state): string => match ($state) {
+                        "1" => 'success',
+                        "-1" => 'danger',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
-                        '1' => 'Agreed',
-                        '-1' => 'Disagreed',
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
+                        "1" => 'Agreed',
+                        "-1" => 'Disagreed',
                         default => '',
                     }),
                 TextColumn::make('send_counter_offer')->label('Counter Offer Sent')->sortable()
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        '1' => 'success',
-                        '-1' => 'danger',
+                    ->color(fn(string $state): string => match ($state) {
+                        "1" => 'success',
+                        "-1" => 'danger',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
-                        '1' => 'Sent',
-                        '-1' => 'Not Sent',
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
+                        "1" => 'Sent',
+                        "-1" => 'Not Sent',
                         default => '',
                     }),
                 TextColumn::make('status')->label('Status')->sortable()
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        '1' => 'success',
-                        '-1' => 'danger',
-                        '0' => 'gray',
+                    ->color(fn(string $state): string => match ($state) {
+                        "1" => 'success',
+                        "-1" => 'danger',
+                        "0" => 'gray',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
-                        '1' => 'Finished',
-                        '-1' => 'Cancelled',
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
+                        "1" => 'Finished',
+                        "-1" => 'Cancelled',
                         default => 'Not Finished',
                     }),
                 TextColumn::make('created_at')->label('Date Time')->dateTime('d M Y | H:i')->sortable(),
@@ -123,8 +131,8 @@ class PromoSoloOldResource extends Resource
                     ]),
                 SelectFilter::make('channel_source')->label('Channel Source')
                     ->options([
-                        'MyMesra website' => 'MyMesra website',
-                        'Setel app' => 'Setel app',
+                        "MyMesra website" => "MyMesra website",
+                        "Setel app" => "Setel app",
                     ]),
                 DateRangeFilter::make('created_at')->label('Date'),
             ])
@@ -134,7 +142,7 @@ class PromoSoloOldResource extends Resource
                     ->label('Whatsapp')
                     ->color('success')
                     ->url(function (PromoSolo $record) {
-                        return 'https://wa.me/'.substr($record->customer?->phone_no, 1);
+                        return 'https://wa.me/' . substr($record->customer?->phone_no, 1);
                     })
                     ->openUrlInNewTab(),
                 ActionsDeleteAction::make()->color('danger')->icon(null),
@@ -162,18 +170,11 @@ class PromoSoloOldResource extends Resource
                         ->label('View Marii Cas QR File')
                         ->color('info')
                         ->url(function (PromoSolo $record) {
-                            $extension = $record->customer?->extension;
-
-                            return $extension?->marii_cas_qr_file
-                                ? route('kyc.document', [
-                                    'userExtension' => $extension->id,
-                                    'document' => 'marii_cas_qr_file',
-                                ])
-                                : null;
+                            return asset('storage/' . $record->customer?->extension?->marii_cas_qr_file);
                         })
                         ->openUrlInNewTab()
                         ->hidden(function (PromoSolo $record) {
-                            return ! $record->customer?->extension?->marii_cas_qr_file || $record->has_marii_cas_rebate == -1;
+                            return !$record->customer?->extension?->marii_cas_qr_file || $record->has_marii_cas_rebate == -1;
                         }),
                     Action::make('Approve')
                         ->label('Approve Marii Cas')
@@ -195,7 +196,7 @@ class PromoSoloOldResource extends Resource
                             PromoSoloBroadcastMessageJob::dispatch($order, PromoSolo::NOTI_MARIICAS_APPROVED);
                         })
                         ->hidden(function (PromoSolo $record) {
-                            return in_array($record->marii_cas_approved, [1]) || $record->has_marii_cas_rebate != 1 || ! $record->customer?->extension?->marii_cas_qr_file;
+                            return in_array($record->marii_cas_approved, [1]) || $record->has_marii_cas_rebate != 1 || !$record->customer?->extension?->marii_cas_qr_file;
                         }),
                     Action::make('Reject')
                         ->label('Reject Marii Cas')
@@ -217,7 +218,7 @@ class PromoSoloOldResource extends Resource
                             PromoSoloBroadcastMessageJob::dispatch($order, PromoSolo::NOTI_MARIICAS_REJECTED);
                         })
                         ->hidden(function (PromoSolo $record) {
-                            return in_array($record->marii_cas_approved, [-1]) || $record->has_marii_cas_rebate != 1 || ! $record->customer?->extension?->marii_cas_qr_file;
+                            return in_array($record->marii_cas_approved, [-1]) || $record->has_marii_cas_rebate != 1 || !$record->customer?->extension?->marii_cas_qr_file;
                         }),
                     Action::make('Send Counter Offer')
                         ->label('Send Counter Offer')
@@ -232,9 +233,9 @@ class PromoSoloOldResource extends Resource
                                 ->send();
                         })
                         ->hidden(function (PromoSolo $record) {
-                            return $record->has_marii_cas_rebate != 0 && ($record->has_marii_cas_rebate == 1 && $record->marii_cas_approved == 1) && $record->send_counter_offer == 1;
+                            return ($record->has_marii_cas_rebate != 0 && ($record->has_marii_cas_rebate == 1 && $record->marii_cas_approved == 1) && $record->send_counter_offer == 1);
                         }),
-                ]),
+                ])
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

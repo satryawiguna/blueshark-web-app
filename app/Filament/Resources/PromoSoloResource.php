@@ -3,22 +3,35 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\PromoSoloResource\Pages;
+use App\Filament\Resources\PromoSoloResource\RelationManagers;
 use App\Jobs\PromoSoloBroadcastMessageJob;
+use App\Jobs\PushOrderNotificationJob;
 use App\Models\Order;
+use App\Models\OrderBikeDetails;
 use App\Models\PromoSolo;
+use Filament\Actions\DeleteAction;
+use Filament\Forms;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\ActionGroup;
+use Filament\Tables\Actions\BulkAction;
 use Filament\Tables\Actions\DeleteAction as ActionsDeleteAction;
+use Filament\Tables\Actions\ViewAction;
+use Filament\Tables\Columns\SelectColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Enums\ActionsPosition;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\HtmlString;
+use Jantinnerezo\LivewireAlert\Enums\Position;
+use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
 class PromoSoloResource extends Resource
@@ -46,14 +59,14 @@ class PromoSoloResource extends Resource
             ->defaultPaginationPageOption(25)
             ->paginated([10, 25, 50, 100])
             ->deferLoading()
-            ->heading('Total Record: '.number_format(PromoSolo::count(), 0))
+            ->heading('Total Record: ' . number_format(PromoSolo::count(), 0))
             ->columns([
                 TextColumn::make('customer.name')->label('Name')->searchable()->sortable(),
                 TextColumn::make('customer.phone_no')->label('Phone')->searchable()->sortable(),
                 TextColumn::make('customer.extension.nric')->label('NRIC')->searchable()->sortable(),
                 TextColumn::make('customer.extension.mariicas_qr_code')->label('MARiiCas Unique-Code')->searchable()->sortable()
-                    ->formatStateUsing(fn (string $state): HtmlString => new HtmlString("<span class='copyable-code'>{$state}</span>"))
-                    ->copyableState(fn (string $state): string => explode('-', $state)[1])
+                    ->formatStateUsing(fn(string $state): HtmlString => new HtmlString("<span class='copyable-code'>{$state}</span>"))
+                    ->copyableState(fn(string $state): string => explode("-", $state)[1])
                     ->copyable()
                     ->copyMessage('Mariicas QR Code copied')
                     ->copyMessageDuration(1500),
@@ -90,35 +103,35 @@ class PromoSoloResource extends Resource
                     ->html()
                     ->formatStateUsing(function (string $state): HtmlString {
                         return new HtmlString("
-                        <a style='color:oklch(62.7% 0.194 149.214);' class='cursor-pointer hover:underline hover:text-green-600' href='https://wa.me/".substr($state, 1)."' target='_blank'>Send Whatsapp  </a>
+                        <a style='color:oklch(62.7% 0.194 149.214);' class='cursor-pointer hover:underline hover:text-green-600' href='https://wa.me/" . substr($state, 1) . "' target='_blank'>Send Whatsapp  </a>
                     ");
                     }),
                 TextColumn::make('send_counter_offer')->label('Counteroffer')->sortable()
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        '1' => 'success',
-                        '-1' => 'danger',
+                    ->color(fn(string $state): string => match ($state) {
+                        "1" => 'success',
+                        "-1" => 'danger',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
-                        '1' => 'Sent',
-                        '-1' => 'Not Sent',
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
+                        "1" => 'Sent',
+                        "-1" => 'Not Sent',
                         default => '',
                     }),
                 TextColumn::make('payment_amount')->label('Amt Paid')
                     ->formatStateUsing(function ($state) {
-                        return 'RM '.number_format($state, 2);
+                        return 'RM ' . number_format($state, 2);
                     })
                     ->alignRight(),
                 TextColumn::make('status')->label('Status')->sortable()
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        '1' => 'success',
-                        '-1' => 'danger',
-                        '0' => 'gray',
+                    ->color(fn(string $state): string => match ($state) {
+                        "1" => 'success',
+                        "-1" => 'danger',
+                        "0" => 'gray',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
-                        '1' => 'Finished',
-                        '-1' => 'Cancelled',
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
+                        "1" => 'Finished',
+                        "-1" => 'Cancelled',
                         default => 'Not Finished',
                     }),
                 TextColumn::make('created_at')->label('Date Time')->dateTime('d M Y | H:i')->sortable(),
@@ -137,19 +150,19 @@ class PromoSoloResource extends Resource
                     ->query(function (Builder $query, array $data): Builder {
                         // dd(array_values($data['values']));
                         if (in_array('0', array_values($data['values']))) {
-                            $query->when($data['values'], fn (Builder $query, $date): Builder => $query->orWhere('has_upload_marii_cas', '0'));
+                            $query->when($data['values'], fn(Builder $query, $date): Builder => $query->orWhere('has_upload_marii_cas', "0"));
                         }
 
                         if (in_array('2', array_values($data['values']))) {
-                            $query->when($data['values'], fn (Builder $query, $date): Builder => $query->orWhere('has_upload_marii_cas', '1')->where('marii_cas_approved', '0'));
+                            $query->when($data['values'], fn(Builder $query, $date): Builder => $query->orWhere('has_upload_marii_cas', "1")->where('marii_cas_approved', "0"));
                         }
 
                         if (in_array('1', array_values($data['values']))) {
-                            $query->when($data['values'], fn (Builder $query, $date): Builder => $query->orWhere('marii_cas_approved', '1'));
+                            $query->when($data['values'], fn(Builder $query, $date): Builder => $query->orWhere('marii_cas_approved', "1"));
                         }
 
                         if (in_array('-1', array_values($data['values']))) {
-                            $query->when($data['values'], fn (Builder $query, $date): Builder => $query->orWhere('marii_cas_approved', '-1'));
+                            $query->when($data['values'], fn(Builder $query, $date): Builder => $query->orWhere('marii_cas_approved', "-1"));
                         }
                         // ->when(
                         //     $data['created_until'],
@@ -171,8 +184,8 @@ class PromoSoloResource extends Resource
                     ]),
                 SelectFilter::make('channel_source')->label('Channel Source')
                     ->options([
-                        'MyMesra website' => 'MyMesra website',
-                        'Setel app' => 'Setel app',
+                        "MyMesra website" => "MyMesra website",
+                        "Setel app" => "Setel app",
                     ]),
                 DateRangeFilter::make('created_at')->label('Date'),
             ])
@@ -201,18 +214,11 @@ class PromoSoloResource extends Resource
                         ->label('View Marii Cas QR File')
                         ->color('info')
                         ->url(function (PromoSolo $record) {
-                            $extension = $record->customer?->extension;
-
-                            return $extension?->marii_cas_qr_file
-                                ? route('kyc.document', [
-                                    'userExtension' => $extension->id,
-                                    'document' => 'marii_cas_qr_file',
-                                ])
-                                : null;
+                            return asset('storage/' . $record->customer?->extension?->marii_cas_qr_file);
                         })
                         ->openUrlInNewTab()
                         ->hidden(function (PromoSolo $record) {
-                            return ! $record->customer?->extension?->marii_cas_qr_file || $record->has_marii_cas_rebate == -1;
+                            return !$record->customer?->extension?->marii_cas_qr_file || $record->has_marii_cas_rebate == -1;
                         }),
                     Action::make('Approve')
                         ->label('Approve Marii Cas')
@@ -236,7 +242,7 @@ class PromoSoloResource extends Resource
                                 ->send();
                         })
                         ->hidden(function (PromoSolo $record) {
-                            return in_array($record->marii_cas_approved, [1]) || $record->has_upload_marii_cas == 0;
+                            return in_array($record->marii_cas_approved, [1])  || $record->has_upload_marii_cas == 0;
                         }),
                     Action::make('Reject')
                         ->label('Reject Marii Cas')
@@ -260,7 +266,7 @@ class PromoSoloResource extends Resource
                                 ->send();
                         })
                         ->hidden(function (PromoSolo $record) {
-                            return in_array($record->marii_cas_approved, [-1]) || $record->has_upload_marii_cas == 0;
+                            return in_array($record->marii_cas_approved, [-1])  || $record->has_upload_marii_cas == 0;
                         }),
                     // Action::make('Pending')
                     //     ->label('Pending Marii Cas')
@@ -290,7 +296,7 @@ class PromoSoloResource extends Resource
                                 ->send();
                         })
                         ->hidden(function (PromoSolo $record) {
-                            return $record->has_marii_cas_rebate != -1 && ($record->marii_cas_approved != -1 || $record->send_counter_offer == 1);
+                            return ($record->has_marii_cas_rebate != -1 && ($record->marii_cas_approved != -1 || $record->send_counter_offer == 1));
                         }),
                     ActionsDeleteAction::make()->color('danger')->icon(null),
                 ])

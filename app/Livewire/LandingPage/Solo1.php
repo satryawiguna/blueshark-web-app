@@ -5,10 +5,12 @@ namespace App\Livewire\LandingPage;
 use App\Helpers\Bpg;
 use App\Jobs\PromoSoloBroadcastMessageJob;
 use App\Models\AccessToken as ModelsAccessToken;
+use App\Models\BroadcastSetting;
 use App\Models\MasterOption;
 use App\Models\Order;
 use App\Models\OrderBikeDetails;
 use App\Models\OrderExtension;
+use App\Models\Payment;
 use App\Models\PaymentMode;
 use App\Models\PaymentRequest;
 use App\Models\Product;
@@ -16,24 +18,29 @@ use App\Models\PromoSolo;
 use App\Models\User;
 use App\Models\UserExtension;
 use App\Rules\Nric;
+use App\Services\BroadcastService;
 use App\Spiders\MariiCasSpider;
 use Carbon\Carbon;
 use chillerlan\QRCode\QRCode as QRCodeQRCode;
+use GuzzleHttp\Client;
+use GuzzleHttp\Exception\ClientException;
 use IDS\Login\AccessToken;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\Url as AttributesUrl;
-use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
+
+use Livewire\Attributes\Url as AttributesUrl;
+use Livewire\Attributes\Validate;
+use Livewire\Livewire;
+use Org_Heigl\Ghostscript\Ghostscript;
 use RoachPHP\Roach;
 use RoachPHP\Spider\Configuration\Overrides;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 // use Jantinnerezo\LivewireAlert\LivewireAlert;
 
@@ -48,55 +55,22 @@ class Solo1 extends Component
     public $upload_marii_cas_method = 'scan';
 
     public $title;
-
     public $bearer_token;
-
     public $promo_solo;
-
     public $product;
 
-    public $nric;
+    public $nric, $channel_source = '', $agree_terms, $agree_counter_offer;
 
-    public $channel_source = '';
+    public $has_marii_cas, $marii_cas_qr, $marii_cas_qr_url, $has_upload_marii_cas_qr = false;
 
-    public $agree_terms;
-
-    public $agree_counter_offer;
-
-    public $has_marii_cas;
-
-    public $marii_cas_qr;
-
-    public $marii_cas_qr_url;
-
-    public $has_upload_marii_cas_qr = false;
-
-    public $payment_modes = [];
-
-    public $payment_request;
-
-    public $payment_request_url;
-
-    public $payment_qr_code;
-
-    public $payable_amount;
+    public $payment_modes = [], $payment_request, $payment_request_url, $payment_qr_code, $payable_amount;
 
     public $vehicle_colours = [];
 
-    public $vehicle_colour = '';
-
-    public $delivery_address;
-
-    public $delivery_state;
-
-    public $delivery_postcode;
+    public $vehicle_colour = '', $delivery_address, $delivery_state, $delivery_postcode;
 
     #[Validate('max:5120', message: 'File size should be less than 5MB')]
-    public $front_nric;
-
-    public $back_nric;
-
-    public $selfie_capture;
+    public $front_nric, $back_nric, $selfie_capture;
 
     public $channel_sources = [
         // "Petronas Station",
@@ -104,8 +78,8 @@ class Solo1 extends Component
         // "Setel Apps",
         // "Maxis Centre",
         // "Maxis / Hotlink Apps",
-        'MyMesra website',
-        'Setel app',
+        "MyMesra website",
+        "Setel app",
     ];
 
     public $product_images = [
@@ -170,19 +144,18 @@ class Solo1 extends Component
 
     public function updating($property, $value)
     {
-        $loading_props = ['marii_cas_qr', 'front_nric', 'back_nric', 'selfie_capture', 'front_nric', 'back_nric', 'selfie_capture'];
+        $loading_props = ["marii_cas_qr", "front_nric", "back_nric", "selfie_capture", "front_nric", "back_nric", "selfie_capture"];
 
         if (in_array($property, $loading_props)) {
             $this->dispatch('show-loading');
         }
     }
-
     public function updated($property, $value)
     {
-        $loading_props = ['marii_cas_qr', 'front_nric', 'back_nric', 'selfie_capture', 'front_nric', 'back_nric', 'selfie_capture'];
+        $loading_props = ["marii_cas_qr", "front_nric", "back_nric", "selfie_capture", "front_nric", "back_nric", "selfie_capture"];
 
         if (in_array($property, $loading_props)) {
-            Log::info('props'.$property);
+            Log::info('props' . $property);
             $this->dispatch('hide-loading');
         }
     }
@@ -195,7 +168,7 @@ class Solo1 extends Component
     public function saveAndLoginUser($data, $redirect = null)
     {
         $name = $data['name'];
-        $phone_no = $data['country_code'].$data['phone_no'];
+        $phone_no = $data['country_code'] . $data['phone_no'];
         $nric = $data['nric'];
         $email = $data['email'];
         $password = $data['password'];
@@ -207,7 +180,7 @@ class Solo1 extends Component
             'nric' => ['required', 'unique:user_extensions,nric', new Nric],
             'email' => ['nullable', 'email', 'unique:users,email'],
             'password' => 'required',
-            'channel_source' => 'required',
+            'channel_source' => 'required'
         ]);
 
         if ($validator->fails()) {
@@ -222,7 +195,7 @@ class Solo1 extends Component
 
         $user = User::where('phone_no', $phone_no)->first();
 
-        if (! $user) {
+        if (!$user) {
             $user = User::create([
                 'name' => $name,
                 'phone_no' => $phone_no,
@@ -233,11 +206,11 @@ class Solo1 extends Component
             syncIdsId($this->bearer_token, $phone_no);
 
             $user->extension()->create([
-                'nric' => $nric,
+                'nric' => $nric
             ]);
 
             $promo = PromoSolo::updateOrCreate([
-                'customer_id' => $user->id,
+                'customer_id' => $user->id
             ], [
                 'channel_source' => $this->channel_source,
                 'customer_name' => $user->name,
@@ -328,21 +301,19 @@ class Solo1 extends Component
                 ->show();
 
             $this->dispatch('hide-loading');
-
             return;
         }
 
-        $marii_cas_qr = $this->marii_cas_qr->store('kyc/marii-cas-qr', 'local');
+        $marii_cas_qr = $this->marii_cas_qr->store('marii-cas-qr', 'public');
 
-        // Convert the PDF to a temporary image on the private disk.
-        $tempImage = storage_path('app/private/kyc/marii-cas-qr/'.uniqid('qr-', true).'.png');
-        $pdf = new \Spatie\PdfToImage\Pdf(Storage::disk('local')->path($marii_cas_qr));
-        $image = $pdf->selectPage(1)->save($tempImage)[0];
+        //Convert PDF to Image
+        // Ghostscript::setGsPath('/opt/homebrew/bin/gs');
+        $pdf = new \Spatie\PdfToImage\Pdf(storage_path('app/public/' . $marii_cas_qr));
+        $image = $pdf->selectPage(1)->save(public_path('storage/marii-cas-qr/' . $this->marii_cas_qr->hashName()))[0];
 
-        // Read QR from the image, then remove the temporary image.
+        //Read QR from image
         try {
-            $url = (string) (new QRCodeQRCode)->readFromFile($image);
-            @unlink($tempImage);
+            $url = (string)(new QRCodeQRCode())->readFromFile($image);
 
             if (str_contains($url, 'https://insentif.marii.my')) {
                 $this->dispatch('show-loading');
@@ -357,7 +328,7 @@ class Solo1 extends Component
                 $mariicas_status = $items['customer'][2];
                 $mariicas_code = $items['code'];
 
-                if (! $mariicas_name && ! $mariicas_expiry_date && $mariicas_status && $mariicas_code) {
+                if (!$mariicas_name && !$mariicas_expiry_date && $mariicas_status && $mariicas_code) {
 
                     LivewireAlert::title('Error!')
                         ->text('Failed checking MariiCas QR Code')
@@ -365,7 +336,6 @@ class Solo1 extends Component
                         ->show();
 
                     $this->dispatch('hide-loading');
-
                     return;
                 }
 
@@ -381,14 +351,13 @@ class Solo1 extends Component
                 }
 
                 $user_extension = UserExtension::updateOrCreate([
-                    'user_id' => Auth::user()->id,
+                    'user_id' => Auth::user()->id
                 ], [
                     'mariicas_qr_url' => $mariicas_url,
                     'mariicas_qr_name' => $mariicas_name,
                     'mariicas_qr_expiry_date' => Carbon::parse($mariicas_expiry_date)->format('Y-m-d'),
                     'mariicas_qr_status' => $mariicas_status,
-                    'mariicas_qr_code' => $mariicas_code,
-                    'marii_cas_qr_file' => $marii_cas_qr,
+                    'mariicas_qr_code' => $mariicas_code
                 ]);
 
                 if ($user_extension) {
@@ -405,13 +374,13 @@ class Solo1 extends Component
 
                     PromoSolo::where('id', $this->promo_solo->id)->update([
                         'order_id' => $order->id,
-                        'has_marii_cas_rebate' => 1,
+                        "has_marii_cas_rebate" => 1,
                         'has_upload_marii_cas' => 1,
                         'marii_cas_approved' => 0,
-                        'total_payable' => $order_amount,
+                        'total_payable' => $order_amount
                     ]);
 
-                    $access_token_model = new ModelsAccessToken;
+                    $access_token_model = new ModelsAccessToken();
                     $user_access_token = $access_token_model->createUserLoginAccessToken($this->promo_solo->customer_id);
 
                     PromoSoloBroadcastMessageJob::dispatch($order, PromoSolo::NOTI_UPLOAD_MARIICAS);
@@ -428,14 +397,13 @@ class Solo1 extends Component
             }
         } catch (\Exception $e) {
             LivewireAlert::title('Error')
-                ->text('QR Code missing or unreadable in the uploaded file')
+                ->text("QR Code missing or unreadable in the uploaded file")
                 ->position('center')
                 ->error()
                 ->show();
 
             $this->dispatch('hide-loading');
             Log::error($e->getMessage());
-
             return;
         }
 
@@ -446,17 +414,17 @@ class Solo1 extends Component
     {
         $this->validate([
             'nric' => ['required', Rule::unique('user_extensions', 'nric')->ignore(Auth::user()->id, 'user_id'), new Nric],
-            'channel_source' => 'required',
+            'channel_source' => 'required'
         ]);
 
         $user_extension = UserExtension::updateOrCreate([
-            'user_id' => Auth::user()->id,
+            'user_id' => Auth::user()->id
         ], [
             'nric' => $this->nric,
         ]);
 
         $promo = PromoSolo::updateOrCreate([
-            'customer_id' => Auth::user()->id,
+            'customer_id' => Auth::user()->id
         ], [
             'channel_source' => $this->channel_source,
             'customer_name' => Auth::user()->name,
@@ -476,25 +444,25 @@ class Solo1 extends Component
     public function agreeTerms()
     {
         $this->validate([
-            'agree_terms' => 'required',
+            'agree_terms' => 'required'
         ]);
 
         // $order = $this->createOrder(env('PROMO_PAYABLE_AMOUNT', 278));
 
         $order = Order::find($this->promo_solo->order_id);
 
-        if (! $order) {
+        if (!$order) {
             $order = $this->createOrder(env('PROMO_PAYABLE_AMOUNT', 278));
         }
 
         $promo_solo = PromoSolo::updateOrCreate([
-            'customer_id' => Auth::user()->id,
+            'customer_id' => Auth::user()->id
         ], [
             'order_id' => $order->id,
             'customer_agreement' => 1,
             'customer_name' => Auth::user()?->name,
             'customer_phone_no' => Auth::user()?->phone_no,
-            'total_payable' => $this->product?->price ?? env('PROMO_PAYABLE_AMOUNT', 278),
+            'total_payable' => $this->product?->price ?? env('PROMO_PAYABLE_AMOUNT', 278)
         ]);
 
         $this->promo_solo = $promo_solo;
@@ -521,23 +489,23 @@ class Solo1 extends Component
     public function agreeCounterOffer()
     {
         $this->validate([
-            'agree_counter_offer' => 'required',
+            'agree_counter_offer' => 'required'
         ]);
 
         // $order = $this->createOrder(env('PROMO_PAYABLE_COUNTER_OFFER_AMOUNT', 2999));
 
         $order = Order::find($this->promo_solo->order_id);
 
-        if (! $order) {
+        if (!$order) {
             $order = $this->createOrder(env('PROMO_PAYABLE_COUNTER_OFFER_AMOUNT', 2999));
         }
 
         $promo_solo = PromoSolo::updateOrCreate([
-            'customer_id' => Auth::user()->id,
+            'customer_id' => Auth::user()->id
         ], [
             'order_id' => $order->id,
             'accept_counter_offer' => 1,
-            'total_payable' => env('PROMO_PAYABLE_COUNTER_OFFER_AMOUNT', 2999),
+            'total_payable' => env('PROMO_PAYABLE_COUNTER_OFFER_AMOUNT', 2999)
         ]);
 
         $this->promo_solo = $promo_solo;
@@ -562,7 +530,7 @@ class Solo1 extends Component
 
     public function selectPaymentMode($code)
     {
-        Log::info('===Customer selected payment mode: '.$code);
+        Log::info("===Customer selected payment mode: " . $code);
 
         $this->dispatch('show-loading');
 
@@ -577,9 +545,9 @@ class Solo1 extends Component
     {
         $this->validate([
             'vehicle_colour' => 'required',
-            'front_nric' => 'required|image|mimes:jpeg,png,jpg|max:5120',
-            'back_nric' => 'required|image|mimes:jpeg,png,jpg|max:5120',
-            'selfie_capture' => 'required|image|mimes:jpeg,png,jpg|max:5120',
+            'front_nric' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
+            'back_nric' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
+            'selfie_capture' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
             'delivery_address' => 'required',
             'delivery_state' => 'required',
             'delivery_postcode' => 'required',
@@ -589,12 +557,12 @@ class Solo1 extends Component
             'selfie_capture.max:5120' => 'Selfie Capture size should be less than 5MB',
         ]);
 
-        $front_nric = $this->front_nric->store('kyc/front-nric-images', 'local');
-        $back_nric = $this->back_nric->store('kyc/back-nric-images', 'local');
-        $selfie_capture = $this->selfie_capture->store('kyc/selfie-capture-images', 'local');
+        $front_nric = $this->front_nric->store('front-nric-images', 'public');
+        $back_nric = $this->back_nric->store('back-nric-images', 'public');
+        $selfie_capture = $this->selfie_capture->store('selfie-capture-images', 'public');
 
         $user_extension = UserExtension::updateOrCreate([
-            'user_id' => Auth::user()->id,
+            'user_id' => Auth::user()->id
         ], [
             'front_nric_image' => $front_nric,
             'back_nric_image' => $back_nric,
@@ -607,27 +575,27 @@ class Solo1 extends Component
             'delivery_address' => $this->delivery_address,
             'delivery_state' => $this->delivery_state,
             'delivery_postcode' => $this->delivery_postcode,
-            'status' => 1,
+            'status' => 1
         ]);
 
         $order = Order::find($this->promo_solo->order_id);
         $order->update([
-            'status' => 1,
+            'status' => 1
         ]);
 
         $order_extension = OrderExtension::updateOrCreate([
-            'order_id' => $this->promo_solo->order_id,
+            'order_id' => $this->promo_solo->order_id
         ], [
             'delivery_address' => $this->delivery_address,
             'delivery_state' => $this->delivery_state,
-            'delivery_postcode' => $this->delivery_postcode,
+            'delivery_postcode' => $this->delivery_postcode
         ]);
 
         $order_bike_details = OrderBikeDetails::where('order_id', $this->promo_solo->order_id)->first();
 
         if ($order_bike_details) {
             $order_bike_details->update([
-                'colour' => $this->vehicle_colour,
+                'colour' => $this->vehicle_colour
             ]);
         }
 
@@ -642,14 +610,14 @@ class Solo1 extends Component
     public function createPaymentRequest($amount, $payment_mode = null)
     {
         $payment_request_url = null;
-        $payment_reference = env('BPG_PREFIX', 0001).'-'.now()->format('YmdHisuv').make_number(5);
+        $payment_reference = env('BPG_PREFIX', 0001) . '-' . now()->format('YmdHisuv') . make_number(5);
 
         $payment_request = PaymentRequest::create([
             'customer_id' => Auth::user()->id,
             'order_id' => $this->promo_solo->order_id,
             'type' => 'PAYMENT',
             'payment_reference' => $payment_reference,
-            'amount' => $amount,
+            'amount' => $amount
         ]);
 
         try {
@@ -691,12 +659,12 @@ class Solo1 extends Component
             'total_tax' => $total_tax,
             'total_wo_tax' => $total_wo_tax,
             'total_w_tax' => $amount,
-            'status' => 0,
+            'status' => 0
         ]);
 
         if ($order) {
             $order_extension = OrderExtension::updateOrCreate([
-                'order_id' => $order->id,
+                'order_id' => $order->id
             ], [
                 'mariicas_qr_url' => $this->promo_solo->customer->extension?->mariicas_qr_url,
                 'mariicas_qr_code' => $this->promo_solo->customer->extension?->mariicas_qr_code,
@@ -740,6 +708,7 @@ class Solo1 extends Component
         if (str_contains($url, 'https://insentif.marii.my')) {
             $this->dispatch('show-loading');
 
+
             Roach::startSpider(MariiCasSpider::class, new Overrides(startUrls: [$url]));
 
             $items = Roach::collectSpider(MariiCasSpider::class, new Overrides(startUrls: [$url]))[0]->all();
@@ -750,7 +719,7 @@ class Solo1 extends Component
             $mariicas_status = $items['customer'][2];
             $mariicas_code = $items['code'];
 
-            if (! $mariicas_name && ! $mariicas_expiry_date && $mariicas_status && $mariicas_code) {
+            if (!$mariicas_name && !$mariicas_expiry_date && $mariicas_status && $mariicas_code) {
 
                 LivewireAlert::title('Error!')
                     ->text('Failed checking MariiCas QR Code')
@@ -770,13 +739,13 @@ class Solo1 extends Component
             }
 
             $user_extension = UserExtension::updateOrCreate([
-                'user_id' => Auth::user()->id,
+                'user_id' => Auth::user()->id
             ], [
                 'mariicas_qr_url' => $mariicas_url,
                 'mariicas_qr_name' => $mariicas_name,
                 'mariicas_qr_expiry_date' => Carbon::parse($mariicas_expiry_date)->format('Y-m-d'),
                 'mariicas_qr_status' => $mariicas_status,
-                'mariicas_qr_code' => $mariicas_code,
+                'mariicas_qr_code' => $mariicas_code
             ]);
 
             if ($user_extension) {
@@ -793,19 +762,20 @@ class Solo1 extends Component
 
                 PromoSolo::where('id', $this->promo_solo->id)->update([
                     'order_id' => $order->id,
-                    'has_marii_cas_rebate' => 1,
+                    "has_marii_cas_rebate" => 1,
                     'has_upload_marii_cas' => 1,
                     'marii_cas_approved' => 0,
-                    'total_payable' => $order_amount,
+                    'total_payable' => $order_amount
                 ]);
 
-                $access_token_model = new ModelsAccessToken;
+                $access_token_model = new ModelsAccessToken();
                 $user_access_token = $access_token_model->createUserLoginAccessToken($this->promo_solo->customer_id);
 
                 PromoSoloBroadcastMessageJob::dispatch($order, PromoSolo::NOTI_UPLOAD_MARIICAS);
 
                 return true;
             }
+
 
             // return redirect()->route('lp.solo1')
             //     ->with('message', 'Scanned successfully.');
@@ -825,7 +795,7 @@ class Solo1 extends Component
     {
         $check_token = ModelsAccessToken::where('token', $this->token)->where('data->type', 'user_login')->first();
 
-        if (! $check_token) {
+        if (!$check_token) {
             Auth::logout();
 
             return redirect()->route('showLoginForm')

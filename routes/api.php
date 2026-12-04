@@ -8,19 +8,19 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
-})->middleware(['auth:sanctum', 'throttle:60,1']);
+})->middleware('auth:sanctum');
 
-Route::middleware(['api', 'throttle:120,1'])->group(function () {
+Route::middleware('api')->group(function () {
     Route::group(['prefix' => 'payment_callback'], function () {
         Route::post('promo/{request_id}', [PaymentCallback::class, 'promo_callback'])->name('payment_callback.promo_callback');
     });
 });
 
+
 Route::middleware([
     'api',
     // 'universal',
     'client',
-    'throttle:60,1',
 ])->group(
     function () {
         Route::post('dashboard', [DashboardController::class, 'dashboard']);

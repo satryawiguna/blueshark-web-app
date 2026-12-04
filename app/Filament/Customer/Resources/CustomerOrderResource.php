@@ -3,8 +3,12 @@
 namespace App\Filament\Customer\Resources;
 
 use App\Filament\Customer\Resources\CustomerOrderResource\Pages;
+use App\Filament\Customer\Resources\CustomerOrderResource\RelationManagers;
+use App\Models\CustomerOrder;
 use App\Models\Order;
 use Carbon\Carbon;
+use Filament\Actions\ViewAction;
+use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
@@ -13,8 +17,9 @@ use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\ViewAction as ActionsViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\URL;
 
 class CustomerOrderResource extends Resource
 {
@@ -23,13 +28,10 @@ class CustomerOrderResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-shopping-cart';
 
     protected static ?string $navigationLabel = 'My Orders';
-
     protected static ?string $slug = 'my-orders';
-
     protected static ?int $navigationSort = 1;
 
     protected static bool $shouldSkipAuthorization = true;
-
     public static function form(Form $form): Form
     {
         return $form
@@ -46,11 +48,11 @@ class CustomerOrderResource extends Resource
             })
             ->columns([
                 TextColumn::make('order_number')->label('Order Number')->searchable()->sortable(),
-                TextColumn::make('created_at')->label('Order Date')->formatStateUsing(fn (string $state): string => Carbon::parse($state)->format('d M Y'))->searchable()->sortable(),
+                TextColumn::make('created_at')->label('Order Date')->formatStateUsing(fn(string $state): string => Carbon::parse($state)->format('d M Y'))->searchable()->sortable(),
                 // TextColumn::make('customer.name')->label('Name')->searchable()->sortable(),
                 // TextColumn::make('customer.phone_no')->label('Phone Number')->searchable()->sortable(),
                 TextColumn::make('total_w_tax')->label('Total')->sortable()
-                    ->formatStateUsing(fn (string $state): string => 'RM '.number_format($state, 2)),
+                    ->formatStateUsing(fn(string $state): string => 'RM ' . number_format($state, 2)),
                 TextColumn::make('payments.paymentAmount')->label('Payment')
                     ->badge()
                     ->default('Not Paid')
@@ -62,7 +64,7 @@ class CustomerOrderResource extends Resource
 
                             if ($balance == 0) {
                                 return 'success';
-                            } elseif ($balance > 0) {
+                            } else if ($balance > 0) {
                                 return 'info';
                             } else {
                                 return 'gray';
@@ -79,7 +81,7 @@ class CustomerOrderResource extends Resource
 
                             if ($balance == 0) {
                                 return 'Fully Paid';
-                            } elseif ($balance > 0) {
+                            } else if ($balance > 0) {
                                 return 'Overpaid';
                             } else {
                                 return 'Partially Paid';
@@ -87,7 +89,7 @@ class CustomerOrderResource extends Resource
                         } else {
                             return 'Not Paid';
                         }
-                    }),
+                    })
             ])
             ->filters([])
             ->actions([
@@ -99,22 +101,19 @@ class CustomerOrderResource extends Resource
                     ->color('primary')
                     ->action(function (Order $record) {
                         try {
-                            $filename = 'Solo1 Receipt |'.$record->order_number.'.pdf';
+                            $filename = 'Solo1 Receipt |' . $record->order_number . '.pdf';
 
-                            $filepath = storage_path('app/public/'.$filename);
+                            $filepath = storage_path('app/public/' . $filename);
 
                             if (file_exists($filepath)) {
                                 unlink($filepath);
                             }
 
-                            $receipt_url = generatePdfFromGotenberg(
-                                URL::temporarySignedRoute('order-receipt', now()->addDays(7), ['id' => $record->id]),
-                                $filename
-                            );
+                            $receipt_url = generatePdfFromGotenberg(route('order-receipt', $record->id), $filename);
 
                             return redirect()->away($receipt_url);
                         } catch (\Throwable $th) {
-                            Log::error('===== ERROR PRINTING RECEIPT ====');
+                            Log::error("===== ERROR PRINTING RECEIPT ====");
                             Log::error($th->getMessage());
 
                             return Notification::make()
@@ -122,7 +121,7 @@ class CustomerOrderResource extends Resource
                                 ->danger()
                                 ->send();
                         }
-                    }),
+                    })
                 // ->url(function (Order $record) {
                 //     return route('print-order', ['id' => $record->id]);
                 // })

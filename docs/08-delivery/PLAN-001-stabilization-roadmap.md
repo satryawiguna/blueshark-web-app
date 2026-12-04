@@ -20,22 +20,6 @@ notion_url: https://app.notion.com/p/42b0105cd06a81118b31f76556284b87
 
 The system can keep operating while the highest-risk gaps are closed. This plan prioritizes **security and money**, then **correctness**, then **data integrity**, then **test coverage and observability**. It is deliberately sequenced so each step reduces risk without a rewrite.
 
-## Progress (2026-12-03)
-
-| Phase 0 item | Status |
-|---|---|
-| Protect POS | **Done** — `auth` + `can:create,App\Models\Order`; tests added |
-| Protect receipts | **Done** — signed URLs; unsigned requests 403 |
-| OTP logging and attempts | **Done** — logs removed, 5-minute expiry, 5-attempt lock |
-| SVG uploads | **Done** — removed from KYC validation |
-| Callback transaction and amount check | **Done** — transaction, row lock, amount/reference checks; provider signature still open |
-| Duplicate customer resource | **Done** — dead `Customer\OrderResource` removed |
-| Rotate leaked secrets | **Open** — owner/provider action; history purge pending |
-| Private PII storage | **Done for new uploads** — private `local` disk + authorized `/kyc/{userExtension}/{document}`; run `app:migrate-kyc-to-private` for legacy files |
-| Rate limits | **Done** — API 60/min, callbacks 120/min |
-| Audit trail | **Open** |
-| API IDOR | **Open** — needs partner/customer entitlement model |
-
 ## Phase 0 — Stop the line (this week)
 
 | Task | Acceptance criteria | Evidence |

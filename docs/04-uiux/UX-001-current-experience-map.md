@@ -17,9 +17,7 @@ notion_url: https://app.notion.com/p/42b0105cd06a817daf76dab330e791bd
 
 ## Summary
 
-The product has five visible surfaces: the SOLO1 public landing page, the public subscription flow, the POS, the Filament admin panel, and the Filament customer portal. Each surface works, but they use different interaction patterns and share little design consistency. The biggest UX risks are unclear payment/subscription states and PII-heavy forms.
-
-> Security slice 2026-12-03: POS now requires auth + `create_order`, receipts use signed URLs, OTP has expiry/attempt limits, and SVG uploads are rejected. PII is still stored on the public disk.
+The product has five visible surfaces: the SOLO1 public landing page, the public subscription flow, the POS, the Filament admin panel, and the Filament customer portal. Each surface works, but they use different interaction patterns and share little design consistency. The biggest UX risks are unclear payment/subscription states, PII-heavy forms, and public routes that should be protected.
 
 ## Surfaces
 
@@ -129,7 +127,7 @@ flowchart TD
 | Landing | `/lp/solo1` | `LandingPage\Solo1` | Public | Multi-step promo funnel |
 | Subscription | `/subscribe/battery` | `Subscribe\Battery\MainPage` | Public | Wizard wrapper |
 | Subscription complete | `/subscribe/{code}` | `Subscribe\Complete` | Public | Looks up by code |
-| POS | `/admin/pos/create` | `POS\MainPosPage` | Auth + `create_order` | Renders `OrderWizard` |
+| POS | `/admin/pos/create` | `POS\MainPosPage` | **Public** | Renders `OrderWizard` |
 | POS (Filament) | `/admin/orders/pos` | `OrderResource\Pages\PosCreateOrder` | Filament admin | Alternative entry |
 | Admin orders | `/admin/orders` | `OrderResource` | Filament admin | View/print only |
 | Admin promos | `/admin/promo-solos` | `PromoSoloResource` | Filament admin | Duplicate with old resource |
@@ -138,7 +136,7 @@ flowchart TD
 | Admin bills | `/admin/bills` | `BillResource` | Filament admin | Edit is broken |
 | Reports | `/admin/*-report` | Filament pages | Filament admin | View-backed |
 | Customer orders | `/customer/my-orders` | `CustomerOrderResource` | Filament customer | Scoped to self |
-| Receipt | `/order-receipt/{id}` | `Order\OrderReceipt` | Signed URL | PII/order details; 7-day link |
+| Receipt | `/order-receipt/{id}` | `Order\OrderReceipt` | **Public** | PII/order details |
 | Print | `/print-order/{id}` | `Order\OrderInvoicePrint` | Auth | Print layout |
 
 ## States
@@ -173,8 +171,8 @@ flowchart TD
 
 | Pain point | Impact | Recommendation |
 |---|---|---|
-| Public POS | Unauthorized access | **Resolved 2026-12-03:** auth + `can:create,App\Models\Order` |
-| Public receipt | PII exposure | **Resolved 2026-12-03:** signed 7-day URLs; unsigned requests 403 |
+| Public POS | Unauthorized access | Add auth + policy; route through Filament or guard the Livewire component |
+| Public receipt | PII exposure | Signed/expiring URL or authenticated ownership check |
 | Long promo page | Drop-off, confusion | Split into a stepper with a clear status timeline |
 | Unclear payment state | Support burden | Dedicated success/failure screens and status polling |
 | No subscription self-service | Support burden | Show active plan, next debit, payment history, cancel/pause |

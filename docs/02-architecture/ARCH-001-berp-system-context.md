@@ -222,23 +222,14 @@ See `SEC-001` for the full threat model. Architectural controls that exist:
 - CSRF exception limited to `notify/*`.
 - `dev-login` restricted to `APP_ENV=local`.
 
-Architectural controls that were missing and are now partially addressed:
+Architectural controls that are missing or inconsistent:
 
-- Provider signature verification is still missing on public payment callbacks.
-- Public receipts now require a signed URL; unsigned requests are rejected.
-- `/admin/pos/create` now requires `auth` and `can:create,App\Models\Order`.
-- New KYC uploads use the private `local` disk; legacy files require `app:migrate-kyc-to-private`; some logs still contain PII.
-- Admin panel access is now restricted to `super_admin`/`sysadmin`; the customer panel remains open to authenticated users.
-- Hardcoded secrets were removed from the current config; history exposure and credential rotation remain open.
-
-## Recent security changes (2026-12-03)
-
-- POS authorization and policy test.
-- Signed receipt URLs and unsigned-request rejection test.
-- OTP expiry, attempt lock, and plaintext-log removal.
-- Payment callback transaction, row lock, amount/reference checks, and PII payload-log removal.
-- SVG removed from KYC upload validation.
-- Dead duplicate customer `OrderResource` removed.
+- No signature verification on public payment callbacks.
+- No ownership check on the public receipt route.
+- No auth on `/admin/pos/create`.
+- PII stored on the public disk and written to logs.
+- `User::canAccessPanel()` returns `true` for all users.
+- Hardcoded secrets were committed to a public repository; current config now reads from environment, but history remains exposed.
 
 ## Observability
 

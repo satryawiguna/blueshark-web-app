@@ -117,7 +117,7 @@ The literal table name is `order_accecories_details` (legacy typo). Keep it unle
 |---|---|---|
 | `bills` | Subscription plan | `code` unique, amount, frequency, interval, start delay, notify days, soft deletes |
 | `enrollments` | E-mandate enrollment | user, ID type/number, bank, status, e-mandate refs, soft deletes |
-| `subscriptions` | Subscription | code, user/enrollment/bill, bill snapshot, start/expiry, status, `otp_hash`/`otp_expires_at`/`otp_attempts`, cycle |
+| `subscriptions` | Subscription | code, user/enrollment/bill, bill snapshot, start/expiry, status, OTP hash, cycle |
 | `subscription_payment_requests` | Recurring debit intent | subscription/user, amount, status, cycle, FPX refs/response |
 | `subscription_receipts` | Subscription receipt | bill snapshot, payment request, payment reference, receipt number |
 

@@ -4,8 +4,11 @@ namespace App\Filament\Resources;
 
 use App\Exports\OrderExport;
 use App\Filament\Resources\OrderResource\Pages;
+use App\Filament\Resources\OrderResource\RelationManagers;
 use App\Models\Order;
 use App\Models\OrderWithPayment;
+use Filament\Forms;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
@@ -13,10 +16,13 @@ use Filament\Tables;
 use Filament\Tables\Actions\Action;
 use Filament\Tables\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\URL;
 use Maatwebsite\Excel\Facades\Excel;
 use Malzariey\FilamentDaterangepickerFilter\Filters\DateRangeFilter;
 
@@ -48,7 +54,7 @@ class OrderResource extends Resource
             ->defaultPaginationPageOption(25)
             ->paginated([10, 25, 50, 100])
             ->deferLoading()
-            ->heading('Total Record: '.number_format(OrderWithPayment::count(), 0))
+            ->heading('Total Record: ' . number_format(OrderWithPayment::count(), 0))
             ->recordUrl(null)
             ->recordAction(null)
             ->columns([
@@ -56,7 +62,7 @@ class OrderResource extends Resource
                 TextColumn::make('customer_name')->label('Name')->searchable()->sortable(),
                 TextColumn::make('customer_phone_no')->label('Phone Number')->searchable()->sortable(),
                 TextColumn::make('total_w_tax')->label('Total W Tax (RM)')->sortable()
-                    ->formatStateUsing(fn (string $state): string => number_format($state, 2)),
+                    ->formatStateUsing(fn(string $state): string => number_format($state, 2)),
                 // TextColumn::make('status')->label('Status')
                 //     ->badge()
                 //     ->color(function (Order $record, string $state) {
@@ -88,7 +94,7 @@ class OrderResource extends Resource
                             default:
                                 return 'gray';
                         }
-                    }),
+                    })
             ])
             ->filters([
                 // SelectFilter::make('status')
@@ -118,22 +124,19 @@ class OrderResource extends Resource
                     ->color('primary')
                     ->action(function (OrderWithPayment $record) {
                         try {
-                            $filename = 'Solo1 Receipt |'.$record->order_number.'.pdf';
+                            $filename = 'Solo1 Receipt |' . $record->order_number . '.pdf';
 
-                            $filepath = storage_path('app/public/'.$filename);
+                            $filepath = storage_path('app/public/' . $filename);
 
                             if (file_exists($filepath)) {
                                 unlink($filepath);
                             }
 
-                            $receipt_url = generatePdfFromGotenberg(
-                                URL::temporarySignedRoute('order-receipt', now()->addDays(7), ['id' => $record->id]),
-                                $filename
-                            );
+                            $receipt_url = generatePdfFromGotenberg(route('order-receipt', $record->id), $filename);
 
                             return redirect()->away($receipt_url);
                         } catch (\Throwable $th) {
-                            Log::error('===== ERROR PRINTING RECEIPT ====');
+                            Log::error("===== ERROR PRINTING RECEIPT ====");
                             Log::error($th->getMessage());
 
                             return Notification::make()

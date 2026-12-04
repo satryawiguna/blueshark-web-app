@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\KycDocumentController;
 use App\Livewire\LandingPage\Solo1;
 use App\Livewire\Order\OrderInvoicePrint;
 use App\Livewire\Order\OrderReceipt;
@@ -8,7 +7,6 @@ use App\Livewire\POS\MainPosPage;
 use App\Livewire\Subscribe\Battery\MainPage;
 use App\Livewire\Subscribe\Complete;
 use App\Models\User;
-use Illuminate\Routing\Middleware\ValidateSignature;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -45,12 +43,7 @@ Route::get('/', function (\Illuminate\Http\Request $request) {
 });
 
 Route::get('order-receipt/{id}', OrderReceipt::class)
-    ->middleware(ValidateSignature::class)
     ->name('order-receipt');
-
-Route::get('kyc/{userExtension}/{document}', KycDocumentController::class)
-    ->middleware('auth')
-    ->name('kyc.document');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('print-order/{id}', OrderInvoicePrint::class)->name('print-order');
@@ -60,10 +53,7 @@ Route::get('/admin/login', function () {
     return redirect('/login');
 });
 
-Route::group([
-    'prefix' => 'admin',
-    'middleware' => ['auth', 'can:create,'.\App\Models\Order::class],
-], function () {
+Route::group(['prefix' => 'admin'], function () {
     Route::get('pos/create', MainPosPage::class);
 });
 
@@ -79,7 +69,7 @@ Route::group(['prefix' => 'subscribe', 'as' => 'subscribe.'], function () {
     Route::get('/{subscription_code}', Complete::class)->name('complete');
 });
 
-Route::prefix('notify')->middleware('throttle:120,1')->group(function () {
+Route::prefix('notify')->group(function () {
     Route::post('{enrollment_id}/enrollment', 'App\Http\Controllers\NotifyController@enrollment')->name('notify.enrollment');
     Route::post('{payment_request_id}/debit', 'App\Http\Controllers\NotifyController@debit')->name('notify.debit');
     Route::post('{payment_request_id}/upg', 'App\Http\Controllers\NotifyController@upg')->name('notify.upg');

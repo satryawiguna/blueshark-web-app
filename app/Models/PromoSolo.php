@@ -7,24 +7,17 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\URL;
 
 class PromoSolo extends Model
 {
     use ApiRequest, SoftDeletes;
 
     const NOTI_UPLOAD_MARIICAS = 'blueshark_noti_mariicas';
-
     const NOTI_MARIICAS_APPROVED = 'blueshark_noti_mariicas_approved';
-
     const NOTI_MARIICAS_REJECTED = 'blueshark_noti_mariicas_rejected';
-
     const NOTI_CUSTOMER_HAVE_NO_MARIICAS = 'blueshark_noti_customer_have_no_mariicas';
-
     const NOTI_CUSTOMER_HAVE_MARIICAS = 'blueshark_noti_customer_have_mariicas';
-
     const NOTI_PAYMENT_SUCCESSFULLY = 'blueshark_noti_payment_successfully';
-
     const NOTI_PRE_BOOKING_ORDER_COMPLETED = 'blueshark_noti_pre_booking_order_completed';
 
     protected $table = 'promo_solo';
@@ -91,20 +84,18 @@ class PromoSolo extends Model
         }
 
         try {
-            Log::info('===Send Notif ('.$template.') === ');
+            Log::info("===Send Notif (" . $template . ") === ");
             Log::info($datas);
             $send_notif = $this->callApiBroadcast('api/broadcast/send', ['json' => $datas], 'POST', true);
             Log::info($send_notif);
             $send_notif_result = json_decode(json_encode($send_notif), true);
 
             if ($send_notif_result) {
-                Log::info('===Send Notif Result===: ', $send_notif_result);
-
+                Log::info("===Send Notif Result===: ", $send_notif_result);
                 return $send_notif_result;
             }
         } catch (\Throwable $th) {
-            Log::info('===Send Notif Error===: ', $th);
-
+            Log::info("===Send Notif Error===: ", $th);
             return $th->getMessage();
         }
     }
@@ -128,12 +119,11 @@ class PromoSolo extends Model
                     'type' => 'text',
                     'value' => "$access_token->token",
                 ]],
-            ]],
+            ]]
         ];
 
         return $datas;
     }
-
     public function dataNotifMariicasApproved(Order $order, $template)
     {
         $access_token = AccessToken::where('data->type', 'user_login')->where('data->data->user->id', $order->customer_id)->latest()->first();
@@ -152,7 +142,7 @@ class PromoSolo extends Model
                     'type' => 'text',
                     'value' => "$access_token->token",
                 ]],
-            ]],
+            ]]
         ];
 
         return $datas;
@@ -176,12 +166,11 @@ class PromoSolo extends Model
                     'type' => 'text',
                     'value' => "$access_token->token",
                 ]],
-            ]],
+            ]]
         ];
 
         return $datas;
     }
-
     public function dataNotifCustomerHaveNoMariicas(Order $order, $template)
     {
         $datas = [
@@ -194,7 +183,7 @@ class PromoSolo extends Model
                     'type' => 'image',
                     'value' => asset('img/soloera.png'),
                 ]],
-            ]],
+            ]]
         ];
 
         return $datas;
@@ -203,9 +192,7 @@ class PromoSolo extends Model
     public function dataNotifPaymentSuccessfully(Order $order, $template)
     {
         $access_token = AccessToken::where('data->type', 'user_login')->where('data->data->user->id', $order->customer_id)->latest()->first();
-        $receipt_url = generatePdfFromGotenberg(
-            URL::temporarySignedRoute('order-receipt', now()->addDays(7), ['id' => $order->id])
-        );
+        $receipt_url = generatePdfFromGotenberg(route('order-receipt', $order->id));
         Log::info('==== RECEIPT PATH ====');
         Log::info($receipt_url);
 
@@ -223,11 +210,12 @@ class PromoSolo extends Model
                     'type' => 'text',
                     'value' => "$access_token->token",
                 ]],
-            ]],
+            ]]
         ];
 
         return $datas;
     }
+
 
     public function dataNotifPreBookingOrderCompleted(Order $order, $template)
     {
@@ -241,7 +229,7 @@ class PromoSolo extends Model
                     'type' => 'image',
                     'value' => asset('img/soloera.png'),
                 ]],
-            ]],
+            ]]
         ];
 
         return $datas;
