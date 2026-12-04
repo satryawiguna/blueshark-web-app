@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Core rules
 
-You are working on **BlueShark BERP**, a Laravel 12 / Filament 3 / Livewire 3 application for e-bike retail, POS, promotions, and subscriptions. Read `AGENTS.md` for the full operating manual.
+You are working on **Blueshark BERP**, a Laravel 12 / Filament 3 / Livewire 3 application for e-bike retail, POS, promotions, and subscriptions. Read `AGENTS.md` for the full operating manual.
 
 ## Before editing
 
@@ -20,7 +20,7 @@ You are working on **BlueShark BERP**, a Laravel 12 / Filament 3 / Livewire 3 ap
 - Never edit an applied migration. Add a new one.
 - Never run `migrate:fresh`, `db:wipe`, `DROP`, or truncation without explicit human approval.
 - Never weaken authorization, validation, or payment/webhook checks.
-- Never change a public API response shape without an explicit request and a migration note.
+- Never change a public API response shape without an explicit request and a versioning note.
 - Never commit `dd()`, `dump()`, `var_dump()`, `ray()`, or commented-out code.
 - Never edit `vendor/`, `node_modules/`, `public/build/`, or generated theme CSS.
 
@@ -30,7 +30,7 @@ Before claiming a task is complete, run and report:
 
 ```bash
 php vendor/bin/pint --test <changed files>
-php vendor/bin/phpstan analyse --memory-limit=1G
+php vendor/bin/phpstan analyse --memory-limit=1G --no-progress
 php artisan test --compact
 ```
 
@@ -38,9 +38,9 @@ If a gate cannot run, say why. Do not claim success without evidence.
 
 ## Documentation
 
-- Update `docs/` when behavior, schema, API, or architecture changes.
-- Use the templates in `docs/templates/` and the frontmatter schema in `docs/README.md`.
-- Keep `docs/notion-map.yaml` current. Publish with the `notion-sync` skill.
+- **Documentation lives in Notion**, not in a local `docs/` folder.
+- Root: **Blueshark Web App's Workspace**.
+- Publish with the `notion-sync` skill and update the Docs Index.
 - No secrets or PII in docs.
 
 ## Handoff
@@ -61,6 +61,6 @@ End multi-step work with:
 
 Use `ship-feature` for end-to-end delivery, or the individual skills:
 
-`/discover` → `/write-prd` → `/design-architecture` → `/design-api` / `/design-uiux` / `/design-database` → planner → implementer → tester → reviewer → `/notion-sync`.
+`discover` → `write-prd` → `design-architecture` → `design-api` / `design-uiux` / `design-database` → `plan-delivery` → implementer → tester → reviewer → `notion-sync`.
 
 Do not skip the plan for features that touch money, identity, PII, schema, or public APIs.

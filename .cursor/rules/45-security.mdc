@@ -1,80 +1,57 @@
 ---
-description: Security rules for auth, payments, PII, uploads, and public endpoints
-globs: app/**,routes/**,config/**,bootstrap/**
+description: Security rules for auth, PII, uploads, payments, and integrations
+globs: app/**,routes/**,config/**
 alwaysApply: false
 ---
 
 # Security rules
 
-Security is not a final step. Apply these rules while designing and implementing.
+## Authorization
 
-## Triggers for a security review
+- Every new route, Filament page, resource, action, and API endpoint needs authentication and authorization.
+- Check for IDOR: a customer must never read or mutate another customer's order, payment, subscription, receipt, or KYC record.
+- Do not rely on hidden navigation, UI conditions, or client-side checks for authorization.
+- Respect Filament Shield roles on the admin panel and Laravel policies on the customer panel.
 
-Run `/security-review` when a change touches:
+## Secrets and PII
 
-- Login, IDS, Passport, Sanctum, roles, permissions, or policies.
-- Payments, refunds, subscriptions, promo eligibility, or callbacks.
-- NRIC, phone numbers, selfies, MariiCAS documents, addresses, or exports.
-- File uploads, PDFs, QR codes, or external URLs.
-- API docs access, broadcast settings, or admin-only reports.
-
-## Authentication and authorization
-
-- Every state-changing route has auth middleware or an explicit public-callback justification.
-- Every Filament resource/page has a policy. Check `canViewAny`, `canCreate`, `canEdit`, `canDelete`.
-- Scope customer queries to the authenticated customer. Never trust a customer/order ID from the request without an ownership check.
-- Do not add `Gate::before` bypasses. Do not scatter `hasRole()` checks in views.
-- Keep `RestrictedApiDocsAccess` in place. Do not widen the `notify/*` CSRF exception.
+- Never read, print, copy, or commit `.env`, API keys, tokens, private keys, or customer dumps.
+- Do not log NRIC, phone numbers, addresses, selfies, bank details, or full payment payloads.
+- Uploaded KYC documents are private. Store them outside the public disk and serve them through authorized controllers.
+- Mask identifiers in UI and logs where full values are not required.
 
 ## Input and output
 
-- Validate all input. Reject unknown fields where practical.
-- Avoid `$guarded = []`. Use `$fillable` and never mass-assign roles, permissions, statuses, or amounts.
-- Escape output. Use `{!! !!}` only for trusted, sanitized content.
-- Use parameter bindings for raw SQL. Never interpolate request data.
-- Do not expose stack traces, SQL, or internal IDs in API errors.
+- Validate and sanitize all input. Use FormRequests for new endpoints.
+- Escape output. Do not trust rich text or user-supplied HTML.
+- Whitelist sortable columns and cap pagination limits.
+- Do not expose internal exception messages, stack traces, or SQL to clients.
 
-## PII
+## Payments and callbacks
 
-- Do not log NRIC, phone numbers, selfies, document paths, or full request payloads.
-- Store identity documents outside the public disk and serve them through an authorized controller.
-- Redact PII in Sentry breadcrumbs and queue payloads.
-- Do not put PII in docs, tests, fixtures, or screenshots.
+- Payment callbacks are public but must verify signature, amount, currency, reference, and status before mutating.
+- Make callbacks idempotent with a transaction and a unique constraint.
+- Never trust a client-provided amount or status.
+- Log the reference, not the full payload.
 
-## Uploads
+## Files and URLs
 
-- Validate MIME type, extension, and size.
-- Generate random file names. Never trust the client filename.
-- Store private uploads on a private disk.
-- Do not allow SVG or executable types unless explicitly required.
-- Consider malware scanning for documents.
+- Validate MIME type, extension, and size on upload.
+- Do not fetch arbitrary user-supplied URLs (SSRF). Allowlist hosts where possible.
+- Store private files outside `public/`.
 
-## Payments and webhooks
+## Rate limiting and abuse
 
-- Verify signatures and shared secrets.
-- Check amount, currency, reference, and status before mutating.
-- Make handlers idempotent with a unique constraint or processed-marker.
-- Use a transaction.
-- Log the reference and outcome, not the full payload.
-- Do not trust callback order. Handle out-of-order and replay.
+- Rate-limit login, OTP, public callbacks, and public lookup endpoints.
+- Do not leak whether an account, phone number, or order exists through different error messages.
 
-## External requests and SSRF
+## Dependencies
 
-- Allowlist hosts for spiders, PDF fetchers, and callback URLs.
-- Set connect/read timeouts.
-- Do not fetch arbitrary user-supplied URLs from the server.
-- Validate redirects and block private IP ranges.
+- Do not add a dependency without approval.
+- Run `composer audit` and review the result.
+- Keep framework and security patches current.
 
-## Secrets and dependencies
+## Review
 
-- Secrets live in environment variables, never in code or docs.
-- Do not commit `.env`, keys, tokens, or dumps.
-- Run `composer audit` when adding or updating dependencies.
-- Do not add an unmaintained package for a small utility.
-
-## Logging and monitoring
-
-- Log security-relevant events with context IDs, not PII.
-- Report unexpected authorization failures at warning level.
-- Do not log tokens or session identifiers.
-- Ensure Sentry is configured to scrub sensitive fields.
+- A security finding is a Blocker if it exposes data, bypasses authorization, or allows payment manipulation.
+- Attach a threat model for changes that touch identity, KYC, payments, or public APIs.

@@ -1,124 +1,72 @@
 ---
 name: ship-feature
-description: Orchestrate end-to-end delivery of a feature in BlueShark BERP, from discovery and PRD through architecture, planning, TDD implementation, testing, security review, documentation, and PR. Use when a feature is ready to move from idea to merged code.
+description: Orchestrate end-to-end delivery of a Blueshark BERP feature from discovery to merged PR, using the architect, planner, implementer, tester, and reviewer subagents with quality gates and Notion documentation.
 ---
 
 # Ship feature
 
-Run the full delivery loop with explicit gates. This skill coordinates the other skills and the five agents.
-
 ## When to use
 
-- A feature is approved for delivery.
-- A change touches multiple layers and needs a disciplined sequence.
-- You want one command that enforces the Definition of Done.
+Use for a complete feature or change request. For a one-line fix, use the implementer directly and still run the gates.
 
-Do not use this for a trivial typo or a one-line config change. For those, implement directly and run the gates.
+## Orchestration
 
-## Inputs
+```text
+Frame → Discover → PRD → Architecture → Plan
+      → Implement (TDD) → Test → Static analysis
+      → Review → Publish → PR → Merge
+```
 
-- The feature request or ticket.
-- Any existing discovery, PRD, or design docs.
-- The target branch and deadline.
+## Procedure
 
-## Stage 0 — Triage
+1. **Frame.** Restate the user, outcome, constraints, and non-goals. Ask at most three blocking questions.
+2. **Discover.** Run the `discover` skill. Output `DISC-###`.
+3. **PRD.** Run `write-prd`. Output `PRD-###` with testable AC.
+4. **Design.** Run `design-architecture`; add `design-api`, `design-database`, `design-uiux` as needed. Output `ARCH-###`, `ADR-###`, `API-###`, `DB-###`, `UX-###`.
+5. **Plan.** Run `plan-delivery`. Output `PLAN-###` with tasks 1–5 files each.
+6. **Implement.** Call the `implementer` subagent with the plan, AC, rules, and file scope. One task at a time. TDD where practical.
+7. **Test.** Call the `tester` subagent. Map every AC to a test; cover authz, IDOR, empty, errors, money boundaries, callback replay.
+8. **Static analysis.** Run:
+   ```bash
+   php vendor/bin/pint --dirty
+   php vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+   php artisan test --compact
+   composer audit
+   ```
+9. **Review.** Call the `reviewer` subagent in a fresh context with the diff, AC, plan, and evidence. Require a verdict.
+10. **Publish.** Run `notion-sync` for the artifacts that changed and update the Docs Index.
+11. **PR.** Include summary, AC, screenshots for UI, commands and results, migration/rollback notes, risks, and Notion links.
+12. **Merge.** Only when CI is green and the reviewer returns `APPROVE`.
 
-1. Classify the change:
-   - **Trivial**: no auth/money/PII/schema/API. Direct implementation + gates.
-   - **Standard**: one or two layers. PRD-lite + plan + tests + review.
-   - **Sensitive**: auth, payments, PII, schema, or public API. Full workflow + security review.
-2. If the request is fuzzy, run `/discover`.
-3. If acceptance criteria are missing, run `/write-prd`.
+## Gates
 
-**Gate:** scope and acceptance criteria are explicit.
+- No implementation without an approved plan for money, identity, PII, schema, or public API changes.
+- No merge with an open Blocker.
+- No merge without test evidence.
+- No merge without the Notion page and Docs Index updated.
 
-## Stage 1 — Design
+## Output
 
-Run the design skills that apply:
+End with a delivery record:
 
-- `/design-architecture`
-- `/design-database`
-- `/design-api`
-- `/design-uiux`
-
-Use the `architect` agent for trade-offs and ADRs. It is read-only.
-
-**Gate:** boundaries, contracts, migration, rollback, and security are defined.
-
-## Stage 2 — Plan
-
-Use the `planner` agent. Produce `PLAN-###` with small vertical slices, file scope, acceptance criteria, tests, dependencies, and risk.
-
-**Gate:** every task is independently verifiable; the app stays working after each task.
-
-## Stage 3 — Implement
-
-Use the `implementer` agent, one task at a time. Test-first. Run focused tests after each task. Run Pint, PHPStan, and the suite before handing off.
-
-**Gate:** tasks complete; focused tests pass; the diff is small; no debug code or secrets.
-
-## Stage 4 — Test
-
-Use the `tester` agent. Cover the happy path, validation, authz, IDOR, empty state, external failure, and money boundaries. Run the full suite.
-
-**Gate:** every criterion maps to a passing test.
-
-## Stage 5 — Security review
-
-Run `/security-review` for sensitive changes. Use the `reviewer` agent for an independent review of all changes.
-
-**Gate:** no open blockers. Major findings resolved or explicitly accepted.
-
-## Stage 6 — Documentation
-
-Update the affected docs. Run `/notion-sync` to publish.
-
-**Gate:** docs match the shipped behavior; the Notion map is current.
-
-## Stage 7 — PR and merge
-
-Create the PR with:
-
-- Summary and acceptance criteria.
-- Screenshots or recording for UI changes.
-- Commands run and results.
-- Migration and rollback notes.
-- Risks and follow-ups.
-- Links to the PRD, architecture, and Notion page.
-
-Wait for CI (Pint on changed files, PHPStan, Pest against MySQL). Merge only with a green CI and an `APPROVE` verdict.
-
-**Gate:** merged and a delivery record exists.
+```markdown
+## Delivery
+- Feature:
+- Artifacts:
+- Tasks completed:
+- Tests:
+- Gates:
+- Review verdict:
+- Risks / follow-ups:
+- Notion links:
+```
 
 ## Stop conditions
 
 Stop and ask when:
 
-- The plan conflicts with the code.
+- A business rule is ambiguous.
 - A schema change is destructive.
-- A payment, identity, or authorization rule is unclear.
 - A dependency is needed.
-- The test environment is broken.
-- The diff grows beyond the approved scope.
-
-## Output
-
-- `docs/08-delivery/plans/PLAN-###-<slug>.md`
-- `docs/08-delivery/reviews/REV-###-<slug>.md`
-- `docs/08-delivery/DEL-###-<slug>.md`
-- PR description and link
-
-## Report
-
-```markdown
-## Ship report
-- Feature:
-- Triage: trivial | standard | sensitive
-- Stages completed:
-- Tests:
-- Gates:
-- Security findings:
-- Docs:
-- PR:
-- Open items:
-```
+- A payment, identity, or authorization behavior is unclear.
+- The plan conflicts with the code.

@@ -1,0 +1,62 @@
+---
+description: Documentation and Notion publishing rules; there is no local docs folder
+alwaysApply: false
+---
+
+# Documentation and Notion rules
+
+## Source of truth
+
+- **Notion is the documentation home.** Do not create or restore a local `docs/` folder.
+- Root page: **Blueshark Web App's Workspace**.
+- The repository contains only machine-readable operating config: `AGENTS.md`, `.cursor/*`, CI, and quality tooling.
+
+## Document IDs
+
+Use stable IDs and never reuse them:
+
+| Prefix | Use |
+|---|---|
+| `DISC-###` | Discovery |
+| `PRD-###` | Product requirements |
+| `ARCH-###` | Architecture |
+| `ADR-###` | Architecture decision record |
+| `API-###` | API contract |
+| `UX-###` | UI/UX specification |
+| `DB-###` | Database design |
+| `TEST-###` | Test strategy or report |
+| `SEC-###` | Threat model or security review |
+| `PLAN-###` | Delivery or implementation plan |
+| `AI-###` | AI workspace documentation |
+
+## Publishing
+
+- Use the `notion-sync` skill.
+- Pull the existing page first if it exists; do not overwrite comments or newer edits blindly.
+- Publish under the matching phase page.
+- Update the **Docs Index** database after publishing: ID, Title, Phase, Type, Status, Owner, Updated.
+- Keep the page title identical to the document title in the artifact.
+- Do not publish secrets, credentials, customer PII, or internal hostnames.
+
+## Page shape
+
+Every document page contains:
+
+1. Metadata block: ID, status, owner, updated, related IDs.
+2. Context and evidence.
+3. The artifact itself.
+4. **Handoff**: inputs used, decisions, open questions, next agent.
+
+## Status lifecycle
+
+`draft` → `in-review` → `approved` → `superseded`.
+
+- ADRs are immutable once accepted; supersede with a new ADR.
+- A superseded page keeps its ID and links to the replacement.
+- Do not mark a page approved without human review for money, identity, PII, schema, or public API changes.
+
+## Cleanup
+
+- Archive pages that no longer describe the current system.
+- Do not leave duplicate pages with the same ID.
+- Keep the Docs Index current; stale entries are worse than missing ones.

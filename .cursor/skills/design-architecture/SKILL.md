@@ -1,57 +1,52 @@
 ---
 name: design-architecture
-description: Design the technical architecture for a feature or system change. Use when you need boundaries, data flow, failure modes, security, observability, ADRs, and a migration path before planning implementation.
+description: Design system boundaries, data flows, failure modes, and ADRs for Blueshark BERP. Use after a PRD, before planning or implementation, when a feature changes architecture, data, or cross-cutting behavior.
 ---
 
 # Design architecture
 
-Turn a PRD into a safe, minimal technical design. Stay read-only; do not edit application code.
-
 ## When to use
 
-- A PRD is approved and the technical approach is not obvious.
-- A change crosses modules, introduces a new integration, or alters a state machine.
-- A new table, API, or background job is needed.
-- A decision is hard to reverse.
+Use when a change affects boundaries, data flow, integrations, non-functional requirements, or more than one module. Do not write code.
 
 ## Inputs
 
-- The PRD.
-- Relevant code: controllers, services, models, migrations, policies, jobs.
-- Constraints from `AGENTS.md` and the scoped rules.
+- The PRD with acceptance criteria.
+- Current code paths, migrations, policies, and tests.
+- Existing architecture and ADRs in Notion.
 
-## Steps
+## Procedure
 
-1. Read the PRD and the current implementation. Cite the files inspected.
-2. State goals, constraints, and out-of-scope items.
-3. Draw the context and container view with Mermaid.
-4. Describe the primary data flow, including async work and failure handling.
-5. Define module boundaries and shared contracts.
-6. Define non-functional targets: performance, reliability, security, observability.
-7. List failure modes and the response/recovery for each.
-8. Analyze security: authn, authz, sensitive data, abuse cases.
-9. Define logging, metrics, alerts, and dashboards.
-10. Consider at least two options for non-trivial decisions. State trade-offs.
-11. Record irreversible decisions as ADRs.
-12. Define the migration/rollback path.
+1. Map the affected modules and data flows.
+2. Consider at least two options for non-trivial decisions. State trade-offs.
+3. Choose the smallest change that fits the existing modular monolith.
+4. Define the contract: inputs, outputs, errors, auth, idempotency, side effects.
+5. Define failure modes: timeout, retry, duplicate callback, partial write, concurrent update.
+6. Define the migration and rollback path.
+7. Define observability: logs, metrics, alerts, and PII rules.
+8. Record irreversible or cross-cutting decisions as ADRs.
 
 ## Output
 
-- `docs/02-architecture/ARCH-###-<slug>.md` from `docs/templates/architecture.md`
-- `docs/02-architecture/adr/ADR-###-<slug>.md` for each significant decision
-- `docs/05-database/DB-###-<slug>.md` if the schema changes
-- `docs/03-api/API-###-<slug>.md` if the API changes
+Publish under **Architecture & ADRs**:
 
-Prefer delegating the detailed database/API/UI design to `/design-database`, `/design-api`, and `/design-uiux` after the boundaries are set.
+- `ARCH-###` — context, components, flows, boundaries, failure modes, NFRs, verification.
+- `ADR-###` — context, decision, alternatives, consequences, status.
+- `DB-###` / `API-###` when the schema or contract changes.
 
-## Quality bar
+Use Mermaid for diagrams where it helps.
 
-- Boundaries are explicit: what belongs inside and outside.
-- Failure modes are not hand-waved.
-- Security is designed, not appended.
-- The design fits the existing Laravel/Filament/MySQL patterns.
-- Every irreversible choice has an ADR.
+Update the **Docs Index**.
+
+## Quality checklist
+
+- Boundaries are explicit.
+- Authz and validation are defined before implementation.
+- Failure modes and rollback are covered.
+- Money and PII handling are stated.
+- No hidden coupling to legacy behavior.
+- ADRs are immutable once accepted.
 
 ## Handoff
 
-End with inputs used, decisions, open questions, risks, and `Next agent: planner`.
+Next agent: `planner` for the implementation plan.

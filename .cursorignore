@@ -1,8 +1,7 @@
 # Secrets and data that must never be sent to an AI model.
 .env
-.env.testing
-.env.local
-.env.*.local
+.env.*
+!.env.example
 storage/app/private/
 storage/app/*.key
 storage/logs/

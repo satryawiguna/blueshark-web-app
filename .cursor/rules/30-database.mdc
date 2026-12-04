@@ -1,57 +1,52 @@
 ---
-description: MySQL schema, migration, and query rules
+description: Database, migration, and Eloquent model rules for MySQL 8
 globs: database/**,app/Models/**
 alwaysApply: false
 ---
 
 # Database rules
 
-## Engine and conventions
-
-- MySQL 8, InnoDB, `utf8mb4` / `utf8mb4_unicode_ci`.
-- Tables are plural `snake_case`. Columns are `snake_case`.
-- Foreign keys are `<singular>_id`.
-- Every table gets `id`, `created_at`, `updated_at` unless it is a view or pivot.
-- Respect existing legacy names, including the `order_accecories_details` typo. Rename only with a dedicated migration and approval.
-
 ## Migrations
 
-- Additive only. Never edit an applied migration.
+- Additive changes only. Never edit an applied migration; add a new one.
 - Every migration has a working `down()`.
-- One logical change per migration. Do not mix schema and large data backfills.
-- Do not change a column type in place if it can truncate or lock a large table. Add a new column, backfill, switch reads, then drop the old one in a later release.
-- Do not use `enum` for values that are likely to change. Use a lookup table or a string with validation.
-- Add indexes for foreign keys, frequent filters, and sort columns. Avoid redundant indexes.
-- Use `Schema::` for tables. Use `DB::statement()` for views and MySQL-specific DDL.
-- Views follow the existing pattern: `DROP VIEW IF EXISTS` then `CREATE VIEW` in `up()`, and `DROP VIEW IF EXISTS` in `down()`.
-- Name views `v_<purpose>`.
+- No destructive DDL (`DROP`, truncation, column removal) without explicit human approval and a rollback plan.
+- Use MySQL 8 syntax. Reporting views are created with `DB::statement` and are MySQL-specific.
+- Do not run `migrate:fresh` or `db:wipe` against a shared database.
+- Name tables and columns consistently with the existing schema. Do not rename legacy tables as part of an unrelated change.
 
-## Queries
+## Schema design
 
-- Use bindings for raw SQL. Never interpolate request data.
-- Prefer Eloquent/Query Builder. Use `DB::raw` only when necessary and never with user input.
-- Select only needed columns for large tables.
-- Use `chunkById()` for backfills and exports.
-- Check `EXPLAIN` for new report queries.
-- Do not add N+1 queries inside loops.
+- Money columns use `decimal`, never `float`.
+- Add indexes for foreign keys and for the real query patterns (status, date, customer, order reference).
+- Prefer explicit column lists over `select *` in application queries.
+- Add unique constraints for idempotency keys, payment references, and external identifiers where the business rule requires uniqueness.
+- Keep PII columns identifiable. Do not copy PII into logs, reports, or test fixtures.
 
-## Money and PII
+## Reporting views
 
-- Preserve the existing precision and column types. Do not convert money to `float`.
-- Store currency explicitly if a new table can hold multiple currencies.
-- PII columns (NRIC, phone, address, selfie paths, document paths) must not be logged.
-- File paths for identity documents must not be public URLs.
+- Existing views: `v_daily_sales_report`, `v_order_with_payment`, `v_complete_order_report`, `v_promotion_tracking_report`.
+- View changes require a new migration that drops and recreates the view in the correct order.
+- Validate view output against a sample of real queries before shipping.
+- Views are read-only reporting surfaces; do not write business logic into them.
 
-## Local and test databases
+## Models
 
-- Development database: `berp` (see `.env`).
-- Test database: `berp_test` (see `.env.testing`).
-- Never run destructive commands against development or production without explicit approval.
-- Tests use `RefreshDatabase` for database-backed feature tests.
+- Models hold relationships, casts, scopes, accessors, and small domain helpers.
+- Use `$casts` for dates, booleans, and decimal values. Do not cast money to `float`.
+- Respect `SoftDeletes` where it exists.
+- Use query scopes instead of repeating `where` chains.
+- Avoid lazy loading in loops. Use `with()` and `withCount()`.
 
-## Testing schema changes
+## Data changes and backfills
 
-- Add or update factories for new models.
-- Add a migration test only when the migration has non-trivial data movement.
-- Verify `migrate` and `migrate:rollback` on a local database.
-- Verify the app still works with the new schema, not just that the migration ran.
+- Backfill in chunks; never lock a large table in one statement.
+- Make the backfill idempotent and resumable.
+- Provide a verification query and a rollback strategy in the plan.
+- Do not assume production data matches the local seed data.
+
+## Testing
+
+- Use factories. Do not insert production data.
+- Feature tests that need MySQL views must run against `berp_test`, not SQLite.
+- Add a regression test for every data bug.

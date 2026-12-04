@@ -1,5 +1,5 @@
 ---
-description: Partner API contract, auth, and documentation rules
+description: Partner API contract, authentication, and documentation rules
 globs: routes/api.php,app/Http/Controllers/Api/**,app/Http/Controllers/Controller.php
 alwaysApply: false
 ---
@@ -34,8 +34,8 @@ alwaysApply: false
 ## Documentation
 
 - Annotate endpoints for Scramble. Use `@tags` and examples.
-- Keep `config/scramble.php` paths intact. API docs are protected by `RestrictedApiDocsAccess`.
-- Update `docs/03-api/` and the OpenAPI/Scramble notes when the contract changes.
+- Keep `config/scramble.php` paths intact. API docs are protected.
+- Update the API page in Notion when the contract changes.
 
 ## Payments and callbacks
 

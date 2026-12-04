@@ -7,9 +7,9 @@ parameters:
     paths:
         - app
     excludePaths:
-        # Legacy controller references removed classes. Tracked in
-        # docs/08-delivery/KNOWN-ISSUES.md. Do not delete this exclusion
-        # until the missing classes are restored or the dead code is removed.
+        # Legacy controller references missing models/jobs and dead imports.
+        # Tracked as a P0 blocker in Notion (SEC-001 / Delivery).
+        # Remove this exclusion only after the controller is repaired or deleted.
         - app/Http/Controllers/NotifyController.php
     tmpDir: .phpstan.cache
     treatPhpDocTypesAsCertain: false

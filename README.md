@@ -1,10 +1,10 @@
-# BlueShark BERP
+# Blueshark BERP
 
-[![CI](https://github.com/satryawiguna/blueshark-web-app/actions/workflows/ci.yml/badge.svg)](https://github.com/satryawiguna/blueshark-web-app/actions/workflows/ci.yml)
+Laravel application for Blueshark's e-bike retail business: POS, orders, payments, promotions, battery subscriptions, customer portal, reporting, and a partner API.
 
-Laravel application for BlueShark's e-bike retail business: POS, orders, payments, promotions, battery subscriptions, customer portal, reporting, and a partner API.
-
-Repository: https://github.com/satryawiguna/blueshark-web-app
+- Repository: https://github.com/satryawiguna/blueshark-web-app
+- Public site: https://www.blueshark.com
+- ERP: https://erp.blueshark.my/login
 
 ## Stack
 
@@ -32,7 +32,7 @@ composer dev
 
 ## Tests
 
-Tests use a dedicated MySQL database named `berp_test` via `.env.testing`.
+The default local suite uses SQLite in memory for fast checks. Tests that depend on MySQL views or MySQL-specific behavior need a dedicated `berp_test` database:
 
 ```bash
 cp .env.testing.example .env.testing
@@ -41,6 +41,8 @@ php artisan key:generate --env=testing
 mysql -u root -e "CREATE DATABASE IF NOT EXISTS berp_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
 php artisan test --compact
 ```
+
+CI runs the suite against MySQL 8.
 
 ## Quality gates
 
@@ -54,39 +56,18 @@ composer quality       # all of the above
 
 The PHPStan baseline is committed. Improve it over time; do not weaken it silently. Pint is applied to changed files only because the legacy codebase is not fully formatted.
 
-## AI-assisted workflow
+## AI-assisted workspace
 
-This repository is set up for **OpenCode** as the primary runtime, with Cursor compatibility:
+This repository is **Cursor-first** and OpenCode-compatible:
 
-- `AGENTS.md` — the operating manual, plus scoped `AGENTS.md` files.
-- `opencode.json` — skills and Notion MCP configuration.
-- `.opencode/agents/` — Architect, Planner, Implementer, Tester, Reviewer.
-- `.opencode/commands/` — `/discover`, `/prd`, `/architecture`, `/api`, `/uiux`, `/database`, `/implement`, `/test`, `/security`, `/review`, `/ship`, `/notion-sync`.
-- `.cursor/rules/` and `.cursor/skills/` — shared with Cursor.
-- `docs/` — versioned product and engineering documentation, published to Notion.
+- `AGENTS.md` — operating manual.
+- `.cursor/rules/` — always-on core plus scoped Laravel, Filament/Livewire, database, API, testing, security, UI/UX, Notion, and review rules.
+- `.cursor/agents/` — Architect, Planner, Implementer, Tester, Reviewer.
+- `.cursor/skills/` — Discover, PRD, Architecture, API, UI/UX, Database, Plan, Tests, Security, Notion sync, and end-to-end delivery.
+- `.cursor/mcp.json` — Notion and GitHub MCP servers.
+- `.cursorignore` and `.cursorindexingignore` — secret and noise exclusion.
 
-Start with:
-
-- `docs/09-ai-workspace/opencode.md` — primary runtime and commands.
-- `docs/09-ai-workspace/cursor-setup.md` — Cursor-compatible setup.
-- `docs/09-ai-workspace/workflow.md` — prompt to merged code.
-- `docs/README.md` — documentation index.
-
-OpenCode quick start:
-
-```bash
-opencode mcp list
-# then in the TUI
-/reload
-/mcps
-/notion-sync pull docs/README.md
-```
-
-Notion root: **BlueShark Web App — Project OS** (`42b0105c-d06a-80c3-a5e6-c1c0b571d23b`).
-
-## Project context
-
-The repository now contains a reconstructed, evidence-based baseline of the product: Discovery, PRD, Architecture and ADRs, API, UI/UX, Database, Testing, Security, and a stabilization roadmap. Start at `docs/README.md#project-context-baseline-as-is`.
+Documentation lives in **Notion**, under **Blueshark Web App's Workspace**. There is no local `docs/` folder.
 
 ## Project layout
 
@@ -94,7 +75,6 @@ The repository now contains a reconstructed, evidence-based baseline of the prod
 app/            Application code (Filament, Livewire, services, models, jobs)
 config/         Configuration
 database/       Migrations, factories, seeders
-docs/           Product and engineering documentation
 resources/      Views, CSS, JS
 routes/         Web, API, console, channels
 tests/          Pest tests
@@ -104,8 +84,10 @@ tests/          Pest tests
 
 ## Known issues
 
-See `docs/08-delivery/KNOWN-ISSUES.md`.
+- `app/Http/Controllers/NotifyController.php` references missing models and jobs and is excluded from PHPStan. See the Delivery and Security pages in Notion.
+- The `security/hardening` branch contains unmerged hardening work and tests.
+- Partner API is unversioned under `/api`.
 
 ## Contributing
 
-Read `AGENTS.md` before changing code. Use the stage skills in `.cursor/skills/` and keep the PR template evidence complete.
+Read `AGENTS.md` before changing code. Use the skills in `.cursor/skills/` for each stage and keep the PR template evidence complete.

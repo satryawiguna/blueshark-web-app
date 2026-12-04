@@ -1,54 +1,65 @@
 ---
 name: discover
-description: Run product discovery for a new feature, problem, or investigation. Use when the request is still fuzzy, when you need users, jobs-to-be-done, constraints, success metrics, or a go/no-go recommendation before writing a PRD.
+description: Explore the Blueshark BERP repository and business context to produce an evidence-based discovery brief. Use at the start of a feature, change request, or audit, before writing a PRD.
 ---
 
 # Discover
 
-Turn a fuzzy request into a clear problem statement. Do **not** jump to a solution or write code.
-
 ## When to use
 
-- A new feature or business request.
-- A workflow that is manual, slow, or error-prone.
-- A request that names a solution ("add a button") but not the problem.
-- A decision that needs a go/no-go or build/buy recommendation.
+Use before any feature or change request that is not already specified. Do not write code in this skill.
 
 ## Inputs
 
-- The request, ticket, or conversation.
-- Access to the current app and docs.
-- Any known constraints: timeline, budget, compliance, integrations.
+- The request or problem statement.
+- Access to the repository.
+- Existing Notion pages under **Discover**, **Business Context**, **PRD**, and **Architecture & ADRs**.
 
-If the request is missing the user or the outcome, ask up to five focused questions before continuing.
+## Procedure
 
-## Steps
-
-1. Read `AGENTS.md`, `.cursor/rules/00-core.mdc`, and the relevant code paths.
-2. State the problem in one sentence: who, what, why now.
-3. Identify the users and personas affected.
-4. Describe the current state and workarounds.
-5. Write jobs-to-be-done.
-6. List constraints: technical, operational, regulatory, budget, timeline.
-7. Define success metrics with a current value, target, and measurement method.
-8. List risks and assumptions, with a validation approach.
-9. Consider build / buy / manual alternatives.
-10. Recommend go, no-go, or investigate further, with the smallest next step.
+1. Restate the request in one sentence: who has the problem, what changes, and why now.
+2. Inspect the relevant code paths. Cite file paths, routes, models, migrations, services, and tests.
+3. Identify the current behavior, not the intended behavior.
+4. List constraints: money, PII, auth, MySQL views, Filament panels, unversioned API, legacy code.
+5. List affected actors and surfaces.
+6. List open questions. Ask at most three that block progress.
+7. State what is explicitly out of scope.
 
 ## Output
 
-Create `docs/00-discovery/DISC-###-<slug>.md` from `docs/templates/discovery-brief.md`.
+Publish a `DISC-###` page under **Discover**:
 
-Use the next available ID. Fill every section. Mark unknowns as open questions, not guesses.
+```markdown
+# DISC-### — <title>
 
-## Quality bar
+## Summary
+<one paragraph>
 
-- The problem is stated without naming the solution.
-- At least one persona and one job-to-be-done are specific to this business.
-- Success is measurable.
-- The recommendation is explicit.
-- No code, schema, or API design yet.
+## Users and problem
+## Current behavior (evidence)
+- `path:line` — what it does.
+## Desired outcome
+## Constraints
+## Affected surfaces
+## Risks and unknowns
+## Out of scope
+## Open questions
+## Handoff
+- Inputs used:
+- Decisions:
+- Open questions:
+- Next agent: planner
+```
+
+Update the **Docs Index**: ID, Title, Phase (Discover), Type (Discovery), Status (draft), Updated.
+
+## Quality checklist
+
+- Every claim about current behavior cites a file or route.
+- No invented business rules.
+- Non-goals are explicit.
+- Risky areas are flagged early.
 
 ## Handoff
 
-End with inputs used, decisions, open questions, and `Next agent: planner`.
+Next agent: `planner` for the PRD.

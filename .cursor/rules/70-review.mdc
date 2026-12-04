@@ -77,8 +77,8 @@ You are reviewing, not rewriting. Report findings first. Do not change code unle
 
 ### Docs
 
-- `docs/` updated for behavior/schema/API changes.
-- Notion mapping current.
+- Notion page updated for behavior/schema/API changes.
+- Docs Index current.
 - No stale screenshots or examples.
 
 ## Severity

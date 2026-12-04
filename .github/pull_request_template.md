@@ -1,49 +1,62 @@
 ## Summary
 
-<!-- What changed and why. Link the PRD/issue. -->
+<!-- What changed, for whom, and why. Link the Notion artifact. -->
+
+## Type of change
+
+- [ ] Feature
+- [ ] Bug fix
+- [ ] Security fix
+- [ ] Refactor
+- [ ] Documentation / workspace
+- [ ] Dependency update
 
 ## Acceptance criteria
 
-<!-- Paste the Given/When/Then criteria and check them off. -->
+<!-- Copy the AC from the Notion PRD and tick them off. -->
 
-- [ ] 
+- [ ] AC-1
+- [ ] AC-2
+
+## Changes
+
+<!-- Key files and behavior. Mention schema, API, auth, and UI changes. -->
 
 ## Verification
 
-- [ ] `php vendor/bin/pint --test <changed files>`
-- [ ] `php vendor/bin/phpstan analyse --memory-limit=1G`
-- [ ] `php artisan test --compact`
-- [ ] `npm run build` (if UI/theme changed)
-- [ ] `composer audit` reviewed
-
-**Commands and results**
-
-```text
-paste output here
+```bash
+php vendor/bin/pint --test <changed files>
+php vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+php artisan test --compact
+npm run build
 ```
 
-## Screenshots / recording
+Results:
 
-<!-- Required for UI changes: empty, loading, error, success. -->
+<!-- Paste the exact output or a short summary. -->
 
-## Database and rollback
+## Screenshots / recordings
 
-- Migration(s):
-- Backfill:
-- Rollback:
-- Feature flag:
+<!-- Required for UI changes. -->
 
-## Risk
+## Migration and rollback
 
-<!-- What could break, and how we detect it. -->
+<!-- Required for schema changes. Include the down() behavior and backfill rollback. -->
+
+## Risks and follow-ups
 
 ## Documentation
 
-- [ ] `docs/` updated
-- [ ] Notion synced
-- [ ] `docs/notion-map.yaml` updated
+- Notion page:
+- Docs Index updated: [ ]
 
-## AI assistance
+## Checklist
 
-- Agents/skills used:
-- Human decisions and review:
+- [ ] Acceptance criteria demonstrated.
+- [ ] Tests added or updated and passing.
+- [ ] Pint passes on changed files.
+- [ ] PHPStan passes with the committed baseline.
+- [ ] Authorization and validation covered.
+- [ ] No secrets, PII, debug code, or unrelated changes.
+- [ ] Notion documentation published and Docs Index current.
+- [ ] Reviewer verdict is APPROVE.

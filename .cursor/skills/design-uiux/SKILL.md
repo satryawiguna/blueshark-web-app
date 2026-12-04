@@ -1,52 +1,64 @@
 ---
 name: design-uiux
-description: Design the user experience for a feature across Filament, Livewire, and Blade screens. Use when you need user flows, screen states, validation UX, accessibility, responsive behavior, copy, and implementation mapping.
+description: Design UI and UX flows for Blueshark BERP surfaces (Filament admin/customer, Livewire, public pages) with states, accessibility, and interaction rules. Use before implementing a screen or flow.
 ---
 
 # Design UI/UX
 
-Define the experience before building it. Do not edit code in this skill.
-
 ## When to use
 
-- A new screen, form, wizard, table, or report.
-- A change to an existing customer or admin flow.
-- A flow with empty, loading, error, or permission states.
-- A change that affects accessibility or mobile usage.
+Use when a change adds or modifies a screen, table, form, wizard, receipt, or customer-facing flow.
 
 ## Inputs
 
 - The PRD and architecture.
-- Existing screens and components.
-- Brand and accessibility rules in `.cursor/rules/50-uiux.mdc`.
+- Existing Filament resources, Livewire components, and Blade views.
+- Brand rules: primary `#1592E9`, existing theme.
 
-## Steps
+## Procedure
 
-1. Read the PRD, the current screen, and the relevant Livewire/Filament components.
-2. State the user goal and the entry points.
-3. Draw the flow with Mermaid, including branches and errors.
-4. List each screen and its primary action.
-5. Define the four states for each screen: empty, loading, error, success.
-6. Define interactions: primary/secondary actions, destructive confirmations, keyboard behavior.
-7. Define validation per field: rule, message, when shown.
-8. Define accessibility: labels, focus order, contrast, error association, reduced motion.
-9. Define responsive behavior at 375px, 768px, and 1280px.
-10. Write the copy for buttons, empty states, errors, and confirmations.
-11. Map each element to a Filament or Livewire component.
-12. Define the visual verification steps and screenshots to capture.
+1. Identify the actor, the job, and the entry point.
+2. Map the flow step by step, including back, cancel, and resume.
+3. Define the data shown and the actions available at each step.
+4. Define empty, loading, error, and success states.
+5. Define validation and error placement.
+6. Define permissions and what each role sees.
+7. Define accessibility: labels, focus order, keyboard, contrast, alt text.
+8. Define responsive behavior for mobile and tablet.
+9. Define the copy for critical messages.
 
 ## Output
 
-Create `docs/04-uiux/UX-###-<slug>.md` from `docs/templates/uiux-spec.md`.
+Publish a `UX-###` page under **UI/UX**:
 
-## Quality bar
+```markdown
+# UX-### — <title>
 
-- No screen is specified only in the happy state.
-- Every field has a validation message.
-- Accessibility is concrete, not a checklist copied from a blog.
-- The design fits the existing brand (`#1592E9`), panel, and component patterns.
-- Mobile customer flows are usable at 375px.
+## Actor and job
+## Flow
+## Screens and components
+## States
+- Empty / Loading / Error / Success
+## Validation and errors
+## Permissions
+## Accessibility
+## Responsive behavior
+## Copy
+## Open questions
+## Handoff
+```
+
+Update the **Docs Index**.
+
+## Quality checklist
+
+- Every screen has all four states.
+- Destructive actions require confirmation.
+- Money and dates are formatted consistently.
+- Keyboard and screen-reader paths are defined.
+- No authorization decision is left to the UI.
+- Screenshot or recording is required in the PR.
 
 ## Handoff
 
-End with inputs used, decisions, open questions, and `Next agent: planner`.
+Next agent: `planner` for the implementation plan.

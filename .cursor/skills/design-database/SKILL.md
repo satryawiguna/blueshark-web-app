@@ -1,58 +1,66 @@
 ---
 name: design-database
-description: Design schema changes, migrations, indexes, views, backfills, and rollbacks for MySQL. Use when a feature needs new tables or columns, a reporting view, a data migration, or a performance fix.
+description: Design a MySQL 8 schema change for Blueshark BERP with ERD, additive migration, indexes, backfill, rollback, and data-quality checks. Use when a feature changes tables, columns, relations, or reporting views.
 ---
 
 # Design database
 
-Design the schema change before writing migrations. Additive only.
-
 ## When to use
 
-- A new table, column, index, or constraint.
-- A reporting view or query change.
-- A backfill or data migration.
-- A performance problem that needs an index or query redesign.
+Use when a change adds or modifies tables, columns, indexes, relations, constraints, or reporting views.
 
 ## Inputs
 
 - The PRD and architecture.
-- Existing migrations, models, factories, and views.
-- Query patterns from the relevant resources, reports, and endpoints.
+- Existing migrations in `database/migrations`.
+- Existing models in `app/Models`.
+- Reporting view definitions.
 
-## Steps
+## Procedure
 
-1. Read the existing schema and the code that reads/writes it.
-2. Draw the ERD with Mermaid.
-3. For each table, define columns: type, nullability, default, index, notes.
-4. Define foreign keys, unique constraints, and check constraints.
-5. Define relationships and delete behavior.
-6. Define views: purpose, refresh strategy, and the exact SQL.
-7. Define the migration order:
-   - Add new structures.
-   - Backfill in chunks.
-   - Switch reads/writes.
-   - Remove old structures in a later release.
-8. Define the backfill: source, batch size, idempotency, verification query.
-9. Define rollback for schema and data.
-10. Analyze performance: expected row counts, indexes, `EXPLAIN`, N+1 risks.
-11. Define retention and PII handling.
-12. Verify `migrate` and `migrate:rollback` on a local database.
+1. Map the entities and relationships affected.
+2. Define the schema change: tables, columns, types, nullability, defaults, constraints.
+3. Define indexes for the real query patterns.
+4. Define the migration order and a working `down()`.
+5. Define the backfill: chunking, idempotency, resume, verification.
+6. Define compatibility with existing code during rollout.
+7. Define data-quality checks and sample verification queries.
+8. Define rollback and recovery.
+9. For views, define drop/recreate order and output validation.
+
+## Rules
+
+- Additive only. Never edit an applied migration.
+- Money is `decimal`, never `float`.
+- MySQL 8 syntax; views are MySQL-specific.
+- No destructive DDL without explicit human approval.
+- PII columns are identified and excluded from logs and fixtures.
 
 ## Output
 
-Create `docs/05-database/DB-###-<slug>.md` from `docs/templates/database-design.md`.
+Publish a `DB-###` page under **Database**:
 
-## Quality bar
+```markdown
+# DB-### — <title>
 
-- No destructive change without explicit approval.
-- Every migration has a working `down()`.
-- Indexes match real query patterns.
-- Backfills are chunked and restartable.
-- Views follow the existing `DROP VIEW IF EXISTS` / `CREATE VIEW` pattern.
-- Money precision and PII rules are respected.
-- The design is tested on MySQL, not SQLite.
-
+## Entities and relationships
+## Schema changes
+## Indexes
+## Migration order
+## Backfill
+## Compatibility
+## Verification queries
+## Rollback
+## Risks
 ## Handoff
+```
 
-End with inputs used, decisions, open questions, and `Next agent: planner`.
+Update the **Docs Index**.
+
+## Quality checklist
+
+- Every migration has a `down()`.
+- Indexes match real filters and joins.
+- Backfill is chunked and reversible.
+- No data loss on rollback.
+- View changes validated against sample output.

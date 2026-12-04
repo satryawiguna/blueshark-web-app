@@ -1,0 +1,87 @@
+# Blueshark Web App's Workspace — Notion navigation map.
+# This file stores IDs only. Documentation lives in Notion.
+version: 1
+
+root:
+  title: Blueshark Web App's Workspace
+  page_id: 42c0105c-d06a-819d-9add-e3b0faf70d48
+  url: https://app.notion.com/p/42c0105cd06a819d9adde3b0faf70d48
+
+sections:
+  start-here:
+    page_id: 42c0105c-d06a-811c-a9f8-c244d3a84809
+  ai-workspace:
+    page_id: 42c0105c-d06a-8161-b710-c7989bfd4ad9
+  discover:
+    page_id: 42c0105c-d06a-81a7-adc6-d9f071ff8ac6
+  prd:
+    page_id: 42c0105c-d06a-81b0-ac6f-c1e4357377f6
+  architecture:
+    page_id: 42c0105c-d06a-811e-8629-d735ecf7b239
+  api:
+    page_id: 42c0105c-d06a-8135-96a5-ec23149427a4
+  uiux:
+    page_id: 42c0105c-d06a-81ff-a691-ebeb53fee232
+  database:
+    page_id: 42c0105c-d06a-816d-9976-c3a2b23e432b
+  testing:
+    page_id: 42c0105c-d06a-81bc-9263-e9f2bdd5ab00
+  security:
+    page_id: 42c0105c-d06a-81fd-b1db-f2aa4f7d8779
+  delivery:
+    page_id: 42c0105c-d06a-81ac-80eb-e84692e6b37d
+  business:
+    page_id: 42c0105c-d06a-813d-b91e-d8b63367a641
+  templates:
+    page_id: 42c0105c-d06a-8198-8bb7-e1cb9a3aeece
+
+databases:
+  docs-index:
+    database_id: 42c0105c-d06a-8189-ac32-c747610e9827
+    data_source_id: 42c0105c-d06a-81b0-9d1f-000b5592eae0
+
+docs:
+  ai-001:
+    page_id: 42c0105c-d06a-8181-a87e-cab7143fe27d
+  ai-002:
+    page_id: 42c0105c-d06a-8117-ac1e-f61ff0604f0e
+  ai-003:
+    page_id: 42c0105c-d06a-814d-a4c1-de23ffcbdd27
+  ai-004:
+    page_id: 42c0105c-d06a-8157-b9d1-c3f083fb62f3
+  ai-005:
+    page_id: 42c0105c-d06a-812b-9620-e09b3607b21f
+  ai-006:
+    page_id: 42c0105c-d06a-813a-9da3-c9082844e15a
+  ai-007:
+    page_id: 42c0105c-d06a-8100-a97b-ec51f12f91e5
+  ai-008:
+    page_id: 42c0105c-d06a-8178-9264-f9d9e926ee9e
+  ai-009:
+    page_id: 42c0105c-d06a-815a-b345-dbd4a1b08f9c
+  ai-010:
+    page_id: 42c0105c-d06a-81d6-8899-efcc4519bccf
+  disc-001:
+    page_id: 42c0105c-d06a-8169-afc0-d08c8cc8893c
+  prd-001:
+    page_id: 42c0105c-d06a-81fb-a861-ea27a6f5bf49
+  arch-001:
+    page_id: 42c0105c-d06a-81f1-8f39-d8b5e6008fdb
+  adr-001:
+    page_id: 42c0105c-d06a-81b2-a17d-f90db112584a
+  adr-002:
+    page_id: 42c0105c-d06a-817b-bdbf-cc5744b2f590
+  adr-003:
+    page_id: 42c0105c-d06a-8176-b258-e5ec69c8ef71
+  api-001:
+    page_id: 42c0105c-d06a-81ae-8c3b-cfdb82040974
+  ux-001:
+    page_id: 42c0105c-d06a-814f-ae21-f28c723c2af3
+  db-001:
+    page_id: 42c0105c-d06a-81ba-982c-d6d8310cbe2c
+  test-001:
+    page_id: 42c0105c-d06a-8107-af25-c8c37cf24c3b
+  sec-001:
+    page_id: 42c0105c-d06a-8188-9e96-ff1ba9b2d8e8
+  plan-001:
+    page_id: 42c0105c-d06a-8122-a73e-efae20cca58b

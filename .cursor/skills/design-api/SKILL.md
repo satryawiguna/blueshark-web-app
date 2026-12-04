@@ -1,56 +1,69 @@
 ---
 name: design-api
-description: Design or change a partner or customer API contract. Use when defining endpoints, request/response schemas, auth, validation, errors, pagination, idempotency, rate limits, or Scramble documentation.
+description: Design or review a Blueshark BERP API contract with the existing envelope, authentication, validation, idempotency, and Scramble documentation. Use when an endpoint is added or changed.
 ---
 
 # Design API
 
-Define the contract before implementation. Preserve the existing envelope and auth model.
-
 ## When to use
 
-- A new API endpoint.
-- A change to an existing request or response.
-- A payment callback or partner integration.
-- A breaking change that needs a versioning plan.
+Use when adding, changing, or reviewing an endpoint under `/api`, a payment callback, or a partner integration.
 
 ## Inputs
 
 - The PRD and architecture.
-- `routes/api.php`, `app/Http/Controllers/Api/`, `app/Http/Controllers/Controller.php`.
-- `bootstrap/app.php` middleware aliases.
-- `config/scramble.php`.
+- Current routes in `routes/api.php`.
+- `app/Http/Controllers/Controller.php` and `app/Http/Controllers/Api/*`.
+- `config/scramble.php`, `config/auth.php`, `bootstrap/app.php`.
 
-## Steps
+## Procedure
 
-1. Read the existing controllers, routes, middleware, and response helpers.
-2. Confirm the envelope:
-   - Success: `{ "code": 200, "data": ... }`
-   - Error: `{ "code": 403, "message": "..." }`
-3. Define authentication and authorization per endpoint.
-4. Model the resources and their ownership.
-5. Define each endpoint: method, path, purpose, auth, idempotency.
-6. Define request and response schemas with examples.
-7. Define errors: status, code, message, cause.
-8. Define pagination, filtering, sorting, and maximum page size.
-9. Define idempotency for writes, especially payment callbacks.
-10. Define rate limits.
-11. Define Scramble annotations (`@tags`, examples, response types).
-12. Map each endpoint to feature tests.
-13. Decide whether the change is backward compatible. If not, propose `/api/v2` and a deprecation plan.
+1. Define the consumer and the use case.
+2. Define the method, path, auth middleware, and rate limit.
+3. Define request validation: types, lengths, formats, existence, whitelisted sort columns, capped limit.
+4. Define the success response using the existing envelope.
+5. Define every error case and status code.
+6. Define idempotency for callbacks and retries.
+7. Define authorization: which identity can read which records.
+8. Define Scramble annotations and examples.
+9. Define the tests required.
+
+## Contract rules
+
+- Envelope: `{ code, data }`, `{ code, message, data }`, `{ code, message }`.
+- Do not return `200` for a failure.
+- Do not break existing fields without `/api/v2` and a deprecation note.
+- Public callbacks verify signature, amount, currency, reference, and status.
+- Never expose another customer's data.
 
 ## Output
 
-Create `docs/03-api/API-###-<slug>.md` from `docs/templates/api-spec.md`.
+Publish an `API-###` page under **API**:
 
-## Quality bar
+```markdown
+# API-### — <title>
 
-- No breaking change without explicit approval and a versioning plan.
-- Every endpoint has auth, validation, error, and authz tests.
-- The contract covers IDOR: a caller cannot read another customer's data.
-- Callbacks are idempotent and verified.
-- Scramble annotations are complete enough to generate useful docs.
-
+## Consumer and use case
+## Endpoint
+- Method / path
+- Auth / rate limit
+## Request
+## Success response
+## Error cases
+## Validation
+## Idempotency
+## Authorization
+## Scramble notes
+## Tests
 ## Handoff
+```
 
-End with inputs used, decisions, open questions, and `Next agent: planner`.
+Update the **Docs Index**.
+
+## Quality checklist
+
+- Envelope preserved.
+- Status codes correct.
+- Authz and validation explicit.
+- Replay and retry behavior defined.
+- Tests cover success, validation, auth, authz, and error envelope.

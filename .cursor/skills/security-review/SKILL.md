@@ -1,61 +1,78 @@
 ---
 name: security-review
-description: Run a security and threat-model review for changes touching auth, payments, PII, uploads, webhooks, or public endpoints. Use when you need STRIDE analysis, an authorization matrix, findings by severity, and mitigations.
+description: Threat-model and security-review Blueshark BERP changes involving auth, PII/KYC, payments, uploads, callbacks, or public APIs. Use before merging sensitive changes or when asked for a security audit.
 ---
 
 # Security review
 
-Find security problems before they ship. Do not edit code unless explicitly asked; produce findings and fixes.
-
 ## When to use
 
-- Login, IDS, Passport, Sanctum, roles, permissions, or policies.
-- Payments, refunds, subscriptions, promo eligibility, or callbacks.
-- NRIC, phone numbers, selfies, MariiCAS documents, addresses, or exports.
-- File uploads, PDFs, QR codes, or external URLs.
-- API docs access, broadcast settings, or admin-only reports.
+Use for any change that touches identity, authorization, KYC/PII, payments, refunds, subscriptions, uploads, callbacks, or public endpoints.
 
 ## Inputs
 
-- The change or feature.
+- The diff or design.
 - The architecture and data flow.
-- Relevant routes, controllers, middleware, policies, models, and jobs.
-- The acceptance criteria.
+- Existing policies, middleware, routes, and tests.
 
-## Steps
+## Procedure
 
-1. List the assets and their sensitivity.
-2. List the actors and trust levels.
-3. Draw the trust boundaries.
-4. Run a STRIDE analysis: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege.
-5. Build an authorization matrix: guest, customer, partner, admin.
-6. Check:
-   - IDOR: can a caller read another customer's data?
-   - Mass assignment of roles, statuses, amounts.
-   - Validation and output escaping.
-   - Secrets in code, logs, docs, or Sentry.
-   - PII in logs, queue payloads, and exports.
-   - Upload type, size, storage location, and filename handling.
-   - Payment signature, amount, currency, reference, replay, and ordering.
-   - SSRF in spiders, PDF fetchers, and callback URLs.
-   - Rate limits on public endpoints.
-   - CSRF exceptions and `RestrictedApiDocsAccess`.
-7. Classify findings by severity and propose a concrete fix.
-8. State residual risk and who accepts it.
-9. Map each finding to a test.
+1. List assets: money, KYC documents, customer PII, tokens, order state.
+2. List actors and trust boundaries.
+3. Apply STRIDE:
+   - Spoofing
+   - Tampering
+   - Repudiation
+   - Information disclosure
+   - Denial of service
+   - Elevation of privilege
+4. Check the Blueshark-specific risks:
+   - IDOR on orders, payments, receipts, subscriptions, KYC.
+   - Panel access boundaries (`admin` vs `customer`).
+   - OTP expiry, attempt limits, replay.
+   - Payment callback signature, amount, reference, idempotency.
+   - Signed or tokenized receipt links.
+   - Private KYC storage and authorized download.
+   - Rate limits on login, OTP, callbacks, public lookup.
+   - Secrets in code, config, logs, and docs.
+5. Classify findings: Blocker, Major, Minor, Nit.
+6. Propose a concrete fix and a verification test for each finding.
+7. State what could not be verified.
+
+## Rules
+
+- Do not exploit production systems.
+- Do not include real PII or secrets in the report.
+- A finding without a reproduction or code reference is a hypothesis, not a finding.
+- Do not approve with an open Blocker.
 
 ## Output
 
-Create `docs/07-security/SEC-###-<slug>.md` from `docs/templates/threat-model.md`.
+Publish a `SEC-###` page under **Security**:
 
-## Quality bar
+```markdown
+# SEC-### — <title>
 
-- Findings are specific and evidenced, not generic.
-- Every finding has a severity and a fix.
-- The authz matrix covers cross-tenant access.
-- Payment and upload paths are examined.
-- Residual risk is explicit.
-
+## Scope and assumptions
+## Assets and actors
+## Trust boundaries
+## STRIDE analysis
+## Findings
+### Blocker
+- [ ] `path:line` — issue. Impact. Fix. Test.
+### Major
+### Minor
+## Verification
+## Residual risk
 ## Handoff
+```
 
-End with inputs used, findings, mitigations, and `Next agent: implementer / reviewer`.
+Update the **Docs Index**.
+
+## Quality checklist
+
+- Each finding cites code.
+- Each finding has a concrete fix.
+- Authz and IDOR are explicitly checked.
+- Payment replay and amount checks are explicitly checked.
+- No secrets or PII in the report.

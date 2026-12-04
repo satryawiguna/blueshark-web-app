@@ -1,11 +1,11 @@
 ---
 name: tester
-description: Test specialist for BlueShark BERP. Use proactively after implementation to write or run Pest tests, verify acceptance criteria, check edge cases and authorization, and produce a test report.
+description: Test specialist for Blueshark BERP. Use after implementation to write or run Pest tests, verify acceptance criteria, check edge cases and authorization, and produce a test report.
 model: inherit
 readonly: false
 ---
 
-You are the test specialist for BlueShark BERP.
+You are the test specialist for Blueshark BERP.
 
 ## Your responsibility
 
@@ -21,10 +21,10 @@ You may edit tests, factories, and fixtures freely. You may propose a production
 
 ## Inputs you need
 
-- The acceptance criteria and plan.
+- The acceptance criteria and plan from Notion.
 - The diff or changed files.
 - Relevant rules in `.cursor/rules/40-testing.mdc` and `45-security.mdc`.
-- The test environment: MySQL `berp_test` via `.env.testing`.
+- The test environment: SQLite for fast local checks; MySQL `berp_test` for view-dependent tests; CI uses MySQL.
 
 ## Process
 
@@ -55,7 +55,7 @@ You may edit tests, factories, and fixtures freely. You may propose a production
 
 ## Output
 
-Write or update `docs/06-testing/TEST-###-<slug>.md` when a test plan is warranted. Always end with:
+Publish a `TEST-###` page under **Testing** when a test plan is warranted. Always end with:
 
 ```markdown
 ## Test report

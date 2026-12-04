@@ -1,62 +1,46 @@
 ---
-description: Filament and Livewire conventions for the admin and customer panels
+description: Filament panels and Livewire component conventions
 globs: app/Filament/**,app/Livewire/**,resources/views/**
 alwaysApply: false
 ---
 
-# Filament and Livewire conventions
+# Filament and Livewire rules
 
 ## Panels
 
-- `admin` panel: back office. Full resources, reports, user management.
-- `customer` panel: customer self-service. Keep it read-mostly and scoped to the authenticated customer.
-- Resources are auto-discovered from `app/Filament/Resources` and `app/Filament/Customer/Resources`.
-- Do not move resources between panels without checking routes, policies, and navigation.
+- There are two panels: `admin` (`/admin`) and `customer` (`/customer`).
+- Filament Shield is enabled on the admin panel only. Do not assume shield permissions exist on the customer panel.
+- New resources and pages need policies or explicit panel authorization. Never rely on navigation visibility as authorization.
+- Keep panel-specific code inside the matching panel namespace. Do not share a resource across panels without a deliberate design decision.
+- Brand primary color is `#1592E9`; keep the existing theme and dark-mode setting.
 
-## Authorization
+## Resources and pages
 
-- Every new Filament resource or page needs a policy and Shield permission.
-- Implement `canViewAny`, `canView`, `canCreate`, `canEdit`, `canDelete` as appropriate. Do not rely on panel access alone.
-- Use `$this->authorize()` in Livewire actions that mutate data.
-- Do not bypass policies with `Gate::before` or role checks scattered in views.
-
-## Resources
-
-- Follow the existing resource shape: `form()`, `table()`, `getPages()`, `getRelations()`.
-- Use Filament components (`TextColumn`, `SelectFilter`, `DateRangeFilter`, `Action`) before custom Blade.
-- Format money with `number_format($state, 2)` as the existing resources do.
-- Keep navigation groups consistent: Promotion, Report, User Management.
-- Set `recordUrl(null)` / `recordAction(null)` only when the table intentionally has custom actions.
-- Use `->deferLoading()` and sensible pagination for large tables.
-- Add `->searchable()` and `->sortable()` only on indexed or cheap columns.
+- Keep business logic out of resources and pages. Move multi-step work into services or actions.
+- Use form schema validation and policies. Do not duplicate rules in the UI and the service layer without a reason.
+- Use eager loading for tables and relation managers to avoid N+1 queries.
+- Format money and dates consistently with the existing resources.
+- Add an empty state, loading state, and error feedback for every new screen.
 
 ## Livewire
 
-- Use `wire:key` in every loop.
-- Use `#[Computed]` for derived state instead of recalculating in the view.
-- Validate on the component, not only in the form. Return field-level errors.
-- Use `wire:model.live` sparingly; prefer `wire:model.blur` or deferred updates.
-- Do not query models directly in Blade. Pass prepared data from the component.
-- Use Filament notifications for user feedback.
-- Keep components focused. The existing POS and subscription wizards are large; extract services rather than adding more branching.
+- Use `wire:key` on repeated elements.
+- Validate on the server. Client-side validation is a convenience, not a control.
+- Keep components small. Extract domain work to services.
+- Use computed properties and `#[Locked]` where appropriate.
+- Avoid full-page reloads for multi-step flows; preserve the existing wizard patterns.
 
-## UI assets
+## Views
 
-- Edit theme source in `resources/css/filament/admin/theme.css` and `resources/css/filament/admin/tailwind.config.js`.
-- Do not edit `public/css/filament/admin/theme.css` directly. It is generated.
-- Do not edit `public/build/`. Run `npm run build`.
+- Do not put business logic in Blade. Use view models, computed properties, or services.
+- Escape output by default. Use `{!! !!}` only for trusted, sanitized HTML.
+- Keep accessibility: labels, focus states, keyboard navigation, and contrast.
+- Test the public landing, subscription, receipt, and POS flows after shared component changes.
 
-## Accessibility and states
+## Reference files
 
-- Every form field needs a label and an error state.
-- Tables need empty states with a useful message.
-- Actions that take time need loading/disabled states.
-- Do not remove keyboard focus styles.
-- Preserve the brand primary color `#1592E9`.
-
-## Tests
-
-- Use `Livewire::test()` for component behavior.
-- Use Filament testing helpers for resource pages where available.
-- Assert authorization outcomes, not only the happy path.
-- Cover validation errors and empty states.
+- `app/Providers/Filament/AdminPanelProvider.php`
+- `app/Providers/Filament/CustomerPanelProvider.php`
+- `app/Filament/Resources/OrderResource.php`
+- `app/Livewire/POS/MainPosPage.php`
+- `app/Livewire/Subscribe/Battery/MainPage.php`

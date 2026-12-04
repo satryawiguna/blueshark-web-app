@@ -1,55 +1,69 @@
 ---
 name: write-prd
-description: Write a product requirements document from a discovery brief. Use when you need goals, non-goals, personas, user stories with Given/When/Then acceptance criteria, non-functional requirements, rollout, and testable scope before design.
+description: Write a Product Requirements Document for Blueshark BERP with testable acceptance criteria, non-goals, and non-functional requirements. Use after discovery, before architecture or planning.
 ---
 
 # Write PRD
 
-Convert a discovery brief into a testable product requirement. Do **not** write code.
-
 ## When to use
 
-- A discovery brief exists and the team is deciding what to build.
-- A feature request needs acceptance criteria.
-- A change touches money, identity, PII, or a public API and needs explicit scope.
-
-If no discovery brief exists, run `/discover` first or ask for the missing context.
+Use when the problem is understood but the requirements are not yet agreed. Do not design the solution here.
 
 ## Inputs
 
-- `docs/00-discovery/DISC-###-<slug>.md`
-- Business rules and constraints.
-- Existing behavior and screens.
+- The discovery brief (`DISC-###`).
+- Business rules from **Business Context**.
+- Relevant code evidence.
 
-## Steps
+## Procedure
 
-1. Read the discovery brief and the relevant code.
-2. Write a one-paragraph summary: what, for whom, why.
-3. Define goals and non-goals. Non-goals prevent scope creep.
-4. List personas and their primary needs.
-5. Write user stories:
-   - `As a ... I want ... so that ...`
-   - Acceptance criteria in Given/When/Then.
-   - One story per independently testable behavior.
-6. List functional requirements with priority (Must/Should/Could).
-7. List non-functional requirements: security, performance, reliability, accessibility, observability, compliance.
-8. Define analytics events and properties.
-9. Define rollout: feature flag, migration, backfill, rollback, communication.
-10. List dependencies and risks.
-11. List open questions.
+1. Define the goal and the users.
+2. Write user stories in `As a ..., I want ..., so that ...` form.
+3. Write acceptance criteria in Given/When/Then form. Each must be testable.
+4. Define functional requirements, including edge cases and failure behavior.
+5. Define non-functional requirements: security, performance, reliability, accessibility, observability.
+6. Define non-goals explicitly.
+7. Define dependencies and rollout constraints.
+8. Define open questions. Do not guess business rules.
 
 ## Output
 
-Create `docs/01-prd/PRD-###-<slug>.md` from `docs/templates/prd.md`.
+Publish a `PRD-###` page under **PRD**:
 
-## Quality bar
+```markdown
+# PRD-### — <title>
 
-- Every acceptance criterion is testable and observable.
+## Problem
+## Goals and success measures
+## Users and personas
+## User stories
+## Acceptance criteria
+### AC-1 — <name>
+- Given ...
+- When ...
+- Then ...
+## Functional requirements
+## Non-functional requirements
+## Non-goals
+## Dependencies and rollout
+## Open questions
+## Handoff
+- Inputs used:
+- Decisions:
+- Open questions:
+- Next agent: architect
+```
+
+Update the **Docs Index**.
+
+## Quality checklist
+
+- Every AC is observable and testable.
 - Non-goals are explicit.
-- Money, PII, auth, and failure paths are addressed.
-- Rollout and rollback are defined.
-- No schema or code details unless they are genuine constraints.
+- Money, PII, auth, and schema impacts are named.
+- No solution design is smuggled into the requirements.
+- No invented business rules.
 
 ## Handoff
 
-End with inputs used, decisions, open questions, and `Next agent: architect`.
+Next agent: `architect` for the design.

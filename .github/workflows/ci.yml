@@ -20,6 +20,12 @@ jobs:
     timeout-minutes: 20
     env:
       APP_ENV: testing
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: berp_test
+      DB_USERNAME: root
+      DB_PASSWORD: root
     services:
       mysql:
         image: mysql:8.0
@@ -35,7 +41,7 @@ jobs:
           --health-retries=5
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
@@ -51,7 +57,7 @@ jobs:
         run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
       - name: Cache Composer
-        uses: actions/cache@v6
+        uses: actions/cache@v4
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: composer-${{ hashFiles('composer.lock') }}
@@ -76,9 +82,6 @@ jobs:
             BASE="HEAD~1"
           fi
           FILES=$(git diff --name-only --diff-filter=ACM "$BASE"...HEAD -- '*.php' || true)
-          if [ -n "$FILES" ] && [ -f .github/pint-legacy.txt ]; then
-            FILES=$(echo "$FILES" | grep -v -x -F -f <(grep -v '^#' .github/pint-legacy.txt | sed '/^$/d') || true)
-          fi
           if [ -n "$FILES" ]; then
             echo "$FILES"
             php vendor/bin/pint --test $FILES
@@ -101,10 +104,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: npm

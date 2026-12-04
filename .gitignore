@@ -4,11 +4,8 @@
 .env.backup
 .env.production
 .env.testing
-.env.*.local
 .phpactor.json
-.phpstan.cache
-.phpstan.result.cache
-.pint.cache
+.phpstan.cache/
 .phpunit.result.cache
 /.fleet
 /.idea

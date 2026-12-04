@@ -1,69 +1,75 @@
 ---
 name: write-tests
-description: Write and run Pest tests for a feature or bug fix. Use when you need a test plan, feature/unit tests, factories, fakes, authorization and IDOR coverage, edge cases, or a regression test.
+description: Write and run Pest tests for Blueshark BERP, covering acceptance criteria, validation, authorization, IDOR, empty states, external failures, money boundaries, and callback replay. Use after implementation.
 ---
 
 # Write tests
 
-Prove the behavior and prevent regressions. Tests are part of the change, not an afterthought.
-
 ## When to use
 
-- A feature is implemented and needs verification.
-- A bug needs a regression test.
-- A change touches auth, payments, money, or PII.
-- Coverage of an existing flow is missing.
+Use when a change is implemented and needs proof, or when a bug needs a regression test.
 
 ## Inputs
 
-- Acceptance criteria and the implementation plan.
+- Acceptance criteria and plan.
 - The diff or changed files.
-- Existing tests and factories.
-- Test environment: MySQL `berp_test` via `.env.testing`.
+- Existing tests, factories, and fixtures.
 
-## Steps
+## Procedure
 
 1. Map every acceptance criterion to at least one test.
-2. Identify the critical paths and failure modes.
-3. Read existing tests for patterns.
-4. Choose the level: unit for pure logic, feature for HTTP/DB/auth, Livewire for components.
-5. Write the tests:
+2. Identify critical paths and failure modes.
+3. Reuse existing factories and test helpers.
+4. Write the failing test first for a bug fix.
+5. Cover:
    - Happy path.
    - Validation failure.
-   - Unauthenticated request.
-   - Unauthorized request and IDOR.
+   - Unauthenticated access.
+   - Unauthorized access and IDOR.
    - Empty state.
-   - External failure/timeout.
-   - Money/subscription boundaries.
-   - Payment callback replay, when applicable.
-6. Use factories and fakes. No real external calls.
-7. Run the focused tests.
-8. Run the full suite.
-9. Report exact results.
+   - External failure or timeout.
+   - Money, discount, subscription boundary cases.
+   - Payment callback replay.
+6. Run focused tests, then the full suite.
+7. Report exact results.
+
+## Environment
+
+- Local fast checks: SQLite via `phpunit.xml`.
+- View-dependent tests: MySQL `berp_test` via `.env.testing`.
+- CI: MySQL 8.
+- Never use the development or production database.
+
+## Rules
+
+- No sleeps. Freeze time when dates matter.
+- Fake external services: `Http`, `Queue`, `Notification`, `Event`, `Storage`, `Bus`.
+- Do not weaken or delete tests to pass.
+- A bug fix includes a regression test that fails before the fix.
 
 ## Output
 
-- Tests in `tests/Feature` or `tests/Unit`.
-- A test plan in `docs/06-testing/TEST-###-<slug>.md` when the change is significant.
-- A test report with pass/fail counts and gaps.
+Publish a `TEST-###` page under **Testing** when a test plan or report is warranted:
 
-## Quality bar
+```markdown
+# TEST-### — <title>
 
-- The test fails if the behavior regresses.
-- External services are faked.
-- No real PII or production data.
-- No sleeps.
-- Authorization is tested, not assumed.
-- A bug fix includes a regression test.
-
-## Commands
-
-```bash
-php artisan test --compact
-php artisan test --filter=OrderTest
-php artisan test tests/Feature/Api/OrderTest.php
+## Scope
+## Test matrix
+| AC | Test | Type | Status |
+## Commands run
+## Result
+## Gaps and risks
+## Handoff
+- Next agent: reviewer
 ```
 
-## Handoff
+Update the **Docs Index**.
 
-End with scope, tests added, commands run, results, gaps, and `Next agent: reviewer`.
+## Quality checklist
+
+- Every AC covered.
+- Authz and IDOR covered.
+- Error envelope covered for API changes.
+- Tests fail if the behavior regresses.
+- Suite green, or failures explained.
