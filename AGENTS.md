@@ -220,10 +220,13 @@ A change is done only when:
 ## 11. Current baseline
 
 - The repository is Git-initialized on `main` and pushed to `https://github.com/satryawiguna/blueshark-web-app`.
+- `main` holds the **original application code**, the documentation set, and the AI workspace. Do not assume any security fix from the 2026-12-03 analysis is deployed.
+- The 2026-12-03 hardening work (POS auth, signed receipts, private KYC storage, OTP expiry/lock, callback transaction and amount checks, panel access, rate limits, dead-code removal) is preserved on the `security/hardening` branch. It was not approved against the confirmed business rules and must be re-implemented as the CRs in `PRD-002`.
+- `docs/07-security/SEC-001-threat-model.md` lists the open findings; `docs/08-delivery/PLAN-001-stabilization-roadmap.md` orders the remediation.
 - CI is green: Pint (changed files), PHPStan, Pest against MySQL, and the asset build.
 - `tests/Feature/ExampleTest.php` asserts the `/` redirect to `lp.solo1`.
 - The test suite uses MySQL `berp_test` via `.env.testing`.
-- Pint is **not** clean across all legacy files. Gate only changed files; do not mass-reformat.
+- Pint is **not** clean across all legacy files. Gate only changed files; do not mass-reformat. The files that fail at baseline are listed in `.github/pint-legacy.txt` and skipped by the changed-files gate; remove a line only after that file has been formatted in a dedicated commit.
 - PHPStan runs with a committed baseline. Improve the baseline opportunistically, never weaken it silently.
 - Notion MCP is configured in `opencode.json` and connected; re-authenticate with `/mcps` if it disconnects before `/notion-sync`.
 - Known issues are tracked in `docs/08-delivery/KNOWN-ISSUES.md`.

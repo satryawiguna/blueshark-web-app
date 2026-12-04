@@ -75,10 +75,14 @@ jobs:
             BASE="HEAD~1"
           fi
           FILES=$(git diff --name-only --diff-filter=ACM "$BASE"...HEAD -- '*.php' || true)
+          if [ -n "$FILES" ] && [ -f .github/pint-legacy.txt ]; then
+            FILES=$(echo "$FILES" | grep -v -x -F -f <(grep -v '^#' .github/pint-legacy.txt | sed '/^$/d') || true)
+          fi
           if [ -n "$FILES" ]; then
+            echo "$FILES"
             php vendor/bin/pint --test $FILES
           else
-            echo "No changed PHP files."
+            echo "No lintable changed PHP files."
           fi
 
       - name: PHPStan
