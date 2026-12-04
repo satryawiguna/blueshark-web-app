@@ -4,7 +4,7 @@ title: Business rules and KPI catalog
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - BIZ-000
   - BIZ-001
@@ -63,7 +63,7 @@ These decisions were confirmed in the business validation session. Where a decis
 | BR-002 | Users are looked up by phone number; duplicate phone reuses the user | Observed | `Solo1::saveAndLoginUser` |
 | BR-003 | SOLO1 channel source is required (`MyMesra website`/`Setel app`) | Observed | `Solo1` validation |
 | BR-004 | Magic login tokens default to 7 days | Observed | `AccessToken::createUserLoginAccessToken` |
-| BR-005 | OTP expires after 5 minutes and locks after 5 failed attempts | Observed | `Subscription::issueOtp/verifyOtp` |
+| BR-005 | OTP has no expiry and no attempt limit, and the payload is logged | Observed / open (SEC-005) | `SubsDetailPage::sendOtp`, `verifyEnrollment` |
 | BR-006 | Partner API identifies customers by `phone_no` | Observed | `DashboardController`, `OrderController` |
 
 ### SOLO1 promotion
@@ -124,10 +124,10 @@ These decisions were confirmed in the business validation session. Where a decis
 
 | ID | Rule | Status | Evidence |
 |---|---|---|---|
-| BR-050 | Admin panel requires `super_admin`/`sysadmin` | Observed | `User::canAccessPanel` |
+| BR-050 | Any authenticated user can access the admin panel | Observed / open (SEC-008) | `User::canAccessPanel` returns `true` |
 | BR-051 | Customer panel requires authentication; orders scoped to self | Observed | `CustomerOrderResource`, panel auth |
-| BR-052 | Partner API is rate limited 60/min; callbacks 120/min | Observed | `routes/api.php`, `routes/web.php` |
-| BR-053 | KYC files are private and served by authorized route | Observed | `Solo1`, `KycDocumentController` |
+| BR-052 | Partner API and callbacks have no rate limit | Observed / open (SEC-020) | `routes/api.php`, `routes/web.php` |
+| BR-053 | KYC files are stored on the public disk and are directly retrievable | Observed / open (SEC-004) | `Solo1::uploadDetails`, `uploadMariiCas` |
 | BR-054 | Active `broadcast_settings` drive notification channels | Observed | `BroadcastService` |
 | BR-055 | Filament resources/pages should follow Shield permissions | Inferred | Policies + Shield; some gaps |
 | BR-056 | Sensitive admin actions should be audited | Unknown / missing | No audit table observed |

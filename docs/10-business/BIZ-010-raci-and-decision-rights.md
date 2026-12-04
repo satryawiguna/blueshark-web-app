@@ -4,7 +4,7 @@ title: RACI and decision rights
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - BIZ-009
   - BIZ-006
@@ -87,7 +87,7 @@ These decisions were confirmed in the validation session and supersede the propo
 
 | Control | Enforced? | Notes |
 |---|---|---|
-| Admin panel access | Partial | Restricted to `super_admin`/`sysadmin` in current code |
+| Admin panel access | Gap | Any authenticated user can enter both panels (SEC-008) |
 | Resource/page permissions | Partial | Spatie + Shield; some policies are empty/legacy |
 | Customer data ownership | Yes | Customer order query scoped to `auth()->id()` |
 | Partner customer entitlement | No | Partner sends `phone_no`; token not scoped |

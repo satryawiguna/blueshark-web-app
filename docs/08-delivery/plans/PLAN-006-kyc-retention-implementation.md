@@ -18,14 +18,14 @@ notion_url: https://app.notion.com/p/42b0105cd06a817fb7a2ca9ac548e8e0
 
 ## Summary
 
-Retain KYC documents (NRIC front/back, driving licence, selfie, MariiCAS files) for **7 years**, then delete or anonymize them, with legal hold support and audit. New uploads already use the private disk; this plan covers policy, metadata, purge, and customer requests.
+Retain KYC documents (NRIC front/back, driving licence, selfie, MariiCAS files) for **7 years**, then delete or anonymize them, with legal hold support and audit. New uploads currently go to the **public** disk, so this plan assumes the private-storage change lands first; it then covers policy, metadata, purge, and customer requests.
 
 ## Current state
 
-- KYC files are stored on the private `local` disk under `kyc/`.
+- KYC files are stored on the public disk (`front-nric-images`, `back-nric-images`, `selfie-capture-images`, MariiCAS uploads).
 - `user_extensions` holds file paths and NRIC/MariiCAS data.
 - No retention timestamp, legal hold, purge job, or deletion-request flow.
-- Legacy files may still be on the public disk until `app:migrate-kyc-to-private` runs.
+- The private-storage migration command does not exist on `main`; it must be built as part of this CR.
 
 ## Target design
 

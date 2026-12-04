@@ -4,7 +4,7 @@ title: BlueShark BERP documentation index
 status: approved
 owner: team
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related: []
 notion_page_id: 42b0105c-d06a-81fb-a748-d67790262ffe
 notion_url: https://app.notion.com/p/42b0105cd06a81fba748d67790262ffe
@@ -21,6 +21,10 @@ notion_url: https://app.notion.com/p/42b0105cd06a81fba748d67790262ffe
 3. Pick a stage below and use its slash command, skill, and template.
 4. End every document with a **Handoff** section.
 5. Publish with `/notion-sync`.
+
+## Scope of this baseline
+
+`main` contains the **original application code**, this documentation set, and the AI workspace. The 2026-12-03 security hardening slice was moved to the `security/hardening` branch and is **not deployed**; do not assume any fix is live. `SEC-001` and `PLAN-001` are the authoritative list of open findings and planned remediation, and `PRD-002` turns the confirmed business decisions into change requests.
 
 ## Runtime
 

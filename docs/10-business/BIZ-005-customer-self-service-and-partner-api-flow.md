@@ -4,7 +4,7 @@ title: Customer self-service and partner API flow
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - BIZ-000
   - API-001
@@ -59,7 +59,7 @@ flowchart TD
 - `CustomerOrderResource` scopes the query to `customer_id = auth()->id()`.
 - Customers can view their orders and print a receipt.
 - The panel currently exposes order history; it does **not** expose subscription next-debit, pause/cancel, or full payment history beyond the order view.
-- Admin panel access is restricted to `super_admin`/`sysadmin`; customer panel remains available to authenticated users.
+- `User::canAccessPanel()` returns `true` for every authenticated user, so both the admin and the customer panel accept any logged-in user (open finding SEC-008).
 
 ### Receipt
 

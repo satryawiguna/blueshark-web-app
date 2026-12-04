@@ -4,7 +4,7 @@ title: End-to-end business process map
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - BIZ-001
   - BIZ-002
@@ -167,7 +167,7 @@ flowchart TD
 |---|---|---|---|
 | Magic token | Customer logs in | Own orders | Customer panel |
 | Payment/status | Notification | WhatsApp/SMS | YCloud/SMS |
-| Receipt | Signed URL | PDF/HTML | Gotenberg |
+| Receipt | Public URL by order ID | PDF/HTML | Gotenberg |
 
 ### 7. Reconcile
 

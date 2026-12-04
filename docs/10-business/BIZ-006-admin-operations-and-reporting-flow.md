@@ -4,7 +4,7 @@ title: Admin operations and reporting flow
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - BIZ-001
   - BIZ-002
@@ -83,9 +83,9 @@ Operational question: who is allowed to approve/reject, and what evidence is req
 
 ## Customer and user management
 
-- `CustomerResource` edits customer profile and KYC documents (private disk).
+- `CustomerResource` edits customer profile and KYC documents (public disk; private storage is planned).
 - `UserResource` edits staff/admin accounts and roles.
-- Admin panel access is restricted to `super_admin`/`sysadmin` in the current code.
+- Admin panel access is not restricted in the current code: `canAccessPanel()` returns `true` for every authenticated user (open finding SEC-008).
 - Customer panel remains available to authenticated customers.
 
 ## Bill management

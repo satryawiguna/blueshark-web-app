@@ -4,7 +4,7 @@ title: Battery subscription business flow
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - BIZ-000
   - BIZ-004
@@ -104,12 +104,12 @@ Observed inputs:
 ### Step 4 — OTP verification
 
 - OTP is generated when the customer requests it.
-- Current implementation: 5-minute expiry, 5-attempt lock, hash stored in `subscriptions.otp_hash`.
+- Current implementation: the OTP hash is stored in `subscriptions.otp_hash`; there is **no expiry and no attempt limit**, and the OTP payload is written to the log (open finding SEC-005).
 - OTP delivery is via SMS or WhatsApp through the broadcast API.
 - On success: subscription status becomes active and the customer reaches the completion page.
 - The OTP is required in the existing-enrollment path; the new-enrollment path redirects to e-mandate first.
 
-> Current code logs were removed for OTP; do not reintroduce them. A resend cooldown is not implemented.
+> Open finding SEC-005: `SubsDetailPage::sendOtp` and `verifyEnrollment` log the OTP payload. Remove the logs, add an expiry and an attempt lock as part of `PLAN-001` Phase 0. A resend cooldown is not implemented.
 
 ### Step 5 — First payment
 
@@ -177,7 +177,7 @@ Observed inputs:
 
 - **Observed:** Active enrollment for the same user + bank is reused.
 - **Observed:** BPG e-mandate is required for a new enrollment.
-- **Observed:** OTP currently expires in 5 minutes and locks after 5 failed attempts.
+- **Observed:** OTP has no expiry and no attempt limit, and the payload is logged (open finding SEC-005).
 - **Observed:** First payment is prorated; recurring payments use the full bill amount.
 - **Observed:** Monthly expiry extends to end of month; yearly to end of year.
 - **Observed:** `current_bill_cycle` tracks the billing cycle.
@@ -191,7 +191,7 @@ Observed inputs:
 |---|---|---|
 | BPG client credentials fail | Payment request marked failed / exception | Enrollment blocked |
 | E-mandate rejected | Enrollment rejected; subscriptions cancelled | Customer cannot subscribe |
-| OTP wrong/expired | Alert; retry; lock after 5 attempts | Customer blocked until resend |
+| OTP wrong | Alert and retry; no attempt limit | Brute-force risk |
 | Debit failed | Request failed; subscription remains active | Revenue loss; manual follow-up |
 | Duplicate scheduled run | Pending request check prevents duplicate | Mostly protected |
 | `upg` callback | References missing classes (`Receipt`, `PaymentRequestNotifyLog`, `SendDebitNotify`) | Runtime failure on that path |

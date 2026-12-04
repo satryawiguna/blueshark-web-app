@@ -4,7 +4,7 @@ title: Business rules validation workbook
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - BIZ-010
   - BIZ-011
@@ -69,10 +69,10 @@ notion_url: https://app.notion.com/p/42b0105cd06a81c69671d8585a3f2785
 
 | ID | Decision | Approved decision | Current behavior | Status |
 |---|---|---|---|---|
-| G-01 | Admin panel roles | **super_admin/sysadmin** | Implemented | CONFIRMED |
+| G-01 | Admin panel roles | **super_admin/sysadmin** | Not implemented — any authenticated user can enter | CONFIRMED |
 | G-02 | Resource permissions | **Deferred** | Spatie + Shield; some gaps | DEFER |
 | G-03 | Partner entitlement | **Token per partner + customer verification** | Client token + phone | CHANGE |
-| G-04 | Rate limits | **API 60/min; callbacks 120/min** | Implemented | CONFIRMED |
+| G-04 | Rate limits | **API 60/min; callbacks 120/min** | Not implemented — no throttle middleware | CONFIRMED |
 | G-05 | KYC retention | **7 years** | No policy | CHANGE |
 | G-06 | Audit trail | **Refund, price, status, access** | No audit table | CHANGE |
 | G-07 | Incident on-call | **Business hours + escalation** | Not documented | CHANGE |

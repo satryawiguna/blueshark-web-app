@@ -4,7 +4,7 @@ title: BlueShark BERP — product requirements baseline
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - DISC-001
   - ARCH-001

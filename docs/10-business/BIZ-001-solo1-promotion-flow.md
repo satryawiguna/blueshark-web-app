@@ -4,7 +4,7 @@ title: SOLO1 promotion business flow
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - BIZ-000
   - PRD-001
@@ -126,14 +126,14 @@ Two customer paths:
 ### Step 7 — Submit KYC and delivery
 
 - Customer uploads front NRIC, back NRIC, selfie, selects colour, and enters delivery address/state/postcode.
-- Files are stored on the private KYC disk (new uploads).
+- Files are stored on the public disk (`front-nric-images`, `back-nric-images`, `selfie-capture-images`); moving them to private storage is planned (`SEC-001` SEC-004, `PRD-002`).
 - `promo_solo.status` becomes `1`; order status becomes `1`.
 - `order_extensions` stores delivery and MariiCAS metadata.
 - A pre-booking-completed WhatsApp is dispatched.
 
 ### Step 8 — Receipt
 
-- The receipt is available via a signed URL generated for WhatsApp/Filament print.
+- The receipt is available via a public link (`/order-receipt/{id}`) shared by WhatsApp/Filament print; access is not yet signed or authenticated.
 - The receipt shows order, customer, delivery, items, booking/security deposit, and totals.
 
 ## Decision table

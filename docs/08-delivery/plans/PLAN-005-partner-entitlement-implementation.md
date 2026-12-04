@@ -25,7 +25,7 @@ Bind partner API access to a partner and a verified customer entitlement. The cu
 - `POST /api/dashboard` and `POST /api/orders` use Passport `CheckToken` (`client` middleware).
 - The request identifies a customer by `phone_no`.
 - The token is not bound to a partner or a customer list.
-- Rate limits: 60/min.
+- Rate limits: none today (no `throttle` middleware).
 - API is unversioned.
 
 ## Target design

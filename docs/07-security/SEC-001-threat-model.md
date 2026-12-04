@@ -4,7 +4,7 @@ title: Threat model and security findings
 status: in-review
 owner: reviewer
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - ARCH-001
   - API-001
@@ -20,6 +20,12 @@ notion_url: https://app.notion.com/p/42b0105cd06a81009094f0e7836276d0
 The system handles identity documents, selfies, phone numbers, addresses, payment references, and admin access. The threat model is dominated by **public routes that mutate or expose data**, **PII stored on a public disk and written to logs**, **payment callbacks without signatures**, and **secrets that were committed to a public repository**. Several findings are release blockers, not hardening items.
 
 > **Immediate action:** rotate every credential that was ever committed in `config/ids.php` and `config/qbill.php`, then purge the secrets from Git history. The current working tree no longer contains the hardcoded values, but the public repository history still does.
+
+## Revision note (2026-12-04)
+
+The 2026-12-03 hardening slice (POS auth, signed receipts, private KYC storage, OTP expiry/attempt lock, callback transaction and amount checks, panel access restriction, rate limits, dead-code removal) was moved to the `security/hardening` branch and **reverted from `main`**. `main` is the original application baseline again, so the Status column below describes the code as it currently runs: **none of those fixes are deployed**. They remain planned work in `PLAN-001`, `PRD-002`, and `PLAN-003`–`PLAN-016`.
+
+Only the removal of hardcoded credentials from `config/ids.php` and `config/qbill.php` is kept on `main`; rotation and history purge are still open.
 
 ## Assets
 

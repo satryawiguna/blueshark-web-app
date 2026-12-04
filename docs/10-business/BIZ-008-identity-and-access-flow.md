@@ -4,7 +4,7 @@ title: Identity and access flow
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - BIZ-005
   - SEC-001
@@ -57,7 +57,7 @@ Observed:
 Observed:
 
 - Filament `admin` panel uses `Authenticate`.
-- `User::canAccessPanel()` currently allows the admin panel only for `super_admin`/`sysadmin`; the customer panel is allowed for any authenticated user.
+- `User::canAccessPanel()` returns `true` for every authenticated user, so both the admin and customer panels accept any logged-in user (open finding SEC-008).
 - Spatie Permission + Filament Shield provide resource/page permissions.
 - `Gate::before` grants all abilities to `sysadmin` if that role exists.
 - `POSPolicy` is empty; `PromoSoloPolicy` uses legacy `promo::solo::old` permission names.
@@ -70,14 +70,14 @@ Observed:
 - `GET /api/user` uses Sanctum.
 - The partner identifies a customer by `phone_no`.
 - The token is not bound to a customer/partner entitlement in the code.
-- Rate limits: partner API 60/min; callback 120/min.
+- Rate limits: none. The partner API and public callbacks have no `throttle` middleware (open finding SEC-020).
 
 ## Provider callbacks
 
 - Payment callbacks are public under `/api/payment_callback/*` and `notify/*`.
 - No provider signature/shared-secret verification is implemented for the promo callback.
 - `notify/*` is excluded from CSRF by design.
-- Callback endpoints are rate limited.
+- Callback endpoints have no rate limit and no provider signature verification.
 
 ## Access matrix (intended)
 
@@ -100,15 +100,15 @@ Observed:
 | Magic token | 7 days default | Bearer credential in URL/message |
 | Passport client token | Provider-configured | Used by partner |
 | Sanctum token | Provider-configured | Used by `/api/user` |
-| OTP | 5 minutes, 5 attempts | Current code |
+| OTP | No expiry, no attempt limit (SEC-005) | Current code |
 | Filament session | Laravel session | Database session driver |
 
 ## Business rules (observed / inferred)
 
 - **Observed:** Customers can only see their own orders in the portal.
-- **Observed:** Admin panel is restricted to `super_admin`/`sysadmin`.
+- **Observed:** Both panels accept any authenticated user (SEC-008).
 - **Observed:** `dev-login` is limited to `APP_ENV=local`.
-- **Observed:** Partner API is rate limited.
+- **Observed:** Partner API and callbacks have no rate limit (SEC-020).
 - **Inferred:** A partner token should be scoped to a partner and its entitled customers.
 - **Inferred:** Magic tokens should be one-time or short-lived for sensitive actions.
 - **Unknown:** MFA for staff/admin.

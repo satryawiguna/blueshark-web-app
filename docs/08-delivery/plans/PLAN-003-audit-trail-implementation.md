@@ -61,7 +61,7 @@ Indexes: `(auditable_type, auditable_id)`, `actor_id`, `action`, `created_at`.
 | Order status change | Filament/order flow | old/new status, actor |
 | Subscription status change | Service/commands | old/new status, actor/system |
 | Role/permission change | Shield/UserResource | target user, role/permission, actor |
-| KYC document access | `KycDocumentController` | viewer, document type, owner (no file content) |
+| KYC document access | KYC upload/serve path (the private route is added by the KYC hardening work in CR-011) | viewer, document type, owner (no file content) |
 | Partner API access (optional) | API middleware | partner, endpoint, customer reference, result |
 
 ## Application changes (proposed)

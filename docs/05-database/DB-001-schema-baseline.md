@@ -4,7 +4,7 @@ title: Database schema baseline
 status: in-review
 owner: architect
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - ARCH-001
   - ADR-002

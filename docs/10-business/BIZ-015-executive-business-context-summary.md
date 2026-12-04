@@ -4,7 +4,7 @@ title: Executive business context summary
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - BIZ-000
   - BIZ-009
@@ -68,7 +68,7 @@ Customer/staff → payment request → BPG/QBayar → callback → payment recor
 | Legacy PII files on public disk | Privacy breach | New uploads private; run migration command |
 | Missing classes on admin/callback paths | Runtime failures | QBillService, PaymentRequestNotifyLog, Receipt, SendDebitNotify |
 | Partner API trusts arbitrary phone number | Cross-customer data exposure | Entitlement model undefined |
-| Thin domain test coverage | Regressions ship silently | 20 tests; P1/P2 still missing |
+| Thin domain test coverage | Regressions ship silently | 2 example tests; P1/P2 still missing |
 | No audit trail | Weak accountability | Open |
 | Dependency advisories | Known vulnerabilities | Open |
 

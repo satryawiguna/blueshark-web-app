@@ -4,7 +4,7 @@ title: Known issues and technical debt
 status: approved
 owner: team
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - AI-001
 notion_page_id: 42b0105c-d06a-81ac-96b1-e42e8bad1276
@@ -14,6 +14,8 @@ notion_url: https://app.notion.com/p/42b0105cd06a81ac96b1e42e8bad1276
 # Known issues and technical debt
 
 This file records issues discovered during the as-is analysis of the project. Do not hide them; fix them with a dedicated change. The detailed security analysis is in `docs/07-security/SEC-001-threat-model.md`; the remediation order is in `docs/08-delivery/PLAN-001-stabilization-roadmap.md`.
+
+> **Scope note (2026-12-04):** the 2026-12-03 hardening slice was reverted from `main` and preserved on the `security/hardening` branch. This file therefore describes the code as it runs today: the security issues below are **open**, not fixed. Treat the branch as a draft to re-implement through `PRD-002`, not as delivered work.
 
 ## KI-001 — `NotifyController` references missing classes
 

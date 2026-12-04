@@ -4,7 +4,7 @@ title: Current experience map and UI/UX baseline
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - PRD-001
   - ARCH-001

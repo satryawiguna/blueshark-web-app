@@ -4,7 +4,7 @@ title: Stabilization and remediation roadmap
 status: in-review
 owner: planner
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - DISC-001
   - PRD-001
@@ -19,6 +19,24 @@ notion_url: https://app.notion.com/p/42b0105cd06a81118b31f76556284b87
 ## Summary
 
 The system can keep operating while the highest-risk gaps are closed. This plan prioritizes **security and money**, then **correctness**, then **data integrity**, then **test coverage and observability**. It is deliberately sequenced so each step reduces risk without a rewrite.
+
+## Progress (2026-12-04)
+
+Scope decision: the 2026-12-03 hardening slice was reverted from `main` and preserved on the `security/hardening` branch. `main` is the unmodified application baseline plus documentation and the AI workspace, so every Phase 0 item below is **planned, not done**.
+
+| Phase 0 item | Status |
+|---|---|
+| Rotate leaked IDS/QBill/central credentials | **Open — owner/provider action** |
+| Purge secrets from public Git history | **Open — owner/provider action** |
+| Protect POS | Planned (`security/hardening` has a draft) |
+| Protect receipts | Planned |
+| Private KYC storage + SVG removal | Planned |
+| OTP logging removal + expiry/attempt lock | Planned |
+| Transactional, amount-checked callbacks | Planned |
+| Panel access restriction | Planned |
+| API/callback rate limits | Planned |
+
+Do not treat the branch as approved work: it was written before the business rules were confirmed. Re-implement it as the CRs in `PRD-002`, starting with `PLAN-003`.
 
 ## Phase 0 — Stop the line (this week)
 

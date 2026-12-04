@@ -4,7 +4,7 @@ title: BlueShark BERP — system architecture baseline
 status: in-review
 owner: architect
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 related:
   - PRD-001
   - API-001
