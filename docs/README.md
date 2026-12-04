@@ -56,6 +56,7 @@ These documents are the reconstructed baseline of the project, not empty templat
 | [UX-001](04-uiux/UX-001-current-experience-map.md) | Surfaces, flows, states, accessibility |
 | [DB-001](05-database/DB-001-schema-baseline.md) | Tables, views, FKs, indexes, data quality |
 | [TEST-001](06-testing/TEST-001-current-coverage-and-strategy.md) | Coverage baseline and P0/P1 test plan |
+| [TEST-002](06-testing/TEST-002-audit-trail-test-plan.md) | Audit trail test plan (CR-012) |
 | [SEC-001](07-security/SEC-001-threat-model.md) | Threat model and security findings |
 | [PLAN-001](08-delivery/PLAN-001-stabilization-roadmap.md) | Prioritized remediation roadmap |
 | [PLAN-002](08-delivery/plans/PLAN-002-change-request-delivery-plan.md) | Phased delivery plan for PRD-002 |
@@ -75,6 +76,7 @@ These documents are the reconstructed baseline of the project, not empty templat
 | [PLAN-016](08-delivery/plans/PLAN-016-on-call-escalation-implementation.md) | P2 on-call/escalation |
 | [DEL-001](08-delivery/CHANGE-REQUEST-TRACKER.md) | Consolidated change request tracker |
 | [OPS-002](08-delivery/RELEASE-READINESS-CHECKLIST.md) | Release readiness checklist |
+| [DEL-002](08-delivery/PHASE-0-KICKOFF.md) | Phase 0 kickoff and owner assignment |
 | [OPS-001](08-delivery/KNOWN-ISSUES.md) | Known issues and technical debt |
 
 ## Business flows

@@ -346,3 +346,13 @@ docs:
     repo: docs/08-delivery/RELEASE-READINESS-CHECKLIST.md
     notion_page_id: 42b0105c-d06a-81d6-9e99-ea592297d558
     notion_url: https://app.notion.com/p/42b0105cd06a81d69e99ea592297d558
+  phase-0-kickoff:
+    id: DEL-002
+    repo: docs/08-delivery/PHASE-0-KICKOFF.md
+    notion_page_id: 42c0105c-d06a-81c5-bf79-d37334f92bd6
+    notion_url: https://app.notion.com/p/42c0105cd06a81c5bf79d37334f92bd6
+  test-002:
+    id: TEST-002
+    repo: docs/06-testing/TEST-002-audit-trail-test-plan.md
+    notion_page_id: 42c0105c-d06a-8192-b3ac-c3465a864f39
+    notion_url: https://app.notion.com/p/42c0105cd06a8192b3acc3465a864f39
