@@ -45,6 +45,9 @@ databases:
   p0-test-plan:
     database_id: 42d0105c-d06a-81cc-bf0f-e8ddd8ff28fc
     data_source_id: 42d0105c-d06a-8115-9835-000b57f47046
+  release-records:
+    database_id: 42d0105c-d06a-819f-914b-ef6d2e819370
+    data_source_id: 42d0105c-d06a-8138-a585-000ba2816616
 
 docs:
   ai-001:
@@ -99,6 +102,10 @@ docs:
     page_id: 42d0105c-d06a-815f-8866-ef96ab2c1f2c
   test-002:
     page_id: 42d0105c-d06a-8182-889d-fab43039cdaf
+  biz-007:
+    page_id: 42d0105c-d06a-8120-905a-c5e81dfbff55
+  ops-002:
+    page_id: 42d0105c-d06a-815a-a1e2-d98b30837b17
   biz-001:
     page_id: 42d0105c-d06a-81a6-b422-d67f1fd4af7e
   biz-002:
