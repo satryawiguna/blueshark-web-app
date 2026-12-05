@@ -39,6 +39,9 @@ databases:
   docs-index:
     database_id: 42c0105c-d06a-8189-ac32-c747610e9827
     data_source_id: 42c0105c-d06a-81b0-9d1f-000b5592eae0
+  security-remediation:
+    database_id: 42d0105c-d06a-811f-a6d3-fb2cda39a0c0
+    data_source_id: 42d0105c-d06a-81e9-8227-000bf7d305d5
 
 docs:
   ai-001:
@@ -85,3 +88,25 @@ docs:
     page_id: 42c0105c-d06a-8188-9e96-ff1ba9b2d8e8
   plan-001:
     page_id: 42c0105c-d06a-8122-a73e-efae20cca58b
+  doc-priority:
+    page_id: 42d0105c-d06a-8142-8114-d8c783ef357f
+  biz-001:
+    page_id: 42d0105c-d06a-81a6-b422-d67f1fd4af7e
+  biz-002:
+    page_id: 42d0105c-d06a-8162-a5d3-f0bb1f64faee
+  biz-003:
+    page_id: 42d0105c-d06a-81f7-8525-c260a39a70bf
+  biz-004:
+    page_id: 42d0105c-d06a-818e-8ca7-ddcb9c66d544
+  biz-005:
+    page_id: 42d0105c-d06a-81f3-b0b3-f5bb24f7043c
+  biz-006:
+    page_id: 42d0105c-d06a-811b-81ed-f4b69fba80de
+  ops-001:
+    page_id: 42d0105c-d06a-8175-ac3b-cfea7e37781c
+  db-002:
+    page_id: 42d0105c-d06a-818a-931d-ccaf210a8880
+  api-002:
+    page_id: 42d0105c-d06a-813f-8361-f321ad6f3f02
+  ux-002:
+    page_id: 42d0105c-d06a-811f-9b6b-c15a3aa6ee68
