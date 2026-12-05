@@ -90,6 +90,8 @@ docs:
     page_id: 42c0105c-d06a-8122-a73e-efae20cca58b
   doc-priority:
     page_id: 42d0105c-d06a-8142-8114-d8c783ef357f
+  doc-coverage:
+    page_id: 42d0105c-d06a-81d3-b78f-cc6e61691d1b
   biz-001:
     page_id: 42d0105c-d06a-81a6-b422-d67f1fd4af7e
   biz-002:
